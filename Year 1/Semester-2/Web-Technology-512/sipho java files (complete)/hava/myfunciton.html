@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        let score = prompt("Please enter the score")
+        let subject = prompt("Please enter the subject")
+
+        function evaluateGrade(score, subject) {
+  let grade;
+  
+  switch (subject) {
+    case 'math':
+      if (score >= 90) {
+        grade = 'A';
+      } else {
+        grade = 'B';
+      }
+      break;
+    case 'history':
+      if (score >= 85) {
+        grade = 'A';
+      } else {
+        grade = 'B';
+      }
+      break;
+    default:
+      grade = 'N/A';
+  }
+  
+  return grade;
+}
+
+document.write(grade, score)
+    </script>
+</body>
+</html>

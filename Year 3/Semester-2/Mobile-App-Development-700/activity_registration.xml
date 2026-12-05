@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <!-- EXPLANATION: Added 'vertical' orientation so elements stack top-to-bottom. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical" 
+    android:padding="16dp">
+
+    <!-- EXPLANATION (LINE A): Added the requested TextView for the "Create Account" title with specific sizing, gravity, and margins. -->
+    <TextView
+        android:id="@+id/textTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Create Account"
+        android:textSize="26sp"
+        android:gravity="center"
+        android:layout_marginBottom="24dp" />
+
+    <!-- EXPLANATION (LINE B): Set inputType to "text" for standard string entry. -->
+    <EditText
+        android:id="@+id/editUsername"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Username"
+        android:inputType="text" />
+
+    <!-- EXPLANATION (LINE C): Added EditText for Email, using inputType="textEmailAddress" to bring up the appropriate keyboard layout with an '@' symbol. -->
+    <EditText
+        android:id="@+id/editEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Email"
+        android:inputType="textEmailAddress" />
+
+    <!-- EXPLANATION (LINE D): Set inputType to "textPassword" to obscure the typed characters for security. -->
+    <EditText
+        android:id="@+id/editPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Password"
+        android:inputType="textPassword" />
+
+    <!-- EXPLANATION (LINE E): Added the terms agreement text to the checkbox. -->
+    <CheckBox
+        android:id="@+id/chkTerms"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="I agree to the terms" />
+
+    <!-- EXPLANATION (LINE F): Added a RadioGroup and RadioButtons. The RadioGroup ensures that only one of its child RadioButtons can be selected at a time. -->
+    <RadioGroup
+        android:id="@+id/radioAccountType"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <RadioButton
+            android:id="@+id/radioPersonal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Personal" />
+        <RadioButton
+            android:id="@+id/radioBusiness"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Business" />
+    </RadioGroup>
+
+    <!-- EXPLANATION (LINE G): Added the registration Button with the text "Register". -->
+    <Button
+        android:id="@+id/btnRegister"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Register" />
+</LinearLayout>

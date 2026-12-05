@@ -1,0 +1,7 @@
+imports
+
+math.ceil - rounds up
+math.floor -  rounds down
+math.pi - imports pi value
+pow(x,y) -  x to the power of y
+math.sqrt - square root

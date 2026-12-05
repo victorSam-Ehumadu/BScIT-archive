@@ -1,0 +1,56 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <form id="myForm" onsubmit="validate()">
+            <label for="Username">Username</label><br>
+            <input type="text" name="username" id="name">
+            <span style="color: red;" id="name_error"></span>
+            <br>
+            <label for="password">Password</label><br>
+            <input type="password" id="password" name="password">
+            <span style="color: red;" id="password_error"></span>
+            <br>
+            <br>
+            <input type="submit" id="submit" name="submit" value="Submit">
+        </form>
+
+        <script>
+            // Function to validate the form
+            function validate() {
+                // Get the values of the username and password fields
+                let username = document.getElementById("name").value;
+                let password = document.getElementById("password").value;
+                
+                let isValid = true; // flag to check if the form is valid
+
+                // Check if the username is less than 4 characters
+                if (username.length < 4) {
+                    document.getElementById("name_error").innerHTML = "Username must be at least 4 characters long";
+                    isValid = false;
+                } else {
+                    document.getElementById("name_error").innerHTML = "";
+                }
+
+                // Check the password length
+                if (password.length < 4) {
+                    document.getElementById("password_error").innerHTML = "The password is too short";
+                    isValid = false;
+                } else if (password.length > 20) {
+                    document.getElementById("password_error").innerHTML = "The password is too long";
+                    isValid = false;
+                } else {
+                    document.getElementById("password_error").innerHTML = "";
+                }
+
+                // Return the validity flag
+                return isValid;
+            }
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+1.1 What is the difference between method overloading and method overriding? (5 marks)
+1.2 Explain the difference between pass by reference and pass by value? (5 marks)
+1.3 Given the original method signature:
+
+public void modifyValues(int num, String str) 
+Are the following method signatures examples of method overloading, method overriding, or an error? Explain your answer.
+a.    public void modifyValues(int num, double str)
+b.    public void modifyValues(String str, int num)
+c.    public void modifyValues(int num, String str)
+d.    public int modifyValues(int num, String str)
+e.    public void modifyValues(double num, String str) 
+
+(10 marks)
+
+Question 2 (15 marks)
+A manufacturing company needs to create metal cones for a new product line. Each cone has a base radius of 6 cm and a height of 8 cm.
+Write a program that calculates and displays: [photo]    
+Your program should display all results rounded to 2 decimal places and include appropriate units.
+(15 marks)
+
+
+Question 3 (15 marks)
+Provide the output of the following code snippets:(15 marks) [photo]
+
+Question 4 (25 marks): 
+Write a C++ program that includes the following functions:
+
+     findMax: A function that takes an array of integers and the size of the array and returns the largest element in the array.
+     findMin: A function that takes an array of integers and the size of the array and returns the smallest element in the array.
+     average: A function that takes an array of integers and the size of the array and returns the average (mean) of the elements as a double.
+
+
+
+Question 5 (25 marks):
+You are tasked with creating a program that performs various operations on a square matrix. Your program should meet the following requirements:
+
+- Create a 5×5 two-dimensional array (matrix) of integers.
+- Allow a user to input values for each element in the matrix.
+- Display the original matrix in a formatted grid.
+- Calculate and display:
+
+      The sum of the main diagonal (top-left to bottom-right)
+      The sum of the secondary diagonal (top-right to bottom-left)
+      The total sum of both diagonals

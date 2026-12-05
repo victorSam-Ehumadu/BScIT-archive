@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Darkn\\OneDrive\\Desktop\\PROG621\\Project12\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{11D6AAD6-1687-43F1-8DC4-8680D79C3430}|Project12.vcxproj|C:\\Users\\Darkn\\OneDrive\\Desktop\\PROG621\\Project12\\functions.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{11D6AAD6-1687-43F1-8DC4-8680D79C3430}|Project12.vcxproj|solutionrelative:functions.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "functions.cpp",
+              "DocumentMoniker": "C:\\Users\\Darkn\\OneDrive\\Desktop\\PROG621\\Project12\\functions.cpp",
+              "RelativeDocumentMoniker": "functions.cpp",
+              "ToolTip": "C:\\Users\\Darkn\\OneDrive\\Desktop\\PROG621\\Project12\\functions.cpp*",
+              "RelativeToolTip": "functions.cpp*",
+              "ViewState": "AgIAABcAAAAAAAAAAAAuwDcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-04-07T09:45:13.524Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

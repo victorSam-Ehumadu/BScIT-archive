@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let  sentence = "I love all the guys because the world is nothing without them"
+        let x = sentence.length
+        document.write("The total letters are: " +  x  + "<br>")
+
+        let v = sentence.toLocaleUpperCase()
+        document.write(v + "<br>" )
+
+        let c = sentence.slice(8, 23)
+        document.write(c + "<br>")
+
+        let s = sentence.split(" ")
+        document.write(s + "<br>")
+
+        for (i = 0; i < x; i++){
+            document.write(sentence[i] + "<br>")
+        }
+
+        let count = 0;
+        
+        for (let i = 0; i < x; i++) {
+            let counting = sentence.substring(i, i + 1); // Corrected to substring
+            if (counting === "n") { 
+                count++;
+            }
+        }
+
+document.write("The number of n's are " + count);
+    </script>
+</body>
+</html>

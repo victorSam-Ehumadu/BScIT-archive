@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loop1</title>
+</head>
+<body>
+    
+    <p id="g"></p>
+
+    <script>
+
+        let number = "";
+
+        for (let i = 1; i < 10; i ++){   /* the first expression is start point which is 0, 
+            where number created should be less than 10, i++ means you adding one to
+             the each term to get the next one*/
+
+            number += i + "<br>";             
+        }
+        document.getElementById("g").innerHTML = number;
+    </script>
+</body>
+</html>

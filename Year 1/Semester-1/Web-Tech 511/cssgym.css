@@ -1,0 +1,55 @@
+body{
+	background-color: bisque;
+}
+nav{
+	background-color: black;
+}
+ul{
+	list-style-type: none;
+	overflow: hidden;
+}
+li{
+	float: left;
+}
+li a{
+	display: block;
+	columns: white;
+	text-align: centre;
+	padding: 5px;
+	color: aliceblue;
+}
+li a:hover{
+	background-color: azure;
+}
+
+.div1{
+	display: flex;
+	background-color: aliceblue;
+}
+
+header{
+	margin: 10px;
+}
+
+.div11, .div12, .div13{
+	margin: 10px;
+	border-style: double;
+	border-radius: 10px;
+	height: auto;
+	background-color: red;
+}
+
+#button{
+	background-color: blue;
+	margin: 10px;
+	padding: 10px;
+	border-radius: 10px;
+	font-family: 'Gill Sans', 'Gill Sans MT',
+}
+
+h1, p{
+	color: brown;
+	font-style: italic;
+	font-size: 10px;
+	font-family: 'Lucida Sans';
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+//You can use create an array of months, now the months must be 12 of them in the list
+// whatever you put in the list will stand in for the actual months known
+       
+    let numbers = 2; //we want the 3rd month which should be March
+        function months_of_the_year(month){
+            var aryMonth = new Array("Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Sept","Oct", "Dec");
+             return aryMonth[month];
+        }
+        document.write(months_of_the_year(numbers) + "<br>")
+
+        document.write("<br>") //creating a space
+
+    weekday = 0;
+    function day_of_week(weekday){
+        let aryDay = new Array("Sunday", "Monday", "Tueday", "Wednesday", "Thursday", "Friday", "Saturday");
+        return aryDay[weekday];
+    }    
+    document.write(day_of_week(weekday) + "<br>")
+
+    </script>
+</body>
+</html>

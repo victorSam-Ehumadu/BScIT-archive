@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        var1 = prompt('What is your age:');
+        var2 = prompt('what is your nickname:');
+        var3 = prompt('what is your favourite color:');
+        var4 = prompt('what is your height:');
+        var5 = prompt('what is your blood type:');
+
+        var6 = prompt('what us your real name:');
+        var7 = prompt('what is your surname:');
+        var8 = prompt('what is your Date of birth:');
+        var9 = prompt('what is your gender:');
+        var10 = prompt('what is your student number:');
+
+        let num1 = parseFloat(prompt('Give me four numbers and i will calculate the sum and the average of those numbers :'));
+        let num2 = parseFloat(prompt('Give me four numbers and i will calculate the sum and the average of those numbers :'));
+        let num3 = parseFloat(prompt('Give me four numbers and i will calculate the sum and the average of those numbers :'));
+        let num4 = parseFloat(prompt('Give me four numbers and i will calculate the sum and the average of those numbers :'));
+
+        let sumnum = num1 + num2 + num3 + num4
+        let avgnum = sumnum/4
+        
+        document.write('Hello '+var2+'In 20 years your will be '+var1 + 20+' year old.')
+        document.write()
+        document.write()
+        document.write()
+        document.write()
+        document.write()
+
+
+
+
+
+
+
+        document.getElementById('age').innerHTML = var1
+        document.getElementById('nickname').innerHTML = var2
+        document.getElementById('fav_color').innerHTML = var3
+        document.getElementById('height').innerHTML = var4
+        document.getElementById('blood_type').innerHTML = var5
+
+        document.getElementById('name').innerHTML = var6
+        document.getElementById('surname').innerHTML = var7
+        document.getElementById('DOB').innerHTML = var8
+        document.getElementById('gender').innerHTML = var9
+        document.getElementById('id_num').innerHTML = var10
+
+        document.getElementById('sum').innerHTML = sumnum
+        document.getElementById('avg').innerHTML = avgnum
+    </script>
+</body>
+</html>

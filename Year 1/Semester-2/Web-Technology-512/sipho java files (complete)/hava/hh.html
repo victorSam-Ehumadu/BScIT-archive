@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+function solveQuadratic(a, b, c) {
+    // Calculate the discriminant (b^2 - 4ac)
+    let discriminant = Math.pow(b, 2) - (4 * a * c);
+
+    // Check if the discriminant is positive, zero, or negative
+    if (discriminant > 0) {
+        // Two distinct real roots
+        let root1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+        let root2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+        document.write(`The roots are real and different: x1 = ${root1}, x2 = ${root2}`);
+    } else if (discriminant === 0) {
+        // One real root (double root)
+        let root = -b / (2 * a);
+        document.write(`The roots are real and the same: x = ${root}`);
+    } else {
+        // Complex roots
+        let realPart = -b / (2 * a);
+        let imaginaryPart = Math.sqrt(-discriminant) / (2 * a);
+        document.write(`The roots are complex: x1 = ${realPart} + ${imaginaryPart}i, x2 = ${realPart} - ${imaginaryPart}i`);
+    }
+}
+
+// Example usage:
+solveQuadratic(1, -3, 2);  // Example coefficients: a = 1, b = -3, c = 2
+
+    </script>
+</body>
+</html>

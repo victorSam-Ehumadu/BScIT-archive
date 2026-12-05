@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Validation</title>
+</head>
+<body>
+    <!--creating the form-->
+    <div style="background-color: rgb(184, 181, 178);border-style: double; padding: 25px; margin: 80px;">
+        <form id="frmone" method="post">
+            <label for="email">Email:</label><br>
+            <input type="email" id="email"><br><br>
+            <!--<span style="color: red;" id="email_error"></span>-->
+            
+            <input type="button" value="Confirm" onclick="validate()">
+        </form>
+
+        <script>
+            // creating a function that is connected to the confirm button
+            function validate() {
+
+                //take out the values inside the email input type
+                let email = document.getElementById("email").value;
+
+                //checking if the input type is empty or not
+                if (email === "") {
+                    alert("No Email Address provided!");
+                    return false;
+                } else {
+                    alert("Email Address is valid!");
+                    return true;
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>

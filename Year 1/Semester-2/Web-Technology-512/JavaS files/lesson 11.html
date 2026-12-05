@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            let Age=prompt('Enter Your Age')
+            let gender=prompt('Enter the gender--male or female')
+            let name=prompt('Enter Name here--')
+
+            if (Age<18 && gender==="male"){
+                document.write(name+" is under age and they are "+gender)
+            }
+            else if (Age<18 && gender==="female"){
+                document.write(name+" is under age and they are "+gender)
+            } 
+            else if(Age>18 && gender==="male"){
+                document.write(name+" is not under age and they are "+gender)
+            } 
+            else if(Age>18 && gender==="female"){
+                document.write(name+" is not under age and they are "+gender)
+            }
+            else{
+                document.write(name+" we are not sure about them")
+            }
+
+        </script>
+    </body>
+</html>

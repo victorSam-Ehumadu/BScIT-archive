@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        /*if statement*/
+        var at_sign = '@meme@meme@.com@';
+        var counter = 0;
+        var i;
+        for (i=0; i < at_sign.length; i++)
+        {
+            var char = at_sign.substr (i,1);
+            if (char == '@'){
+            counter++;
+        }
+        }
+    
+        document.write("Number of times @ appears is: " + counter);
+    </script>
+</body>
+
+</html>

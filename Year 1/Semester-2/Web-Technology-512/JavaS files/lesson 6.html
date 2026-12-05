@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="list1"></p>
+    <p id="list2"></p>
+    <p id="list3"></p>
+    <p id="list4"></p>
+
+    <script>
+        let number = [567,1,27,18,22,2783,289,28273];
+        let numberlist = number.length;
+        let number1 = number[1];
+        let k = number.push(5);
+        document.getElementById("list1").innerHTML = "Numbers: " + number;
+        document.getElementById("list2").innerHTML = "Numbers: " + numberlist;
+        document.getElementById("list3").innerHTML = "Numbers: " + number1;
+        document.getElementById("list4").innerHTML = "Numbers: " + k;
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validating Radio</title>
+</head>
+<body>
+    <div>
+        <form id="frmone" method="post">
+            Payment Options:
+            <input type="radio" name="payment" id="radio1" value="CC"> Credit card
+            <input type="radio" name="payment" id="radio2" value="DC"> Debit card
+            <input type="radio" name="payment" id="radio3" value="PP"> PayPal
+            <span style="color: red;" id="payment_error"></span>
+                <br>
+                <br>
+            <input type="button" value="Send" id="button" onclick="validate()">
+        </form>
+
+        <script>
+            function validate() {
+                //getting the info from the radios
+                let paymentOptions = document.getElementsByName("payment");
+                //it initialize to track if any payment option is selected
+                let paymentSelected = false;
+
+                // Loop through the radio buttons to check if one is selected
+                for (let i = 0; i < paymentOptions.length; i++) {
+                    //iterates through all the radios buttons to check if any of them is checked
+                    if (paymentOptions[i].checked) {
+                        //finds the checked radio button, it sets paymentSelected to true, breaks the loop
+                        paymentSelected = true;
+                        break;
+                    }
+                }
+
+                // If payment option is selected, show an error message
+                if (paymentSelected) {
+                    document.getElementById("payment_error").innerHTML = "";
+                    return false;
+                    //if there is no option selected
+                } else {
+                    document.getElementById("payment_error").innerHTML = "No payment option selected";
+                    return true;
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>

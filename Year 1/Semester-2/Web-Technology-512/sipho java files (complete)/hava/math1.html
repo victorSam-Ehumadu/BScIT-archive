@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div style="padding: 10px; background-color: lemonchiffon; margin: 10px;">
+    <script>
+
+    // Example demonstrating the use of the Math object
+
+// 1. Generating a random number between 0 and 1
+let randomNumber = Math.random();
+document.write("<b>Random number between 0 and 1:</b> ", randomNumber + "<br>");
+
+// 2. Generating a random integer between 1 and 100
+let randomInt = Math.floor(Math.random() * 100) + 1;
+document.write(" <b> Random integer between 1 and 100:</b> ", randomInt + "<br>");
+
+// 3. Calculating the square root of a number
+let number = 16;
+let squareRoot = Math.sqrt(number );
+document.write(`<b>Square root of ${number} is: </b>`, squareRoot + "<br>");
+
+// 4. Rounding a number
+let decimalNumber = 4.7;
+let roundedNumber = Math.round(decimalNumber);
+document.write(`<b> ${decimalNumber} rounded is: </b>`, roundedNumber + "<br>");
+
+// 5. Finding the maximum value in an array
+let numbers = [5, 12, 8, 21, 3];
+let maxNumber = Math.max(...numbers);
+document.write("<b>The maximum value in the array is:</b>  ", maxNumber + "<br>");
+
+// 6. Finding the minimum value in an array
+let minNumber = Math.min(...numbers);
+document.write("<b>The minimum value in the array is: </b> ", minNumber + "<br>");
+
+// 7. Calculating the power of a number (e.g., 2 to the power of 3)
+let base = 2;
+let exponent = 3;
+let power = Math.pow(base, exponent);
+document.write(`<b>${base} to the power of ${exponent} is:  </b>`, power + "<br>");
+
+   </script>
+
+</div>
+
+</body>
+
+</html>

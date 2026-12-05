@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If statement 2</title>
+</head>
+<body>
+    <h1>Determine if the age of allows them to enter the club</h1>
+    
+    <p>This is one condition if statement with an operator</p>
+    <br>
+    <p id="gg"></p>
+    
+    <script>
+        
+            // Second Example using two condition
+             let number = prompt("Please enter any number of your choice")  // entering the number of your choice
+            if(number < 50){
+                document.getElementById("gg").innerHTML = "You're too young my brother, seek help";
+            }else if(number > 50){
+                document.getElementById("gg").innerHTML = "You're going somewhere my brother, we see you";
+            }else{
+                    document.getElementById("gg").innerHTML = "Ayi, my brother, Just do you"
+                }
+                    
+    </script>
+</body>
+</html>

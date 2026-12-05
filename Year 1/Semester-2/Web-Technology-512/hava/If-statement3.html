@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If statement 3</title>
+</head>
+<body>
+    <h2>This is a two condition if statement</h2>
+
+    <p>Writing if statement that satisfies 2 condtions at once</p>
+
+    <script>
+        // third Example with logical operators
+                let v = prompt("Please enter your name")  // inserting your name
+                let x = prompt("Please enter your age");   //inserting your age
+                let l = prompt("Please gender: Male or Female");  // inserting your gender
+____
+                    if(x < 18 && l === "Male"){         // if statement begins, where if age is less than 18 and gender is male
+                        document.write(v + " is under and they are " + l)   // the output if the condition is met
+                    } else if(x < 18 && l === "Female"){      //second condtion 
+                        document.write( v + " is under age and they are " + l)     //output is the conditon met
+                    }else if(x > 18 && l === "Male"){                // third condition 
+                        document.write(v + " is not under age and they are " + l)  // output if condtion met
+                    }else if(x > 18 && l === "Female"){                              // 4th condition
+                        document.write(v + " is not under age and they are " + l)  // output
+                    }else{
+                        document.write(v + " we are not sure about them")           // default condition
+                    }
+    </script>
+</body>
+</html>

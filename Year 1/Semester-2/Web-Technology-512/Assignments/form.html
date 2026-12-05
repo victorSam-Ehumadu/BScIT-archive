@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+    <style>
+        html, body {
+            height: 100%; /* Make sure the body takes the full height */
+            margin: 0; /* Remove default margin */
+            font-family: Arial, sans-serif; /* Set a default font */
+        }
+
+        .container {
+            display: flex;
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            height: 100%; /* Full height of the viewport */
+        }
+
+        h1 {
+            text-align: center; /* Center the heading */
+            margin-bottom: 20px; /* Add some space below the heading */
+        }
+
+        form {
+            border: 1px solid #ccc; /* Add a border */
+            padding: 30px; /* Increase padding */
+            border-radius: 10px; /* Round the corners */
+            background-color: #f9f9f9; /* Background color */
+            width: 400px; /* Set a fixed width for the form */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+        }
+
+        label {
+            font-weight: bold; /* Make labels bold */
+            margin-top: 10px; /* Add space above labels */
+            display: block; /* Make labels block elements */
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="time"],
+        input[list] {
+            width: 100%; /* Make inputs take full width */
+            padding: 10px; /* Add padding to inputs */
+            margin: 10px 0; /* Add margin between inputs */
+            border: 1px solid #ccc; /* Add border to inputs */
+            border-radius: 5px; /* Round the corners of inputs */
+        }
+
+        button {
+            padding: 10px 15px; /* Add padding to the button */
+            background-color: #4CAF50; /* Green background */
+            color: white; /* White text */
+            border: none; /* Remove border */
+            border-radius: 5px; /* Round the corners */
+            cursor: pointer; /* Change cursor on hover */
+            font-size: 16px; /* Increase font size */
+            margin-top: 10px; /* Add space above the button */
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #45a049; /* Darker green on hover */
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Bumble's Family 25th Anniversary Invitation</h1>
+
+    <div class="container">
+        <form onsubmit="return storeInput();">
+            <label>Full Name:</label>
+            <input type="text" name="name" id="f1" required>
+
+            <label>Phone Number:</label>
+            <input type="text" name="number" id="f2" maxlength="10" required>
+
+            <label>Email Address:</label>
+            <input type="text" name="email" id="f3" required>
+
+            <label>Number of Attendees:</label>
+            <input type="number" name="numAttendees" id="f4" min="0" required>
+
+            <label>Arrival Time:</label>
+            <input type="time" name="arrivaltime" id="f5" required>
+
+            <label>Menu Preference:</label>
+            <input list="f6" name="menuPref" id="f6-input" required>
+            <datalist id="f6">
+                <option value="Vegan">
+                <option value="Vegetarian">
+                <option value="Meat">
+            </datalist>
+
+            <label>Select Table Options:</label>
+            <input list="f7" name="tables" id="f7-input" required>
+            <datalist id="f7">
+                <option value="Table 1">
+                <option value="Table 2">
+                <option value="Table 3">
+                <option value="Table 4">
+                <option value="Table 5">
+                <option value="Table 6">
+            </datalist>
+
+            <button type="submit">Submit!</button>
+        </form>
+    </div>
+
+    <script>
+        function storeInput() {
+            for (let i = 1; i <= 7; i++) {
+                let inputElement = document.getElementById(`f${i}`);
+                if (inputElement) {
+                    let inputVal = inputElement.value;
+                    localStorage.setItem(`inputValue${i}`, inputVal);
+                }
+            }
+            let menuPrefElement = document.getElementById('f6-input');
+            if (menuPrefElement) {
+                localStorage.setItem('inputValue6', menuPrefElement.value);
+            }
+
+            let tableOptionsElement = document.getElementById('f7-input');
+            if (tableOptionsElement) {
+                localStorage.setItem('inputValue7', tableOptionsElement.value);
+            }
+
+            window.location.href = "invitation.html";
+            return false; // Prevent form submission
+        }
+    </script>
+
+</body>
+</html>

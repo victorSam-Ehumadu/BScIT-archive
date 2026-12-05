@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MAL700 — Machine Learning Revision</title>
+<style>
+  :root{
+    --navy:#0a1628;
+    --navy2:#0f2138;
+    --panel:#122A45;
+    --cyan:#3ee6e0;
+    --cyan-dim:#1d7a78;
+    --text:#dce8f0;
+    --text-dim:#8aa2b8;
+    --amber:#f2b134;
+    --rose:#ef5b6c;
+    --good:#4fd689;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;height:100%;
+    background:var(--navy);
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    color:var(--text);
+    overflow:hidden;
+  }
+  #deck{
+    position:relative;
+    height:100vh;
+    width:100vw;
+  }
+  .slide{
+    position:absolute;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    padding:48px 72px 40px 72px;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(62,230,224,0.08), transparent 45%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy2) 100%);
+    animation:fadein .4s ease;
+  }
+  .slide.active{display:flex;}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--cyan);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  h1{
+    font-size:40px;
+    margin:0 0 4px 0;
+    color:#fff;
+    font-weight:700;
+    letter-spacing:-0.5px;
+  }
+  h2{
+    font-size:30px;
+    margin:0 0 18px 0;
+    color:#fff;
+    font-weight:700;
+    border-left:4px solid var(--cyan);
+    padding-left:16px;
+  }
+  h3{
+    color:var(--cyan);
+    font-size:17px;
+    margin:0 0 8px 0;
+    font-weight:600;
+  }
+  p, li{
+    font-size:16px;
+    line-height:1.55;
+    color:var(--text);
+  }
+  .subtitle{color:var(--text-dim);font-size:17px;margin-bottom:0;}
+  .content{flex:1;overflow-y:auto;padding-right:8px;}
+  .content::-webkit-scrollbar{width:6px;}
+  .content::-webkit-scrollbar-thumb{background:var(--cyan-dim);border-radius:3px;}
+
+  .card{
+    background:var(--panel);
+    border:1px solid rgba(62,230,224,0.15);
+    border-radius:10px;
+    padding:18px 20px;
+    margin-bottom:14px;
+  }
+  .card.good{border-color:rgba(79,214,137,0.35);}
+  .card.bad{border-color:rgba(239,91,108,0.35);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  ul{margin:6px 0;padding-left:20px;}
+  li{margin-bottom:4px;}
+  .tag{
+    display:inline-block;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-weight:700;
+    padding:2px 10px;
+    border-radius:20px;
+    margin-bottom:8px;
+  }
+  .tag.cyan{background:rgba(62,230,224,0.15);color:var(--cyan);}
+  .tag.amber{background:rgba(242,177,52,0.15);color:var(--amber);}
+  .tag.rose{background:rgba(239,91,108,0.15);color:var(--rose);}
+  .tag.good{background:rgba(79,214,137,0.15);color:var(--good);}
+
+  code, .code{
+    display:block;
+    background:#081221;
+    border:1px solid rgba(62,230,224,0.2);
+    border-radius:8px;
+    padding:12px 16px;
+    font-family:'Consolas','Courier New',monospace;
+    font-size:13.5px;
+    color:#a9f0ec;
+    white-space:pre-wrap;
+    line-height:1.5;
+    margin:10px 0;
+  }
+  .formula{
+    text-align:center;
+    font-size:22px;
+    color:var(--amber);
+    font-family:'Cambria',serif;
+    padding:14px;
+    background:rgba(242,177,52,0.06);
+    border-radius:8px;
+    margin:10px 0;
+  }
+  table{width:100%;border-collapse:collapse;margin:8px 0;}
+  th,td{
+    text-align:left;
+    padding:10px 12px;
+    font-size:14.5px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  th{color:var(--cyan);font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+  .cm-cell{
+    text-align:center;
+    font-weight:700;
+    font-size:16px;
+    border-radius:6px;
+  }
+  .tp{background:rgba(79,214,137,0.2);color:var(--good);}
+  .tn{background:rgba(79,214,137,0.2);color:var(--good);}
+  .fp{background:rgba(239,91,108,0.2);color:var(--rose);}
+  .fn{background:rgba(239,91,108,0.2);color:var(--rose);}
+
+  .footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:14px;
+    padding-top:10px;
+    border-top:1px solid rgba(255,255,255,0.06);
+  }
+  .module-tag{font-size:12px;color:var(--text-dim);letter-spacing:1px;}
+  .progress{display:flex;gap:5px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.15);cursor:pointer;transition:.2s;}
+  .dot.active{background:var(--cyan);width:20px;border-radius:4px;}
+
+  .nav-btn{
+    position:fixed;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(18,42,69,0.85);
+    border:1px solid rgba(62,230,224,0.3);
+    color:var(--cyan);
+    width:42px;height:42px;
+    border-radius:50%;
+    font-size:18px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    z-index:50;
+    transition:.2s;
+  }
+  .nav-btn:hover{background:rgba(62,230,224,0.2);}
+  #prevBtn{left:20px;}
+  #nextBtn{right:20px;}
+
+  .slide-counter{
+    position:fixed;
+    top:20px;right:28px;
+    font-size:12px;
+    color:var(--text-dim);
+    letter-spacing:1px;
+    z-index:50;
+  }
+
+  .vs-split{display:flex;gap:20px;align-items:stretch;}
+  .vs-col{flex:1;}
+  .vs-divider{
+    display:flex;align-items:center;justify-content:center;
+    color:var(--amber);font-weight:700;font-size:14px;
+    width:30px;
+  }
+  .example-tag{
+    font-size:12px;color:var(--text-dim);font-style:italic;margin-top:6px;
+  }
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+<!-- 1: TITLE -->
+<div class="slide active">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;">
+    <div class="eyebrow">Richfield Graduate Institute of Technology · Faculty of IT</div>
+    <h1 style="font-size:56px;">MAL700</h1>
+    <h1 style="font-size:32px;color:var(--cyan);font-weight:600;margin-top:-6px;">Machine Learning — Revision Deck</h1>
+    <p class="subtitle" style="margin-top:18px;max-width:600px;">
+      A consolidated walk-through of the core exam themes: from supervised learning
+      foundations through neural networks to modern LLMs and Transformers.
+    </p>
+    <div style="margin-top:30px;display:flex;gap:10px;flex-wrap:wrap;max-width:640px;">
+      <span class="tag cyan">Supervised Learning</span>
+      <span class="tag cyan">Regression &amp; Classification</span>
+      <span class="tag amber">Bias–Variance</span>
+      <span class="tag amber">Overfitting</span>
+      <span class="tag good">Neural Networks</span>
+      <span class="tag good">LLMs &amp; Transformers</span>
+      <span class="tag rose">Evaluation Metrics</span>
+    </div>
+  </div>
+  <div class="footer">
+    <span class="module-tag">MAL700 · REVISION</span>
+    <span class="module-tag">Use → or click to begin</span>
+  </div>
+</div>
+
+<!-- 2: SUPERVISED LEARNING -->
+<div class="slide">
+  <div class="eyebrow">Chapter 1 &amp; 3</div>
+  <h2>Supervised Learning</h2>
+  <div class="content">
+    <div class="card">
+      <p>Supervised learning trains a model on <strong>labelled data</strong> — every training example
+      has a known input (X) and output (Y). The algorithm learns a mapping function
+      <strong>f: X → Y</strong> by adjusting its parameters to minimise the error between predicted
+      and actual values. Once trained, it predicts outputs for unseen data.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Key characteristics</h3>
+        <ul>
+          <li><strong>Labelled data</strong> — known input-output pairs</li>
+          <li><strong>Learning function</strong> — approximates the input-output relationship</li>
+          <li><strong>Error minimisation</strong> — training optimises parameters against a loss</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Two supervised tasks</h3>
+        <ul>
+          <li><strong>Classification</strong> — predicting a category, e.g. flagging a fraudulent EFT transaction</li>
+          <li><strong>Regression</strong> — predicting a continuous number, e.g. predicting monthly electricity usage (kWh) for a Durban household</li>
+        </ul>
+      </div>
+    </div>
+    <p class="example-tag">Contrast: unsupervised learning has no labels — it finds hidden structure (e.g. clustering retail customers by spending behaviour) — and reinforcement learning learns via reward/penalty feedback.</p>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 3: REGRESSION VS CLASSIFICATION -->
+<div class="slide">
+  <div class="eyebrow">Chapter 1 &amp; 4</div>
+  <h2>Regression vs Classification</h2>
+  <div class="content">
+    <p>Both are supervised learning tasks. The distinguishing question:
+    <strong>is the output continuous or discrete?</strong></p>
+    <div class="vs-split">
+      <div class="vs-col card good">
+        <span class="tag good">Regression</span>
+        <h3>Continuous output</h3>
+        <ul>
+          <li>Predicts a real-valued number</li>
+          <li>e.g. predicting the selling price of a house in Umhlanga from size, location and age</li>
+          <li>e.g. forecasting a KZN sugarcane farm's yield from rainfall data</li>
+          <li>Algorithms: Linear, Polynomial, Decision Tree Regression</li>
+        </ul>
+      </div>
+      <div class="vs-divider">VS</div>
+      <div class="vs-col card rose">
+        <span class="tag rose">Classification</span>
+        <h3>Discrete output</h3>
+        <ul>
+          <li>Predicts a category / class label</li>
+          <li>Binary: e.g. "Is this email spam?"</li>
+          <li>Multiclass: e.g. identifying the language of a webpage</li>
+          <li>Algorithms: Logistic Regression, k-NN, SVM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card"><p><strong>Quick test:</strong> if the answer could sensibly be "R1,245,000.50", it's regression.
+    If the answer is one of a fixed set of labels ("spam"/"not spam"), it's classification.</p></div>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 4: LINEAR REGRESSION -->
+<div class="slide">
+  <div class="eyebrow">Chapter 3.3</div>
+  <h2>Linear Regression</h2>
+  <div class="content">
+    <p>Assumes a <strong>linear relationship</strong> between independent variable X and dependent variable Y:</p>
+    <div class="formula">Y = mX + b</div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Parameters</h3>
+        <ul>
+          <li><strong>m</strong> (slope) — how much Y changes per unit change in X</li>
+          <li><strong>b</strong> (intercept) — predicted Y when X = 0</li>
+          <li>Estimated via <strong>least squares</strong>: minimises the sum of squared differences between actual and predicted values</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Key assumptions</h3>
+        <ul>
+          <li>Linearity between X and Y</li>
+          <li>Independence of observations</li>
+          <li>Homoscedasticity (constant error variance)</li>
+          <li>Normally distributed errors</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Worked example — predicting a Durban house price</h3>
+    <div class="code">from sklearn.linear_model import LinearRegression
+import numpy as np
+
+# Square footage vs price (R'000s)
+X = np.array([1200, 1500, 1800, 2100, 2500]).reshape(-1, 1)
+y = np.array([220, 270, 320, 370, 420])
+
+model = LinearRegression()
+model.fit(X, y)
+
+predicted = model.predict([[2000]])
+print(f"Predicted price: R{predicted[0]:.2f}K")</div>
+    <p class="example-tag">Each coefficient is directly interpretable — a big advantage over "black box" models like neural networks.</p>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 5: BIAS-VARIANCE -->
+<div class="slide">
+  <div class="eyebrow">Chapter 1.6</div>
+  <h2>The Bias–Variance Tradeoff</h2>
+  <div class="content">
+    <p>A fundamental tension between model complexity and generalisation. Every model's total error
+    is a mix of bias, variance, and irreducible noise.</p>
+    <div class="grid2">
+      <div class="card bad">
+        <span class="tag rose">Bias</span>
+        <p>Error from a model being <strong>too simplistic</strong> to capture the underlying structure.
+        High-bias models (e.g. plain linear regression on few features) <strong>underfit</strong> —
+        they perform poorly even on training data.</p>
+      </div>
+      <div class="card bad">
+        <span class="tag amber">Variance</span>
+        <p>Error from a model being <strong>too sensitive</strong> to small fluctuations in training
+        data. High-variance models (e.g. deep, over-parameterised networks) <strong>overfit</strong> —
+        great on training data, poor on unseen data.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Reducing variance</h3>
+      <ul>
+        <li>Simplify the model (e.g. reduce polynomial degree)</li>
+        <li>Increase the amount of training data</li>
+        <li>Apply regularisation (L1/L2 penalties) to constrain complexity</li>
+      </ul>
+      <p style="margin-top:8px;"><strong>Goal:</strong> a well-balanced model minimises bias <em>and</em> variance together —
+      neither extreme gives good real-world performance.</p>
+    </div>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 6: OVERFITTING VS UNDERFITTING -->
+<div class="slide">
+  <div class="eyebrow">Chapter 1.4</div>
+  <h2>Overfitting vs Underfitting</h2>
+  <div class="content">
+    <div class="vs-split">
+      <div class="vs-col card bad">
+        <span class="tag rose">Overfitting</span>
+        <p>Model learns the <strong>noise</strong> instead of the underlying pattern. Performs
+        very well on training data but poorly on new data.</p>
+        <p class="example-tag">e.g. a degree-10 polynomial that snakes through every single training point</p>
+      </div>
+      <div class="vs-divider">VS</div>
+      <div class="vs-col card bad">
+        <span class="tag amber">Underfitting</span>
+        <p>Model is <strong>too simple</strong> to capture the pattern in the data — leads to poor
+        performance even on the training set itself.</p>
+        <p class="example-tag">e.g. fitting a straight line to a clearly non-linear (sine-wave-shaped) relationship</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>The middle ground: generalisation</h3>
+      <p>The right model complexity sits between the two extremes — fitting the true underlying
+      pattern of student exam scores vs study hours, for instance, without chasing every noisy
+      fluctuation. Finding this balance is exactly what the bias-variance tradeoff describes.</p>
+    </div>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 7: FEATURE SELECTION VS EXTRACTION -->
+<div class="slide">
+  <div class="eyebrow">Chapter 1.7</div>
+  <h2>Feature Selection vs Feature Extraction</h2>
+  <div class="content">
+    <p>Both are feature engineering steps that prepare raw data for a model — but they work
+    in opposite directions.</p>
+    <div class="grid2">
+      <div class="card">
+        <span class="tag cyan">Feature Selection</span>
+        <p>Identifies and keeps the <strong>most relevant existing features</strong>, discarding
+        the rest. Reduces overfitting risk from noisy or irrelevant columns.</p>
+        <ul>
+          <li>Filter methods — statistical tests (e.g. correlation)</li>
+          <li>Result: a <strong>subset</strong> of the original features</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag cyan">Feature Extraction</span>
+        <p>Transforms raw data into <strong>new numerical representations</strong> — especially
+        important for unstructured data like text or images.</p>
+        <ul>
+          <li>e.g. PCA creating new "principal components" from combinations of original features</li>
+          <li>Result: <strong>brand-new features</strong> derived from the originals</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <p><strong>Rule of thumb:</strong> selection <em>chooses</em> from what you already have;
+      extraction <em>creates</em> something new from it.</p>
+    </div>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 8: STANDARDSCALER AND DATA LEAKAGE -->
+<div class="slide">
+  <div class="eyebrow">Chapter 2.3</div>
+  <h2>StandardScaler &amp; Data Leakage</h2>
+  <div class="content">
+    <div class="card">
+      <h3>StandardScaler</h3>
+      <p>Feature scaling ensures all variables contribute equally to training. Without it,
+      distance-based algorithms (SVM, k-NN) become biased toward large-magnitude features
+      (e.g. a Rand salary in the hundreds of thousands vs. an age in the tens).
+      <strong>StandardScaler</strong> standardises each feature to zero mean and unit variance.</p>
+      <div class="code">from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+scaled_data = scaler.fit_transform(data)</div>
+    </div>
+    <div class="card bad">
+      <h3>Data Leakage</h3>
+      <p>Occurs when information from outside the training set — often the test set —
+      "leaks" into the training process, producing unrealistically good results that
+      collapse in production.</p>
+      <ul>
+        <li><strong>Common cause:</strong> calling <code style="display:inline;padding:2px 6px;">fit_transform()</code>
+        on the <em>whole</em> dataset before splitting, so the scaler "sees" test-set statistics</li>
+        <li><strong>Correct order:</strong> split first with <code style="display:inline;padding:2px 6px;">train_test_split()</code>,
+        then <code style="display:inline;padding:2px 6px;">fit()</code> the scaler on training data only,
+        and merely <code style="display:inline;padding:2px 6px;">transform()</code> the test data</li>
+      </ul>
+      <div class="code">X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)   # fit on train only
+X_test_scaled  = scaler.transform(X_test)        # only transform test</div>
+    </div>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 9: NEURAL NETWORK ARCHITECTURE -->
+<div class="slide">
+  <div class="eyebrow">Chapter 6.1 – 6.3</div>
+  <h2>Neural Network Architecture</h2>
+  <div class="content">
+    <p>An artificial neural network is a predictive model loosely inspired by how brain neurons
+    fire. Each artificial neuron computes a weighted sum of its inputs and passes the result
+    through an activation function.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Perceptron — the building block</h3>
+        <p>The simplest neural network: takes n inputs, computes a weighted sum + bias, and
+        "fires" if that sum crosses a threshold.</p>
+        <div class="formula" style="font-size:16px;">output = step( Σ(weight·input) + bias )</div>
+        <p class="example-tag">A single perceptron can model AND / OR / NOT gates — but not XOR.</p>
+      </div>
+      <div class="card">
+        <h3>Feed-forward network — the full architecture</h3>
+        <ul>
+          <li><strong>Input layer</strong> — receives raw features, passes them forward unchanged</li>
+          <li><strong>Hidden layer(s)</strong> — each neuron takes the previous layer's outputs, computes, and passes results onward</li>
+          <li><strong>Output layer</strong> — produces the final prediction</li>
+        </ul>
+        <p>Layers are stacked so the network can solve problems (like XOR) a single perceptron cannot.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 10: RELU VS SIGMOID -->
+<div class="slide">
+  <div class="eyebrow">Chapter 6.3 &amp; 6.8</div>
+  <h2>ReLU vs Sigmoid</h2>
+  <div class="content">
+    <div class="vs-split">
+      <div class="vs-col card">
+        <span class="tag cyan">Sigmoid</span>
+        <div class="formula" style="font-size:16px;">σ(t) = 1 / (1 + e⁻ᵗ)</div>
+        <p>Squashes any input into a smooth curve between 0 and 1. Historically used because
+        it's a smooth, differentiable stand-in for the step function.</p>
+        <ul>
+          <li>sigmoid(0) = 0.5 — a neuron with zero input still outputs a positive value</li>
+          <li>Gradient shrinks toward 0 for very large/small inputs → gradients can
+          <strong>"saturate"</strong> and weights get stuck</li>
+        </ul>
+      </div>
+      <div class="vs-divider">VS</div>
+      <div class="vs-col card good">
+        <span class="tag good">ReLU</span>
+        <div class="formula" style="font-size:16px;">ReLU(x) = max(0, x)</div>
+        <p>0 for negative inputs, identity for positive inputs. The popular modern
+        replacement in larger networks.</p>
+        <ul>
+          <li>No saturation on the positive side — gradients flow more freely</li>
+          <li>Cheap to compute</li>
+          <li>Used heavily in hidden layers of deep networks</li>
+        </ul>
+      </div>
+    </div>
+    <p class="example-tag">Note: tanh is a related sigmoid-shaped alternative ranging −1 to 1, outputting 0 at input 0.</p>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 11: DROPOUT -->
+<div class="slide">
+  <div class="eyebrow">Chapter 6.10</div>
+  <h2>Dropout</h2>
+  <div class="content">
+    <div class="card">
+      <p>A regularisation technique to combat <strong>overfitting</strong> in neural networks.
+      During training, each neuron's output is randomly set to 0 with some fixed probability
+      <strong>p</strong> — the network is forced not to rely too heavily on any single neuron.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Training time</h3>
+        <ul>
+          <li>Random mask of 0s/1s generated per forward pass</li>
+          <li>Selected neuron outputs are zeroed</li>
+          <li>Gradients only flow through surviving ("un-dropped") neurons</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Evaluation time</h3>
+        <ul>
+          <li>No neurons are dropped</li>
+          <li>Outputs are scaled down uniformly by (1 − p) so magnitudes stay comparable to training</li>
+        </ul>
+      </div>
+    </div>
+    <div class="code">class Dropout(Layer):
+    def __init__(self, p: float):
+        self.p = p
+        self.train = True
+
+    def forward(self, input):
+        if self.train:
+            self.mask = [0 if random() < self.p else 1 for _ in input]
+            return input * self.mask          # zero out some neurons
+        else:
+            return input * (1 - self.p)       # scale down uniformly</div>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 12: CROSS ENTROPY -->
+<div class="slide">
+  <div class="eyebrow">Chapter 6.9</div>
+  <h2>Softmax &amp; Cross-Entropy</h2>
+  <div class="content">
+    <div class="card">
+      <h3>Why softmax first</h3>
+      <p>For classification, we want the network's output to look like a
+      <strong>probability distribution</strong> over classes (each value between 0–1, summing to 1).
+      The softmax function converts raw output scores into exactly that, by exponentiating
+      each value and dividing by the sum of all exponentials.</p>
+    </div>
+    <div class="card">
+      <h3>Cross-Entropy Loss</h3>
+      <p>Once outputs are probabilities, <strong>cross-entropy</strong> (also called negative log
+      likelihood) is the standard loss function for classification. It measures how far the
+      predicted probability distribution is from the true one — minimising cross-entropy is
+      the same as maximising the likelihood of the observed (correct) labels.</p>
+      <ul>
+        <li>Low cross-entropy → model assigns high probability to the correct class</li>
+        <li>Softmax is usually built into the <em>loss function</em>, not the network itself — this keeps
+        the gradient computation simple</li>
+      </ul>
+    </div>
+    <p class="example-tag">Example: for a 2-class problem, an output of [0.4, 0.6] reads as "40% class A, 60% class B" — cross-entropy then penalises the model based on how far this was from the true label.</p>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 13: PRECISION RECALL F1 -->
+<div class="slide">
+  <div class="eyebrow">Chapter 1.5 &amp; 4</div>
+  <h2>Precision, Recall &amp; F1</h2>
+  <div class="content">
+    <p>Accuracy alone is misleading on imbalanced data. These three metrics give a fuller picture,
+    built from the confusion matrix categories (TP, FP, FN, TN).</p>
+    <div class="grid3">
+      <div class="card">
+        <span class="tag cyan">Precision</span>
+        <div class="formula" style="font-size:17px;">TP / (TP + FP)</div>
+        <p>Of everything predicted positive, how much was actually positive? Focuses on
+        avoiding <strong>false positives</strong>.</p>
+        <p class="example-tag">Priority in spam detection — don't want real emails marked as spam</p>
+      </div>
+      <div class="card">
+        <span class="tag cyan">Recall</span>
+        <div class="formula" style="font-size:17px;">TP / (TP + FN)</div>
+        <p>Of all actual positives, how many did we catch? Focuses on avoiding
+        <strong>false negatives</strong>.</p>
+        <p class="example-tag">Priority in medical diagnosis — don't want to miss real cases</p>
+      </div>
+      <div class="card">
+        <span class="tag cyan">F1 Score</span>
+        <div class="formula" style="font-size:17px;">2·(P·R)/(P+R)</div>
+        <p>The harmonic mean of precision and recall — balances both into a single number
+        when neither alone tells the full story.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p><strong>The tradeoff:</strong> pushing for higher recall (catch more positives) tends to
+      lower precision (more false alarms), and vice versa. Which one to prioritise
+      depends on the cost of each error type in the real-world application.</p>
+    </div>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 14: CONFUSION MATRIX -->
+<div class="slide">
+  <div class="eyebrow">Chapter 1.5</div>
+  <h2>Confusion Matrix</h2>
+  <div class="content">
+    <p>Categorises every prediction into one of four outcomes, comparing predicted vs actual class:</p>
+    <table>
+      <tr><th></th><th>Predicted Positive</th><th>Predicted Negative</th></tr>
+      <tr>
+        <td><strong>Actual Positive</strong></td>
+        <td class="cm-cell tp">TP<br><span style="font-size:11px;font-weight:400;">True Positive</span></td>
+        <td class="cm-cell fn">FN<br><span style="font-size:11px;font-weight:400;">False Negative</span></td>
+      </tr>
+      <tr>
+        <td><strong>Actual Negative</strong></td>
+        <td class="cm-cell fp">FP<br><span style="font-size:11px;font-weight:400;">False Positive</span></td>
+        <td class="cm-cell tn">TN<br><span style="font-size:11px;font-weight:400;">True Negative</span></td>
+      </tr>
+    </table>
+    <div class="grid2">
+      <div class="card">
+        <ul>
+          <li><strong>True Positive</strong> — correctly predicted positive (e.g. spam correctly flagged)</li>
+          <li><strong>False Positive</strong> — incorrectly predicted positive (Type I error)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul>
+          <li><strong>False Negative</strong> — incorrectly predicted negative (Type II error)</li>
+          <li><strong>True Negative</strong> — correctly predicted negative</li>
+        </ul>
+      </div>
+    </div>
+    <p class="example-tag">Precision, Recall and F1 are all calculated directly from these four counts.</p>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 15: LLMs -->
+<div class="slide">
+  <div class="eyebrow">Chapter 7.1</div>
+  <h2>Large Language Models (LLMs)</h2>
+  <div class="content">
+    <div class="card">
+      <p>LLMs are deep learning models built on the <strong>Transformer architecture</strong>,
+      trained on massive text datasets with billions of parameters, to process, understand,
+      and generate human-like text — powering translation, code generation, conversational AI,
+      and summarisation.</p>
+    </div>
+    <h3>Evolution of LLMs</h3>
+    <div class="grid2">
+      <div class="card">
+        <ul>
+          <li><strong>2013–2017 — Word Embeddings:</strong> Word2Vec, GloVe, FastText</li>
+          <li><strong>2018–2019 — Contextualised Representations:</strong> BERT introduces bidirectional context</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul>
+          <li><strong>2019–2021 — Autoregressive Models:</strong> the GPT series pioneers large-scale unsupervised pre-training</li>
+          <li><strong>2021–Present — Scaling Laws:</strong> GPT-4-class models show data + compute scale drives emergent capability</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Training pipeline</h3>
+    <ul>
+      <li><strong>Pre-training</strong> — self-supervised learning of general language patterns on huge corpora</li>
+      <li><strong>Fine-tuning</strong> — refined on a specific task/domain (e.g. legal or medical text)</li>
+      <li><strong>Instruction tuning</strong> — trained on human-annotated examples to better follow prompts</li>
+    </ul>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 16: TRANSFORMER ARCHITECTURE -->
+<div class="slide">
+  <div class="eyebrow">Chapter 7.2</div>
+  <h2>The Transformer Architecture</h2>
+  <div class="content">
+    <div class="card">
+      <p>Introduced by Vaswani et al. (2017), the Transformer replaced recurrent neural
+      networks (RNNs) with <strong>self-attention</strong>. Unlike RNNs, which process sequences
+      one step at a time, Transformers process an entire sequence <strong>in parallel</strong>,
+      improving efficiency and capturing long-range dependencies far more effectively.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Self-Attention Mechanism</h3>
+        <p>Lets the model weigh how important every other word in a sentence is when building
+        the representation of a given word — capturing context and relationships regardless
+        of distance in the sequence.</p>
+      </div>
+      <div class="card">
+        <h3>Multi-Head Attention</h3>
+        <p>Runs several self-attention mechanisms ("heads") in parallel, each learning to
+        capture a different type of relationship in the text, then combines the results.</p>
+        <div class="code">class MultiHeadAttention(nn.Module):
+    def __init__(self, embed_dim, num_heads):
+        self.attention = nn.MultiheadAttention(
+            embed_dim, num_heads)
+
+    def forward(self, x):
+        attn_output, _ = self.attention(x, x, x)
+        return attn_output</div>
+      </div>
+    </div>
+    <p class="example-tag">The Transformer is the shared backbone behind GPT, BERT, and LLaMA — the difference between them lies mainly in how they're trained and structured on top of this architecture.</p>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700</span><div class="progress" id="prog"></div></div>
+</div>
+
+<!-- 17: SUMMARY -->
+<div class="slide">
+  <div class="eyebrow">Quick Recap</div>
+  <h2>Revision Summary</h2>
+  <div class="content">
+    <div class="grid2">
+      <div class="card">
+        <h3>Foundations</h3>
+        <ul>
+          <li>Supervised learning = labelled data, learns f: X → Y</li>
+          <li>Regression → continuous output · Classification → discrete output</li>
+          <li>Linear regression: Y = mX + b, fit via least squares</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Model behaviour</h3>
+        <ul>
+          <li>Bias = underfitting risk · Variance = overfitting risk</li>
+          <li>Feature selection picks; feature extraction creates</li>
+          <li>Scale after splitting to avoid data leakage</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Neural networks</h3>
+        <ul>
+          <li>Perceptron → feed-forward layers (input/hidden/output)</li>
+          <li>ReLU avoids sigmoid's saturation problem</li>
+          <li>Dropout randomly disables neurons to fight overfitting</li>
+          <li>Softmax + cross-entropy for classification loss</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Evaluation &amp; LLMs</h3>
+        <ul>
+          <li>Confusion matrix → TP, FP, FN, TN</li>
+          <li>Precision (FP-averse), Recall (FN-averse), F1 (balance)</li>
+          <li>LLMs run on Transformers → self-attention, processed in parallel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span class="module-tag">MAL700 · END OF DECK</span><div class="progress" id="prog"></div></div>
+</div>
+
+</div>
+
+<button class="nav-btn" id="prevBtn">‹</button>
+<button class="nav-btn" id="nextBtn">›</button>
+<div class="slide-counter" id="counter"></div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function renderProgress(){
+    document.querySelectorAll('.progress').forEach(p=>{
+      p.innerHTML = '';
+      slides.forEach((_, i)=>{
+        const d = document.createElement('div');
+        d.className = 'dot' + (i===current ? ' active' : '');
+        d.onclick = () => goTo(i);
+        p.appendChild(d);
+      });
+    });
+  }
+
+  function goTo(i){
+    if(i<0 || i>=slides.length) return;
+    slides[current].classList.remove('active');
+    current = i;
+    slides[current].classList.add('active');
+    document.getElementById('counter').textContent = (current+1) + ' / ' + slides.length;
+    renderProgress();
+  }
+
+  document.getElementById('prevBtn').onclick = () => goTo(current-1);
+  document.getElementById('nextBtn').onclick = () => goTo(current+1);
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight' || e.key === ' ') goTo(current+1);
+    if(e.key === 'ArrowLeft') goTo(current-1);
+  });
+
+  document.getElementById('counter').textContent = '1 / ' + slides.length;
+  renderProgress();
+</script>
+
+</body>
+</html>

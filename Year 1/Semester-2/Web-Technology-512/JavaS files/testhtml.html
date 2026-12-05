@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <p id = 'gg'></p>
+        <script>
+            var peri = Number(prompt("What is the perimeter of the triangle? "));
+            var side1 = Number(prompt("What is the measurement of the first side? "));
+            var side2 = Number(prompt("What is the measurement of the second side? "));
+            var side3 = Number(prompt("What is the measurement of the third side? "));
+
+            function Areaoftriangle(a, b, c) {
+                var s = (a+b+c)/2
+                var area = Math.sqrt(peri*(s-a)*(s-b)*(s-c))
+                return area
+            }
+
+            let triangle = Areaoftriangle(side1, side2, side3)
+        
+            document.getElementById('gg').innerHTML =
+                "The perimetre is " + peri + "<br>" +
+                "The measurement of the first side is " + side1 + "<br>" +
+                "The measurement of the second side is " + side2 + "<br>" +
+                "The measurement of the third side is " + side3 + "<br>" +
+                "The area of the triangle is " + triangle.toFixed(2);
+
+                
+        </script>
+    </body>
+</html>

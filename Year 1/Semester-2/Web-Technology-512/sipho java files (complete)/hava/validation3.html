@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+   <!-- <div style="background-color: antiquewhite; padding: 20px; margin: 30px; border-style: groove;"> -->
+    <!--Creating a form-->
+  <form>
+    <label for="name">Name</label><br>
+   <input type="text" size="15" value="" id = "textbox_1">
+    <br>
+    <br>
+    <input type="button" value="Send" onclick="validate()">
+  </form>  
+
+  <script>
+    //creating a function connected to the button
+    function validate(){
+        //checking if the input type under name is empty
+        if (document.getElementById("textbox_1").value ==""){
+
+            //if is is empty, then change the backgroud color to red
+            document.getElementById("textbox_1").style.backgroundColor="red";
+          
+        }
+    }
+
+  </script>
+  </div>
+</body>
+</html>

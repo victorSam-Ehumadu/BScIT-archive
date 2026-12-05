@@ -1,0 +1,11 @@
+1. RecyclerView: 
+the roles of RecyclerView, 
+Adapter, 
+ViewHolder and LayoutManager, 
+plus writing an Adapter and wiring it in an activity.
+
+2. SQLite: 
+CREATE TABLE, 
+SQLiteOpenHelper, 
+INSERT/SELECT/UPDATE/DELETE, 
+and reading results with a Cursor into an ArrayList.

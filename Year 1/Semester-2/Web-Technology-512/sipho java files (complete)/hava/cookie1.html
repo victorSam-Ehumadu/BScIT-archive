@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--Reading cookies-->
+
+    <form name="myform" action="">
+        Enter Name:
+        <input type="text" name="customer"><br>
+        <input type="button" value="set cookie" onclick="WriteCookie()">
+    </form>
+
+ 
+    <script>
+        <!--
+            function WriteCookie() {
+
+                let allcookies = document.cookie;
+                alert("all cookies :" + allcookies );
+
+                //get all the cookies pairs in an array
+                cookiearray = allcookies.split(";")
+
+                //now take key values pair out of this array
+
+                for (let i = 0; i < cookiearray.length; i++){
+                    name = cookiearray[i].split("=")[0];
+                    value = cookiearray[i].split("=")[1];
+                    alert("Key is : " + name + "and value is : "  + value)
+                }
+
+              
+            }   
+        -->
+    </script>
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 Part 4 - SQLite Database</title>
+<style>
+:root{
+  --bg:#071526; --panel:#0d2238; --panel2:#12314f; --green:#31d17c; --blue:#55a6ff;
+  --text:#ffffff; --muted:#d4e3f7; --ink:#071526; --light:#f6fbff; --warning:#ffef99;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.45;}
+body{overflow-x:hidden;}
+.deck{width:100%;}
+.slide{min-height:100vh;padding:5vh 7vw 7vh;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid rgba(255,255,255,.1);position:relative;}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(var(--green),var(--blue));}
+.slide.title{background:radial-gradient(circle at 80% 20%,#123b35 0,#071526 35%,#071526 100%);}
+.kicker{text-transform:uppercase;letter-spacing:.16em;color:var(--green);font-weight:800;font-size:clamp(.85rem,1.2vw,1.05rem);margin-bottom:1rem;}
+h1{font-size:clamp(2.1rem,4vw,4.4rem);line-height:1.05;margin:.1rem 0 1.3rem;color:#fff;letter-spacing:-.03em;}
+h2{font-size:clamp(1.4rem,2.3vw,2.2rem);line-height:1.1;margin:.2rem 0 1rem;color:#fff;}
+h3{font-size:clamp(1.05rem,1.4vw,1.35rem);margin:.2rem 0 .5rem;color:#fff;}
+p,li,td,th{font-size:clamp(1rem,1.55vw,1.45rem);}
+p.big{font-size:clamp(1.5rem,2.6vw,2.4rem);max-width:1100px;}
+.small-note,.bottom{color:var(--muted);font-size:clamp(.95rem,1.25vw,1.2rem);margin-top:1rem;}
+.card,.box,.note,.explain,.line-explain{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:1.15rem 1.25rem;box-shadow:0 8px 30px rgba(0,0,0,.18);}
+.card.good{border-color:rgba(49,209,124,.6)} .card.bad{border-color:rgba(255,140,140,.6)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1rem 0;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.three-big{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.three-big h2{color:var(--green);font-size:3.2rem;margin:0;}
+.simple-flow{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:1.2rem 0;}
+.simple-flow span,.pill{background:linear-gradient(135deg,var(--green),var(--blue));color:#06111f;padding:.6rem .9rem;border-radius:999px;font-weight:800;font-size:clamp(1rem,1.4vw,1.3rem);}
+.simple-flow b{font-size:2rem;color:#fff;}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin-top:1rem;}
+.timeline div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:1rem;border-radius:16px;color:#dbeafe;}
+.timeline .active{background:linear-gradient(135deg,#31d17c,#55a6ff);color:#071526;border:none;}
+.bullets{margin:0;padding-left:1.3rem;max-width:1100px;}
+.bullets li{margin:.55rem 0;}
+.steps{counter-reset:item;margin:0;padding:0;max-width:1150px;}
+.steps li{list-style:none;position:relative;margin:.7rem 0;padding:.85rem 1rem .85rem 4rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;}
+.steps li::before{counter-increment:item;content:counter(item);position:absolute;left:1rem;top:.75rem;background:var(--green);color:#071526;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font-weight:900;}
+.code{background:#f7fbff;color:#071526;border:1px solid #c8d8ea;border-left:7px solid var(--green);border-radius:16px;padding:1rem 1.1rem;white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:none;box-shadow:0 10px 35px rgba(0,0,0,.2);font-size:clamp(.85rem,1.18vw,1.08rem);line-height:1.35;tab-size:4;}
+code{font-family:Consolas,Monaco,'Courier New',monospace;background:rgba(255,255,255,.15);padding:.1rem .3rem;border-radius:6px;color:inherit;}
+.code code{background:transparent;padding:0;border-radius:0;color:#071526;}
+.data-table{width:100%;border-collapse:separate;border-spacing:0;margin:1rem 0;background:rgba(255,255,255,.05);border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.15);}
+.data-table th{background:linear-gradient(135deg,#31d17c,#55a6ff);color:#071526;text-align:left;font-weight:900;}
+.data-table th,.data-table td{padding:.75rem .9rem;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top;}
+.data-table tr:last-child td{border-bottom:0;}
+.data-table td{color:#eef6ff;}
+.data-table code{background:rgba(255,255,255,.15);color:#fff;}
+.note{border-color:rgba(255,239,153,.8);background:rgba(255,239,153,.12);color:#fff;}
+.explain,.line-explain{margin-top:1rem;color:#eef6ff;}
+.stack-flow{display:grid;gap:.8rem;max-width:900px;}
+.stack-flow div{background:rgba(255,255,255,.08);border-left:7px solid var(--green);padding:1rem 1.2rem;border-radius:16px;}
+.stack-flow span{color:var(--muted);}
+.checklist{display:grid;gap:.75rem;}
+.checklist label{display:flex;gap:.8rem;align-items:flex-start;background:rgba(255,255,255,.08);padding:1rem;border-radius:16px;border:1px solid rgba(255,255,255,.14);font-size:clamp(1rem,1.45vw,1.35rem);}
+.checklist input{width:1.25rem;height:1.25rem;accent-color:var(--green);margin-top:.25rem;}
+.questions{max-width:1100px;}
+.questions li{margin:.75rem 0;}
+details{background:rgba(49,209,124,.14);border:1px solid rgba(49,209,124,.4);border-radius:16px;padding:1rem;margin-top:1rem;color:#fff;}
+summary{font-weight:800;cursor:pointer;}
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(5,15,28,.88);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px);border-radius:999px;padding:.45rem .7rem;display:flex;gap:.6rem;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.nav button{border:0;background:#fff;color:#071526;padding:.55rem .9rem;border-radius:999px;font-weight:800;cursor:pointer;}
+.nav span{font-weight:800;color:#fff;min-width:72px;text-align:center;}
+.progress{position:fixed;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--green),var(--blue));z-index:20;width:0%;}
+@media(max-width:900px){.two,.grid4,.three-big,.timeline{grid-template-columns:1fr}.slide{padding:4vh 5vw 8vh}.code{font-size:.88rem}.nav{width:94%;justify-content:center}}
+@media print{.nav,.progress{display:none}.slide{min-height:auto;page-break-after:always;color:#000;background:#fff}.slide *{color:#000!important}.card,.box,.note,.explain,.line-explain,.steps li{border:1px solid #999;background:#fff}.code{border:1px solid #999}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide title">
+  <div class="kicker">SQLite Database</div>
+  <h1>Chapter 3 — Part 4</h1>
+  
+<p class="big">In this part, we prepare the app so contacts can be stored in a database.</p>
+<div class="simple-flow"><span>Contact form</span><b>→</b><span>Contact object</span><b>→</b><span>Database</span></div>
+<p class="small-note">Part 5 will connect the Save button to this database code.</p>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Quick reminder</div>
+  <h1>Where are we in Chapter 3?</h1>
+  
+<div class="timeline">
+  <div><b>Part 1</b><br>Build the interface</div>
+  <div><b>Part 2</b><br>Activate buttons/dialog</div>
+  <div><b>Part 3</b><br>SharedPreferences</div>
+  <div class="active"><b>Part 4</b><br>SQLite database</div>
+  <div><b>Part 5</b><br>Save + debug</div>
+</div>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Why SQLite?</div>
+  <h1>What is the problem we are solving?</h1>
+  
+<p>So far, the contact screen can collect information, but the information does not yet become permanent contact data.</p>
+<div class="two">
+  <div class="card bad"><h3>Without a database</h3><p>Typed data can disappear when the app closes or restarts.</p></div>
+  <div class="card good"><h3>With a database</h3><p>Contact data can be saved and used again later.</p></div>
+</div>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Do not confuse these two</div>
+  <h1>SharedPreferences vs SQLite</h1>
+  
+<div class="two">
+  <div class="card"><h3>SharedPreferences</h3><p>Best for small settings.</p><p><code>sortOrder = "ASC"</code></p></div>
+  <div class="card"><h3>SQLite</h3><p>Best for structured records.</p><p><code>name, phone, email, birthday...</code></p></div>
+</div>
+<p class="bottom">A contact has many fields, so SQLite is the better choice.</p>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Key terms</div>
+  <h1>Database words in simple English</h1>
+  
+<div class="grid4">
+  <div class="card"><h3>Database</h3><p>The file that stores the app data.</p></div>
+  <div class="card"><h3>Table</h3><p>A structured list inside the database.</p></div>
+  <div class="card"><h3>Row</h3><p>One saved record. One row = one contact.</p></div>
+  <div class="card"><h3>Column</h3><p>One field, such as name or phone number.</p></div>
+</div>
+
+</section>
+<section class="slide ">
+  <div class="kicker">What will be stored?</div>
+  <h1>The Contact table</h1>
+  
+<table class="data-table">
+<tr><th>Column</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>_id</td><td>Unique contact number</td><td>1</td></tr>
+<tr><td>contactname</td><td>Contact name</td><td>Thando Mkhize</td></tr>
+<tr><td>streetaddress</td><td>Street address</td><td>12 Long Road</td></tr>
+<tr><td>city</td><td>City</td><td>Durban</td></tr>
+<tr><td>phonenumber</td><td>Phone number</td><td>0311234567</td></tr>
+<tr><td>email</td><td>Email address</td><td>name@email.com</td></tr>
+<tr><td>birthday</td><td>Birthday value</td><td>Stored as text/millis</td></tr>
+</table>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Big picture first</div>
+  <h1>The three Java classes we need</h1>
+  
+<div class="three-big">
+  <div class="card"><h2>1</h2><h3>ContactDBHelper</h3><p>Creates or upgrades the database table.</p></div>
+  <div class="card"><h2>2</h2><h3>ContactDataSource</h3><p>Opens database and runs insert/update code.</p></div>
+  <div class="card"><h2>3</h2><h3>Contact</h3><p>Holds one contact's data in Java.</p></div>
+</div>
+<p class="bottom">Think of these as three different jobs, not one giant piece of code.</p>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Step-by-step</div>
+  <h1>Practical 1 — Create ContactDBHelper</h1>
+  <ol class="steps"><li>In Android Studio, open your MyContactList project.</li><li>Right-click the app package inside the <code>java</code> folder.</li><li>Choose <b>New → Java Class</b>.</li><li>Name the class <code>ContactDBHelper</code>.</li><li>This class will handle database creation and upgrades.</li></ol>
+</section>
+<section class="slide ">
+  <div class="kicker">Database helper</div>
+  <h1>What does ContactDBHelper do?</h1>
+  
+<p><code>ContactDBHelper</code> extends <code>SQLiteOpenHelper</code>.</p>
+<div class="explain"><b>Simple meaning:</b> Android gives us <code>SQLiteOpenHelper</code> so we do not manually create database files from scratch.</div>
+<pre class="code"><code>public class ContactDBHelper extends SQLiteOpenHelper {
+
+    // Database code will go here
+
+}</code></pre>
+</section>
+<section class="slide ">
+  <div class="kicker">Code 1 — imports and constants</div>
+  <h1>Start the helper class</h1>
+  <pre class="code"><code>import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class ContactDBHelper extends SQLiteOpenHelper {
+
+    private static final String DATABASE_NAME = "mycontacts.db";
+    private static final int DATABASE_VERSION = 1;
+
+}</code></pre>
+<div class="line-explain"><b>DATABASE_NAME</b> is the database file name.<br><b>DATABASE_VERSION</b> helps Android know when the database structure has changed.</div>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Why version number matters</div>
+  <h1>Important idea: database version</h1>
+  
+<p>When the database structure changes, Android compares the old version with the new version.</p>
+<div class="simple-flow"><span>Old version</span><b>→</b><span>New version</span><b>→</b><span>Run onUpgrade()</span></div>
+<div class="note">For now, keep the version as <code>1</code>. Only increase it when the table design changes.</div>
+</section>
+<section class="slide ">
+  <div class="kicker">Code 2 — CREATE TABLE</div>
+  <h1>Define the table using SQL</h1>
+  <pre class="code"><code>private static final String CREATE_TABLE_CONTACT =
+        "CREATE TABLE contact (" +
+        "_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+        "contactname TEXT NOT NULL, " +
+        "streetaddress TEXT, " +
+        "city TEXT, " +
+        "state TEXT, " +
+        "zipcode TEXT, " +
+        "phonenumber TEXT, " +
+        "cellnumber TEXT, " +
+        "email TEXT, " +
+        "birthday TEXT);";</code></pre>
+<p class="small-note">This string is not Java creating a screen. It is Java holding an SQL command.</p>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Explain the CREATE TABLE code</div>
+  <h1>What is SQL doing here?</h1>
+  
+<table class="data-table">
+<tr><th>SQL part</th><th>Simple meaning</th></tr>
+<tr><td><code>CREATE TABLE contact</code></td><td>Create a table called contact.</td></tr>
+<tr><td><code>_id INTEGER PRIMARY KEY AUTOINCREMENT</code></td><td>Create an automatic unique ID for every contact.</td></tr>
+<tr><td><code>contactname TEXT NOT NULL</code></td><td>Name must be stored and cannot be empty.</td></tr>
+<tr><td><code>streetaddress TEXT</code></td><td>Address is stored as text.</td></tr>
+<tr><td><code>birthday TEXT</code></td><td>Birthday is stored as a text value.</td></tr>
+</table>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Primary key</div>
+  <h1>Why is _id important?</h1>
+  
+<p><code>_id</code> is the unique number for each contact.</p>
+<div class="two">
+  <div class="card"><h3>Contact 1</h3><p><code>_id = 1</code></p><p>Thando</p></div>
+  <div class="card"><h3>Contact 2</h3><p><code>_id = 2</code></p><p>Ayesha</p></div>
+</div>
+<p class="bottom">When we update a contact later, the app uses this ID to know which row must change.</p>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Code 3 — constructor</div>
+  <h1>Add the constructor</h1>
+  <pre class="code"><code>public ContactDBHelper(Context context) {
+    super(context, DATABASE_NAME, null, DATABASE_VERSION);
+}</code></pre>
+<div class="line-explain"><b>Simple meaning:</b> this tells the parent class the database name and version.</div>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Code 4 — onCreate()</div>
+  <h1>Create the table</h1>
+  <pre class="code"><code>@Override
+public void onCreate(SQLiteDatabase db) {
+    db.execSQL(CREATE_TABLE_CONTACT);
+}</code></pre>
+<div class="line-explain"><b>When does this run?</b><br>It runs the first time Android creates the database.</div>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Code 5 — onUpgrade()</div>
+  <h1>Handle database upgrades carefully</h1>
+  <pre class="code"><code>@Override
+public void onUpgrade(SQLiteDatabase db,
+                      int oldVersion,
+                      int newVersion) {
+
+    db.execSQL("DROP TABLE IF EXISTS contact");
+    onCreate(db);
+}</code></pre><div class="note">This is simple for learning, but it deletes old data. In a real app, upgrades must be planned carefully.</div>
+</section>
+<section class="slide ">
+  <div class="kicker">Before moving on</div>
+  <h1>Checkpoint — ContactDBHelper</h1>
+  <ul class="bullets"><li>You created <code>ContactDBHelper.java</code>.</li><li>It extends <code>SQLiteOpenHelper</code>.</li><li>It has the database name and version.</li><li>It has the SQL command to create the contact table.</li><li>It has <code>onCreate()</code> and <code>onUpgrade()</code>.</li></ul>
+</section>
+<section class="slide ">
+  <div class="kicker">Step-by-step</div>
+  <h1>Practical 2 — Create ContactDataSource</h1>
+  <ol class="steps"><li>Right-click the app package inside the <code>java</code> folder.</li><li>Choose <b>New → Java Class</b>.</li><li>Name the class <code>ContactDataSource</code>.</li><li>This class will open the database and run database actions.</li></ol>
+</section>
+<section class="slide ">
+  <div class="kicker">Data access class</div>
+  <h1>What does ContactDataSource do?</h1>
+  
+<p><code>ContactDataSource</code> is the class that talks to the database for the Activity.</p>
+<div class="simple-flow"><span>MainActivity</span><b>→</b><span>ContactDataSource</span><b>→</b><span>SQLite database</span></div>
+<p class="bottom">This keeps database code separate from screen/interface code.</p>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Code 6 — ContactDataSource basics</div>
+  <h1>Open and close the database</h1>
+  <pre class="code"><code>import android.content.Context;
+import android.database.SQLException;
+import android.database.sqlite.SQLiteDatabase;
+
+public class ContactDataSource {
+
+    private SQLiteDatabase database;
+    private ContactDBHelper dbHelper;
+
+    public ContactDataSource(Context context) {
+        dbHelper = new ContactDBHelper(context);
+    }
+
+    public void open() throws SQLException {
+        database = dbHelper.getWritableDatabase();
+    }
+
+    public void close() {
+        dbHelper.close();
+    }
+}</code></pre>
+</section>
+<section class="slide ">
+  <div class="kicker">What each part means</div>
+  <h1>Explain the DataSource code</h1>
+  
+<table class="data-table">
+<tr><th>Line/part</th><th>Meaning</th></tr>
+<tr><td><code>SQLiteDatabase database</code></td><td>The actual database connection we will use.</td></tr>
+<tr><td><code>ContactDBHelper dbHelper</code></td><td>The helper that creates/opens the database.</td></tr>
+<tr><td><code>new ContactDBHelper(context)</code></td><td>Create the helper object.</td></tr>
+<tr><td><code>getWritableDatabase()</code></td><td>Open the database so we can write data.</td></tr>
+<tr><td><code>close()</code></td><td>Close the helper when database work is finished.</td></tr>
+</table>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Simple habit</div>
+  <h1>Why open and close?</h1>
+  
+<p>Opening a database uses system resources. Closing it when we are done is a good habit.</p>
+<div class="two">
+  <div class="card"><h3>Open</h3><p>Before inserting, updating or reading data.</p></div>
+  <div class="card"><h3>Close</h3><p>When database work is finished.</p></div>
+</div>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Step-by-step</div>
+  <h1>Practical 3 — Create the Contact class</h1>
+  <ol class="steps"><li>Right-click the app package inside the <code>java</code> folder.</li><li>Choose <b>New → Java Class</b>.</li><li>Name the class <code>Contact</code>.</li><li>This class will hold one contact in Java before it is saved.</li></ol>
+</section>
+<section class="slide ">
+  <div class="kicker">Object idea</div>
+  <h1>What is a Contact object?</h1>
+  
+<p>A <code>Contact</code> object is like a temporary container for one contact.</p>
+<div class="simple-flow"><span>EditText values</span><b>→</b><span>Contact object</span><b>→</b><span>Database row</span></div>
+<p class="bottom">Part 5 will take values from the form and place them into this object.</p>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Code 7 — fields and constructor</div>
+  <h1>Start the Contact class</h1>
+  <pre class="code"><code>import java.util.Calendar;
+
+public class Contact {
+
+    private int contactID;
+    private String contactName;
+    private String streetAddress;
+    private String city;
+    private String state;
+    private String zipCode;
+    private String phoneNumber;
+    private String cellNumber;
+    private String eMail;
+    private Calendar birthday;
+
+    public Contact() {
+        contactID = -1;
+        birthday = Calendar.getInstance();
+    }
+}</code></pre>
+</section>
+<section class="slide ">
+  <div class="kicker">Important test idea</div>
+  <h1>Why does contactID start at -1?</h1>
+  
+<p><code>contactID = -1</code> means the contact has not been saved to the database yet.</p>
+<div class="two">
+  <div class="card"><h3>New contact</h3><p><code>contactID = -1</code></p><p>Not saved yet</p></div>
+  <div class="card"><h3>Saved contact</h3><p><code>contactID = 5</code></p><p>Already has a database row</p></div>
+</div>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Why we need them</div>
+  <h1>Getters and setters</h1>
+  
+<p>The fields are <code>private</code>, so other classes should access them through methods.</p>
+<pre class="code"><code>public String getContactName() {
+    return contactName;
+}
+
+public void setContactName(String contactName) {
+    this.contactName = contactName;
+}</code></pre>
+<p class="small-note">Android Studio can generate getters and setters for you.</p>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Put the pieces together</div>
+  <h1>The full database flow</h1>
+  
+<div class="stack-flow">
+  <div><b>1. User types data</b><br><span>Text fields on the form</span></div>
+  <div><b>2. Java stores it temporarily</b><br><span>Contact object</span></div>
+  <div><b>3. DataSource prepares it</b><br><span>ContentValues</span></div>
+  <div><b>4. SQLite stores it</b><br><span>contact table row</span></div>
+</div>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Bridge between Java and SQLite</div>
+  <h1>What is ContentValues?</h1>
+  
+<p><code>ContentValues</code> stores pairs of:</p>
+<div class="simple-flow"><span>database column name</span><b>+</b><span>Java value</span></div>
+<pre class="code"><code>ContentValues values = new ContentValues();
+
+values.put("contactname", c.getContactName());
+values.put("city", c.getCity());
+values.put("email", c.getEmail());</code></pre>
+</section>
+<section class="slide ">
+  <div class="kicker">Read this slowly</div>
+  <h1>Explain one ContentValues line</h1>
+  
+<pre class="code"><code>values.put("contactname", c.getContactName());</code></pre>
+<div class="two">
+  <div class="card"><h3><code>"contactname"</code></h3><p>The database column.</p></div>
+  <div class="card"><h3><code>c.getContactName()</code></h3><p>The value from the Contact object.</p></div>
+</div>
+<p class="bottom">So this line says: put the contact object's name into the contactname column.</p>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Code 8 — insertContact()</div>
+  <h1>Insert a new contact</h1>
+  <pre class="code"><code>public boolean insertContact(Contact c) {
+    boolean didSucceed = false;
+
+    try {
+        ContentValues values = new ContentValues();
+        values.put("contactname", c.getContactName());
+        values.put("streetaddress", c.getStreetAddress());
+        values.put("city", c.getCity());
+        values.put("state", c.getState());
+        values.put("zipcode", c.getZipCode());
+        values.put("phonenumber", c.getPhoneNumber());
+        values.put("cellnumber", c.getCellNumber());
+        values.put("email", c.getEMail());
+        values.put("birthday", String.valueOf(
+                c.getBirthday().getTimeInMillis()));
+
+        didSucceed = database.insert("contact", null, values) &gt; 0;
+    }
+    catch (Exception e) {
+        // didSucceed stays false
+    }
+
+    return didSucceed;
+}</code></pre>
+</section>
+<section class="slide ">
+  <div class="kicker">Explain the method</div>
+  <h1>What does insertContact() do?</h1>
+  <ol class="steps"><li><code>didSucceed</code> starts as <code>false</code>.</li><li>A <code>ContentValues</code> object is created.</li><li>Each contact value is added to <code>ContentValues</code>.</li><li><code>database.insert(...)</code> tries to add a new row.</li><li>If the insert works, the method returns <code>true</code>.</li><li>If something fails, the method returns <code>false</code>.</li></ol>
+</section>
+<section class="slide ">
+  <div class="kicker">Focus line</div>
+  <h1>The most important insert line</h1>
+  <pre class="code"><code>didSucceed = database.insert("contact", null, values) &gt; 0;</code></pre>
+<table class="data-table">
+<tr><th>Part</th><th>Meaning</th></tr>
+<tr><td><code>"contact"</code></td><td>The table name.</td></tr>
+<tr><td><code>null</code></td><td>No special empty-column handling needed here.</td></tr>
+<tr><td><code>values</code></td><td>The data to insert.</td></tr>
+<tr><td><code>&gt; 0</code></td><td>If a row was added, return true.</td></tr>
+</table>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Code 9 — updateContact()</div>
+  <h1>Update an existing contact</h1>
+  <pre class="code"><code>public boolean updateContact(Contact c) {
+    boolean didSucceed = false;
+
+    try {
+        long rowId = c.getContactID();
+        ContentValues values = new ContentValues();
+
+        values.put("contactname", c.getContactName());
+        values.put("streetaddress", c.getStreetAddress());
+        values.put("city", c.getCity());
+        values.put("state", c.getState());
+        values.put("zipcode", c.getZipCode());
+        values.put("phonenumber", c.getPhoneNumber());
+        values.put("cellnumber", c.getCellNumber());
+        values.put("email", c.getEMail());
+        values.put("birthday", String.valueOf(
+                c.getBirthday().getTimeInMillis()));
+
+        didSucceed = database.update(
+                "contact",
+                values,
+                "_id=" + rowId,
+                null) &gt; 0;
+    }
+    catch (Exception e) {
+        // didSucceed stays false
+    }
+
+    return didSucceed;
+}</code></pre>
+</section>
+<section class="slide ">
+  <div class="kicker">Do not mix them up</div>
+  <h1>Insert vs update</h1>
+  
+<table class="data-table big-table">
+<tr><th>Insert</th><th>Update</th></tr>
+<tr><td>Adds a new row.</td><td>Changes an existing row.</td></tr>
+<tr><td>Used when contact has no database ID yet.</td><td>Used when contact already has an ID.</td></tr>
+<tr><td>SQLite creates the new <code>_id</code>.</td><td>The app uses the existing <code>_id</code>.</td></tr>
+</table>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Focus line</div>
+  <h1>The most important update line</h1>
+  <pre class="code"><code>database.update("contact", values, "_id=" + rowId, null);</code></pre>
+<p>This means:</p>
+<div class="simple-flow"><span>Update contact table</span><b>→</b><span>using these values</span><b>→</b><span>where _id equals this rowId</span></div>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Check before running</div>
+  <h1>Common mistakes in Part 4</h1>
+  <ul class="bullets"><li>Class name typed differently from the slide.</li><li>Missing imports, especially <code>SQLiteDatabase</code> or <code>ContentValues</code>.</li><li>Column names in <code>ContentValues</code> do not match the SQL table columns.</li><li>Missing commas or spaces in the SQL string.</li><li>Using <code>getEmail()</code> when your getter is actually named <code>getEMail()</code>, or the other way around.</li><li>Forgetting that Part 4 prepares the database; Part 5 connects the Save button.</li></ul>
+</section>
+<section class="slide ">
+  <div class="kicker">What should exist now?</div>
+  <h1>Build checkpoint</h1>
+  
+<div class="checklist">
+<label><input type="checkbox"> <span><code>ContactDBHelper.java</code> exists.</span></label>
+<label><input type="checkbox"> <span><code>ContactDataSource.java</code> exists.</span></label>
+<label><input type="checkbox"> <span><code>Contact.java</code> exists.</span></label>
+<label><input type="checkbox"> <span>The helper class has table creation code.</span></label>
+<label><input type="checkbox"> <span>The data source class has open, close, insert and update methods.</span></label>
+<label><input type="checkbox"> <span>The Contact class has fields, constructor, getters and setters.</span></label>
+</div>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Code reading</div>
+  <h1>Mini exercise 1</h1>
+  
+<p>Look at this code and answer the questions:</p>
+<pre class="code"><code>values.put("city", c.getCity());</code></pre>
+<ol class="questions">
+<li>Which part is the database column?</li>
+<li>Which part gets the value from the Contact object?</li>
+<li>What table field will receive this data?</li>
+</ol>
+<details><summary>Show answers</summary><p>1. <code>"city"</code><br>2. <code>c.getCity()</code><br>3. The <code>city</code> column.</p></details>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Theory check</div>
+  <h1>Mini exercise 2</h1>
+  
+<ol class="questions">
+<li>What is the job of <code>ContactDBHelper</code>?</li>
+<li>What is the job of <code>ContactDataSource</code>?</li>
+<li>Why does a new contact start with <code>contactID = -1</code>?</li>
+<li>What is the difference between insert and update?</li>
+</ol>
+<details><summary>Show answers</summary><p><b>1.</b> It creates/upgrades the database table.<br><b>2.</b> It opens the database and runs insert/update methods.<br><b>3.</b> It means the contact has not been saved yet.<br><b>4.</b> Insert adds a new row; update changes an existing row.</p></details>
+
+</section>
+<section class="slide ">
+  <div class="kicker">Summary</div>
+  <h1>What we learned in Part 4</h1>
+  <ul class="bullets"><li>SQLite stores structured app data in tables.</li><li>The contact table stores one contact per row.</li><li><code>ContactDBHelper</code> creates and upgrades the database.</li><li><code>ContactDataSource</code> opens the database and performs database actions.</li><li><code>Contact</code> holds one contact in Java.</li><li><code>ContentValues</code> maps Java values to database columns.</li><li><code>insert</code> adds a new row; <code>update</code> changes an existing row.</li></ul>
+</section>
+<section class="slide ">
+  <div class="kicker">Save user-entered data</div>
+  <h1>Next: Chapter 3 — Part 5</h1>
+  
+<p>Part 4 prepared the database code.</p>
+<p>Part 5 connects the form to the database.</p>
+<div class="simple-flow"><span>EditTexts</span><b>→</b><span>Contact object</span><b>→</b><span>Save button</span><b>→</b><span>SQLite</span></div>
+<p class="bottom">We will also use the debugger to check whether a contact was saved correctly.</p>
+
+</section>
+</div>
+<div class="nav"><button id="prev">← Prev</button><span id="count"></span><button id="next">Next →</button></div>
+<div class="progress" id="progress"></div>
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let index = 0;
+function show(i){
+  index = Math.max(0, Math.min(slides.length-1, i));
+  slides[index].scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById('count').textContent = `${index+1} / ${slides.length}`;
+  document.getElementById('progress').style.width = `${((index+1)/slides.length)*100}%`;
+}
+function currentFromScroll(){
+  let best = 0, bestDist = Infinity;
+  slides.forEach((s,i)=>{
+    const d = Math.abs(s.getBoundingClientRect().top);
+    if(d < bestDist){ bestDist = d; best = i; }
+  });
+  if(best !== index){ index = best; document.getElementById('count').textContent = `${index+1} / ${slides.length}`; document.getElementById('progress').style.width = `${((index+1)/slides.length)*100}%`; }
+}
+document.getElementById('prev').onclick = ()=>show(index-1);
+document.getElementById('next').onclick = ()=>show(index+1);
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight' || e.key==='PageDown') show(index+1);
+  if(e.key==='ArrowLeft' || e.key==='PageUp') show(index-1);
+});
+let timer; document.addEventListener('scroll',()=>{clearTimeout(timer); timer=setTimeout(currentFromScroll,80);});
+show(0);
+</script>
+</body>
+</html>

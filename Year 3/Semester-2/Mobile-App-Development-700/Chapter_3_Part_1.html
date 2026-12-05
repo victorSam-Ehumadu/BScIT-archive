@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Chapter 3 Part 1 Student Slides XML Enhanced</title><style>
+:root{--bg:#061120;--panel:#0f1e33;--panel2:#132842;--green:#39d98a;--blue:#62b0ff;--yellow:#ffd166;--white:#fff;--muted:#d9e6f7;--line:#2d4a6f;--code:#f7fbff;--codeText:#071425;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at top right,#133b63 0,#071120 42%,#040912 100%);color:#fff;min-height:100vh;overflow:hidden}
+.deck{height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 32px 88px}
+.slide{display:none;width:min(1220px,calc(100vw - 64px));height:min(686px,calc(100vh - 118px));aspect-ratio:16/9;overflow:hidden;background:linear-gradient(145deg,#0d1a2d 0%,#102747 72%,#0e342d 100%);border:1px solid #2d4d72;border-radius:24px;box-shadow:0 25px 80px rgba(0,0,0,.48);padding:38px 48px 42px;position:relative}
+.slide.active{display:block}
+.slide:before{content:"";position:absolute;left:0;top:0;width:10px;height:100%;background:linear-gradient(180deg,var(--green),var(--blue));}
+.kicker{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:800;margin-bottom:12px}
+h1{font-size:52px;line-height:1.04;margin:0 0 20px;color:#fff;max-width:1050px}
+h2{font-size:38px;line-height:1.08;margin:0 0 16px;color:#fff;max-width:1100px}
+h3{font-size:22px;margin:0 0 10px;color:#fff}
+p,li{font-size:20px;line-height:1.38;color:#f7fbff}p{margin:0 0 14px}.lead{font-size:24px;max-width:950px}.muted{color:var(--muted)}strong{color:#fff}.accent{color:var(--green);font-weight:800}.yellow{color:var(--yellow);font-weight:800}
+ul,ol{margin:12px 0 0 28px;padding:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:stretch}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.mini-grid div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;font-size:18px;color:#fff}.card{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px;min-height:110px}.card p,.card li{font-size:18px;color:#f7fbff}.callout,.goal{background:rgba(57,217,138,.15);border:1px solid rgba(57,217,138,.45);border-radius:18px;padding:18px;margin-top:16px;color:#fff;font-size:20px;line-height:1.34}.goal{background:rgba(98,176,255,.16);border-color:rgba(98,176,255,.48)}.practice{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px;margin-top:6px}.practice h3{color:var(--yellow)}.steps{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;gap:9px}.steps li{font-size:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.15);border-radius:13px;padding:10px 14px 10px 50px;position:relative;color:#fff}.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:9px;width:25px;height:25px;border-radius:50%;background:var(--green);color:#061120;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}.code{background:#f7fbff;color:#071425;border:1px solid #c8d6e8;border-radius:16px;padding:16px 18px;margin:10px 0 0;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;font-family:Consolas,Monaco,'Courier New',monospace;font-size:16px;line-height:1.28;box-shadow:inset 0 0 0 1px rgba(0,0,0,.03)}.flow{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.flow span{background:#fff;color:#071425;border-radius:999px;padding:11px 16px;font-size:18px;font-weight:800}.controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:rgba(4,9,18,.88);border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:10px 18px;box-shadow:0 12px 40px rgba(0,0,0,.45)}button{border:0;border-radius:22px;padding:10px 20px;font-weight:900;background:#fff;color:#071425;cursor:pointer}.count{font-weight:900;color:#fff;font-size:18px}.progress{position:fixed;bottom:0;left:0;height:6px;background:var(--green);width:0;transition:width .2s}.title{padding-top:100px}.title h1{font-size:56px}.end{padding-top:70px}@media(max-height:760px){.slide{height:calc(100vh - 110px);padding:28px 42px 38px}h1{font-size:44px}h2{font-size:33px}p,li{font-size:18px}.code{font-size:14px}.steps li{font-size:16px}.card p{font-size:16px}}
+</style></head>
+<body><main class="deck"><section class="slide active title">
+  <div class="kicker">Chapter 3 • Part 1</div>
+  <h2>Building the MyContactList interface</h2>
+  <p class="lead">In this part, we create the screens, add navigation, and build the Contact form using Design view and XML.</p><div class="goal">By the end, the app will have multiple Activities, navigation icons, a toolbar, a ScrollView, and the full Contact form layout.</div>
+</section><section class="slide ">
+  <div class="kicker">Part 1 roadmap</div>
+  <h2>What we are building first</h2>
+  <div class="flow"><span>Activities</span><span>Layouts</span><span>Navigation bar</span><span>Toolbar</span><span>ScrollView</span><span>Contact form</span></div><p>We are not saving data yet. We are building the interface that Part 2 and Part 3 will activate.</p>
+</section><section class="slide ">
+  <div class="kicker">The big idea</div>
+  <h2>Activity + Layout + Intent</h2>
+  <div class="grid3"><div class="card "><h3>Activity</h3><p>The Java class that controls a screen.</p></div><div class="card "><h3>Layout</h3><p>The XML file that describes how the screen looks.</p></div><div class="card "><h3>Intent</h3><p>A message that tells Android to open another Activity.</p></div></div><div class="callout">For this part, the most important pattern is: <strong>button click → Intent → new screen opens</strong>.</div>
+</section><section class="slide ">
+  <div class="kicker">Activity and Layout</div>
+  <h2>Each screen has a Java file and an XML file</h2>
+  <pre class="code"><code>MainActivity.java              → activity_main.xml
+ContactListActivity.java       → activity_contact_list.xml
+ContactMapActivity.java        → activity_contact_map.xml
+ContactSettingsActivity.java   → activity_contact_settings.xml</code></pre><p>When we create more screens, Android Studio creates more Java/XML pairs.</p>
+</section><section class="slide ">
+  <div class="kicker">Intent recap</div>
+  <h2>The basic navigation code</h2>
+  <pre class="code"><code>Intent intent = new Intent(
+        MainActivity.this,
+        ContactListActivity.class
+);
+
+startActivity(intent);</code></pre><div class="mini-grid"><div><strong>MainActivity.this</strong><br>Where we are now</div><div><strong>ContactListActivity.class</strong><br>Where we want to go</div><div><strong>startActivity()</strong><br>Open the screen</div></div>
+</section><section class="slide ">
+  <div class="kicker">Practical 1</div>
+  <h2>Create the MyContactList project</h2>
+  <div class="practice"><h3>In Android Studio</h3><ol class="steps"><li>Create a new <strong>Empty Views Activity</strong> project.</li><li>Name the app: <strong>My Contact List</strong>.</li><li>Use package name: <strong>com.example.mycontactlist</strong>.</li><li>Use language: <strong>Java</strong>.</li><li>Click <strong>Finish</strong> and wait for Android Studio to load.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Practical 2</div>
+  <h2>Add the other Activities</h2>
+  <div class="practice"><h3>Create these Activities</h3><ol class="steps"><li>Right-click the Java package: <strong>com.example.mycontactlist</strong>.</li><li>Select <strong>New → Activity → Empty Views Activity</strong>.</li><li>Create <strong>ContactListActivity</strong>.</li><li>Create <strong>ContactMapActivity</strong>.</li><li>Create <strong>ContactSettingsActivity</strong>.</li><li>Make sure these are <strong>not</strong> Launcher Activities.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Checkpoint</div>
+  <h2>Files you should now see</h2>
+  <pre class="code"><code>java/
+  MainActivity.java
+  ContactListActivity.java
+  ContactMapActivity.java
+  ContactSettingsActivity.java
+
+res/layout/
+  activity_main.xml
+  activity_contact_list.xml
+  activity_contact_map.xml
+  activity_contact_settings.xml</code></pre><p>If these files are missing, fix that before continuing.</p>
+</section><section class="slide ">
+  <div class="kicker">Resources</div>
+  <h2>Where Android keeps app assets</h2>
+  <div class="grid3"><div class="card "><h3>drawable</h3><p>Images used inside the app, such as navigation icons.</p></div><div class="card "><h3>mipmap</h3><p>Launcher icons shown on the device home/app screen.</p></div><div class="card "><h3>values</h3><p>Reusable values like colors, strings and styles.</p></div></div><div class="callout">Resources are referenced using <strong>@drawable/name</strong>, <strong>@mipmap/name</strong>, <strong>@color/name</strong> and <strong>@string/name</strong>.</div>
+</section><section class="slide ">
+  <div class="kicker">Practical 3</div>
+  <h2>Add the three navigation images</h2>
+  <div class="practice"><h3>Place icons in the project</h3><ol class="steps"><li>Open the project tree: <strong>app → res</strong>.</li><li>Right-click <strong>drawable</strong>.</li><li>Paste the three images: <strong>contactlisticon.png</strong>, <strong>mapicon.png</strong>, <strong>settingsicon.png</strong>.</li><li>Android Studio will allow them to be used by ImageButtons.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Create reusable colors in colors.xml</h2>
+  <pre class="code"><code>&lt;resources&gt;
+    &lt;color name=&quot;navbar_background&quot;&gt;#1a1a48&lt;/color&gt;
+    &lt;color name=&quot;toolbar_background&quot;&gt;#bebebe&lt;/color&gt;
+&lt;/resources&gt;</code></pre><p>Instead of hard-coding colours everywhere, we create a name once and reuse it.</p>
+</section><section class="slide ">
+  <div class="kicker">Using a color resource</div>
+  <h2>Reference the color inside a layout</h2>
+  <pre class="code"><code>android:background=&quot;@color/navbar_background&quot;</code></pre><div class="callout">The <strong>@color/</strong> part means: “look inside the color resources.”</div>
+</section><section class="slide ">
+  <div class="kicker">Navigation bar</div>
+  <h2>What we need to build</h2>
+  <p>The navigation bar sits at the bottom of the screen and contains three ImageButtons.</p><div class="flow"><span>Contact List</span><span>Map</span><span>Settings</span></div><p>It will be copied to the other layout files so each screen has the same navigation.</p>
+</section><section class="slide ">
+  <div class="kicker">Practical 4</div>
+  <h2>Add the navigation bar LinearLayout</h2>
+  <div class="practice"><h3>In activity_main.xml</h3><ol class="steps"><li>Open <strong>activity_main.xml</strong> in Design view.</li><li>Delete the default Hello World TextView if it is there.</li><li>Drag in a <strong>LinearLayout (horizontal)</strong>.</li><li>Place it near the bottom of the screen.</li><li>Set its ID to <strong>navbar</strong>.</li><li>Set its background to <strong>@color/navbar_background</strong>.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Navigation bar LinearLayout</h2>
+  <pre class="code"><code>&lt;LinearLayout
+    android:id=&quot;@+id/navbar&quot;
+    android:layout_width=&quot;0dp&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:background=&quot;@color/navbar_background&quot;
+    android:orientation=&quot;horizontal&quot;
+    app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintEnd_toEndOf=&quot;parent&quot;&gt;
+
+    &lt;!-- ImageButtons go here --&gt;
+
+&lt;/LinearLayout&gt;</code></pre><p><strong>0dp</strong> width means the constraints control the width.</p>
+</section><section class="slide ">
+  <div class="kicker">XML meaning</div>
+  <h2>Important navigation bar attributes</h2>
+  <div class="grid2"><div class="card "><h3>orientation="horizontal"</h3><p>The buttons will sit next to each other from left to right.</p></div><div class="card "><h3>layout_height="wrap_content"</h3><p>The bar becomes just tall enough for its contents.</p></div><div class="card "><h3>constraintBottom_toBottomOf="parent"</h3><p>Attach the bar to the bottom of the screen.</p></div><div class="card "><h3>background="@color/navbar_background"</h3><p>Use the colour we created in colors.xml.</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">Practical 5</div>
+  <h2>Add three ImageButtons</h2>
+  <div class="practice"><h3>Inside the navbar</h3><ol class="steps"><li>Drag an <strong>ImageButton</strong> into the LinearLayout.</li><li>Choose the <strong>contactlisticon</strong> image.</li><li>Repeat for <strong>mapicon</strong>.</li><li>Repeat for <strong>settingsicon</strong>.</li><li>Keep all three buttons inside the <strong>navbar</strong> LinearLayout.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Contact List ImageButton</h2>
+  <pre class="code"><code>&lt;ImageButton
+    android:id=&quot;@+id/imageButtonList&quot;
+    android:layout_width=&quot;0dp&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_weight=&quot;1&quot;
+    android:src=&quot;@drawable/contactlisticon&quot;
+    android:contentDescription=&quot;Button to display a list of contacts&quot; /&gt;</code></pre><p>This button displays the Contact List icon and gives Java an ID to find it.</p>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Map and Settings ImageButtons</h2>
+  <pre class="code"><code>&lt;ImageButton
+    android:id=&quot;@+id/imageButtonMap&quot;
+    android:layout_width=&quot;0dp&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_weight=&quot;1&quot;
+    android:src=&quot;@drawable/mapicon&quot;
+    android:contentDescription=&quot;Button to display the map&quot; /&gt;
+
+&lt;ImageButton
+    android:id=&quot;@+id/imageButtonSettings&quot;
+    android:layout_width=&quot;0dp&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_weight=&quot;1&quot;
+    android:src=&quot;@drawable/settingsicon&quot;
+    android:contentDescription=&quot;Button to display settings&quot; /&gt;</code></pre><p><strong>layout_weight="1"</strong> helps the three buttons share the available width evenly.</p>
+</section><section class="slide ">
+  <div class="kicker">Accessibility</div>
+  <h2>Why contentDescription matters</h2>
+  <p><strong>contentDescription</strong> explains an image button to users who use screen readers.</p><pre class="code"><code>android:contentDescription=&quot;Button to display settings&quot;</code></pre><div class="callout">A warning triangle often appears if an ImageButton has no content description.</div>
+</section><section class="slide ">
+  <div class="kicker">Java code</div>
+  <h2>Find the List button and open the List screen</h2>
+  <pre class="code"><code>private void initListButton() {
+    ImageButton listButton = findViewById(R.id.imageButtonList);
+
+    listButton.setOnClickListener(v -&gt; {
+        Intent intent = new Intent(
+                MainActivity.this,
+                ContactListActivity.class
+        );
+        startActivity(intent);
+    });
+}</code></pre><p>This method connects the Contact List image button to the ContactListActivity screen.</p>
+</section><section class="slide ">
+  <div class="kicker">Java code</div>
+  <h2>Call the method in onCreate()</h2>
+  <pre class="code"><code>@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+
+    initListButton();
+}</code></pre><div class="callout">If we do not call the method, the button code exists but never runs.</div>
+</section><section class="slide ">
+  <div class="kicker">Practical 6</div>
+  <h2>Code the other navigation buttons</h2>
+  <div class="practice"><h3>Repeat the pattern</h3><ol class="steps"><li>Create <strong>initMapButton()</strong>.</li><li>Use <strong>R.id.imageButtonMap</strong>.</li><li>Open <strong>ContactMapActivity.class</strong>.</li><li>Create <strong>initSettingsButton()</strong>.</li><li>Use <strong>R.id.imageButtonSettings</strong>.</li><li>Open <strong>ContactSettingsActivity.class</strong>.</li><li>Call both methods inside <strong>onCreate()</strong>.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Checkpoint</div>
+  <h2>Test the navigation bar</h2>
+  <ul><li>Run the app.</li><li>Tap the Contact List icon.</li><li>Tap Back.</li><li>Tap the Map icon.</li><li>Tap Back.</li><li>Tap the Settings icon.</li></ul><div class="goal">Each icon should open the correct Activity.</div>
+</section><section class="slide ">
+  <div class="kicker">Toolbar</div>
+  <h2>Next we add controls at the top</h2>
+  <p>The toolbar will sit at the top of the Contact screen.</p><div class="grid2"><div class="card "><h3>ToggleButton</h3><p>Switches between view mode and edit mode.</p></div><div class="card "><h3>Save Button</h3><p>Will later save contact information.</p></div></div><p>In Part 1 we build the toolbar. In Part 2 we program it.</p>
+</section><section class="slide ">
+  <div class="kicker">Practical 7</div>
+  <h2>Add the toolbar layout</h2>
+  <div class="practice"><h3>In activity_main.xml</h3><ol class="steps"><li>Drag in another <strong>LinearLayout (horizontal)</strong>.</li><li>Place it at the top of the screen.</li><li>Set ID to <strong>toolbar</strong>.</li><li>Add a <strong>ToggleButton</strong>.</li><li>Add a normal <strong>Button</strong> for Save.</li><li>Set the toolbar background to <strong>@color/toolbar_background</strong>.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Toolbar LinearLayout</h2>
+  <pre class="code"><code>&lt;LinearLayout
+    android:id=&quot;@+id/toolbar&quot;
+    android:layout_width=&quot;0dp&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:background=&quot;@color/toolbar_background&quot;
+    android:orientation=&quot;horizontal&quot;
+    app:layout_constraintTop_toTopOf=&quot;parent&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintEnd_toEndOf=&quot;parent&quot;&gt;
+
+    &lt;!-- ToggleButton and Save button go here --&gt;
+
+&lt;/LinearLayout&gt;</code></pre><p>The toolbar is constrained to the top, while the navigation bar is constrained to the bottom.</p>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>ToggleButton</h2>
+  <pre class="code"><code>&lt;ToggleButton
+    android:id=&quot;@+id/toggleButtonEdit&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;16dp&quot;
+    android:layout_marginEnd=&quot;32dp&quot; /&gt;</code></pre><p>The ToggleButton will later control whether the form can be edited.</p>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Save Button</h2>
+  <pre class="code"><code>&lt;Button
+    android:id=&quot;@+id/buttonSave&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;32dp&quot;
+    android:layout_marginEnd=&quot;16dp&quot;
+    android:text=&quot;Save&quot; /&gt;</code></pre><p>The Save button will later store contact details in the database.</p>
+</section><section class="slide ">
+  <div class="kicker">Mobile screens</div>
+  <h2>Why we need a ScrollView</h2>
+  <p>The Contact form has more fields than can fit on one phone screen.</p><div class="callout">A <strong>ScrollView</strong> allows the user to scroll down and reach all form fields.</div><p>Without a ScrollView, some widgets may be hidden on smaller screens.</p>
+</section><section class="slide ">
+  <div class="kicker">Practical 8</div>
+  <h2>Add the ScrollView</h2>
+  <div class="practice"><h3>Between toolbar and navbar</h3><ol class="steps"><li>Drag a <strong>ScrollView</strong> onto the screen.</li><li>Place it between the toolbar and navigation bar.</li><li>Set ID to <strong>scrollView</strong>.</li><li>Constrain left and right to the parent.</li><li>Constrain top to the bottom of the toolbar.</li><li>Constrain bottom to the top of the navigation bar.</li><li>Set width and height to <strong>0dp</strong> so constraints control the size.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>ScrollView layout</h2>
+  <pre class="code"><code>&lt;ScrollView
+    android:id=&quot;@+id/scrollView&quot;
+    android:layout_width=&quot;0dp&quot;
+    android:layout_height=&quot;0dp&quot;
+    android:layout_marginTop=&quot;8dp&quot;
+    android:layout_marginBottom=&quot;8dp&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/toolbar&quot;
+    app:layout_constraintBottom_toTopOf=&quot;@id/navbar&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintEnd_toEndOf=&quot;parent&quot;&gt;
+
+    &lt;!-- One direct child goes here --&gt;
+
+&lt;/ScrollView&gt;</code></pre><p>The ScrollView fills the space between the top toolbar and bottom navigation bar.</p>
+</section><section class="slide ">
+  <div class="kicker">Important rule</div>
+  <h2>ScrollView can only have one direct child</h2>
+  <p>A ScrollView cannot directly hold many TextViews and EditTexts.</p><div class="goal">Correct structure:</div><pre class="code"><code>&lt;ScrollView&gt;
+    &lt;androidx.constraintlayout.widget.ConstraintLayout&gt;
+        &lt;!-- all form widgets go here --&gt;
+    &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+&lt;/ScrollView&gt;</code></pre><p>The inner ConstraintLayout holds the form widgets.</p>
+</section><section class="slide ">
+  <div class="kicker">Practical 9</div>
+  <h2>Add the inner ConstraintLayout</h2>
+  <div class="practice"><h3>Inside the ScrollView</h3><ol class="steps"><li>Open the Component Tree.</li><li>Look inside the ScrollView.</li><li>If Android Studio inserted a LinearLayout, delete it.</li><li>Drag a <strong>ConstraintLayout</strong> inside the ScrollView.</li><li>Make sure future form fields are placed inside this inner ConstraintLayout.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Inner ConstraintLayout</h2>
+  <pre class="code"><code>&lt;androidx.constraintlayout.widget.ConstraintLayout
+    android:id=&quot;@+id/formLayout&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;&gt;
+
+    &lt;!-- Contact form widgets go here --&gt;
+
+&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</code></pre><p><strong>wrap_content</strong> allows the form to grow taller as more fields are added.</p>
+</section><section class="slide ">
+  <div class="kicker">Contact form</div>
+  <h2>Start with a label and name field</h2>
+  <p>We now build the form inside the inner ConstraintLayout.</p><div class="grid2"><div class="card "><h3>TextView</h3><p>Displays a label such as “Contact:”.</p></div><div class="card "><h3>EditText</h3><p>Allows the user to type a value such as a name.</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Contact label TextView</h2>
+  <pre class="code"><code>&lt;TextView
+    android:id=&quot;@+id/textContact&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;16dp&quot;
+    android:layout_marginTop=&quot;16dp&quot;
+    android:text=&quot;Contact:&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;</code></pre><p>This label appears at the top of the form.</p>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Name EditText</h2>
+  <pre class="code"><code>&lt;EditText
+    android:id=&quot;@+id/editName&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;16dp&quot;
+    android:layout_marginTop=&quot;8dp&quot;
+    android:ems=&quot;14&quot;
+    android:hint=&quot;Name&quot;
+    android:inputType=&quot;textPersonName&quot;
+    android:imeOptions=&quot;actionNext&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/textContact&quot; /&gt;</code></pre><p>This is the first field where the user types a contact name.</p>
+</section><section class="slide ">
+  <div class="kicker">XML meaning</div>
+  <h2>Important EditText attributes</h2>
+  <div class="grid2"><div class="card "><h3>hint</h3><p>Light text shown before the user types.</p></div><div class="card "><h3>inputType</h3><p>Controls the keyboard and expected data type.</p></div><div class="card "><h3>imeOptions</h3><p>Controls keyboard action button such as Next.</p></div><div class="card "><h3>ems</h3><p>A rough width based on character size.</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">Practical 10</div>
+  <h2>Add Contact label and Name field</h2>
+  <div class="practice"><h3>Inside formLayout</h3><ol class="steps"><li>Add a <strong>TextView</strong> with ID <strong>textContact</strong>.</li><li>Set text to <strong>Contact:</strong>.</li><li>Add an <strong>EditText</strong> below it.</li><li>Set ID to <strong>editName</strong>.</li><li>Set hint to <strong>Name</strong>.</li><li>Set inputType to <strong>textPersonName</strong>.</li><li>Check XML to confirm the constraints are correct.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Address label TextView</h2>
+  <pre class="code"><code>&lt;TextView
+    android:id=&quot;@+id/textAddress&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;16dp&quot;
+    android:layout_marginTop=&quot;16dp&quot;
+    android:text=&quot;Address:&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/editName&quot; /&gt;</code></pre><p>The Address label is placed below the Name field.</p>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Street address EditText</h2>
+  <pre class="code"><code>&lt;EditText
+    android:id=&quot;@+id/editAddress&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;16dp&quot;
+    android:layout_marginTop=&quot;8dp&quot;
+    android:ems=&quot;16&quot;
+    android:hint=&quot;Enter Street Address&quot;
+    android:inputType=&quot;textPersonName&quot;
+    android:imeOptions=&quot;actionNext&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/textAddress&quot; /&gt;</code></pre><p>This field captures the street address.</p>
+</section><section class="slide ">
+  <div class="kicker">Practical 11</div>
+  <h2>Add the address section</h2>
+  <div class="practice"><h3>Continue the form</h3><ol class="steps"><li>Add <strong>textAddress</strong> below <strong>editName</strong>.</li><li>Set text to <strong>Address:</strong>.</li><li>Add <strong>editAddress</strong> below <strong>textAddress</strong>.</li><li>Set hint to <strong>Enter Street Address</strong>.</li><li>Run Design view and confirm the form is growing downward.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">City, State, Zip</div>
+  <h2>Three fields on one row</h2>
+  <p>The next row contains three EditTexts: City, State and Zipcode.</p><div class="callout">This is where constraints become important because the fields must line up side by side.</div>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>City EditText</h2>
+  <pre class="code"><code>&lt;EditText
+    android:id=&quot;@+id/editCity&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;16dp&quot;
+    android:layout_marginTop=&quot;8dp&quot;
+    android:ems=&quot;9&quot;
+    android:hint=&quot;City&quot;
+    android:inputType=&quot;textCapWords&quot;
+    android:imeOptions=&quot;actionNext&quot;
+    android:nextFocusDown=&quot;@id/editState&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/editAddress&quot; /&gt;</code></pre>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>State EditText</h2>
+  <pre class="code"><code>&lt;EditText
+    android:id=&quot;@+id/editState&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;2dp&quot;
+    android:layout_marginTop=&quot;8dp&quot;
+    android:ems=&quot;2&quot;
+    android:hint=&quot;State&quot;
+    android:maxLength=&quot;2&quot;
+    android:inputType=&quot;textCapCharacters&quot;
+    android:imeOptions=&quot;actionNext&quot;
+    android:nextFocusDown=&quot;@id/editZipcode&quot;
+    app:layout_constraintStart_toEndOf=&quot;@id/editCity&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/editAddress&quot; /&gt;</code></pre>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Zipcode EditText</h2>
+  <pre class="code"><code>&lt;EditText
+    android:id=&quot;@+id/editZipcode&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;2dp&quot;
+    android:layout_marginTop=&quot;8dp&quot;
+    android:ems=&quot;5&quot;
+    android:hint=&quot;Zipcode&quot;
+    android:maxLength=&quot;5&quot;
+    android:inputType=&quot;number&quot;
+    android:imeOptions=&quot;actionNext&quot;
+    android:nextFocusDown=&quot;@id/editHome&quot;
+    app:layout_constraintStart_toEndOf=&quot;@id/editState&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/editAddress&quot; /&gt;</code></pre>
+</section><section class="slide ">
+  <div class="kicker">XML meaning</div>
+  <h2>New attributes in this row</h2>
+  <div class="grid2"><div class="card "><h3>maxLength</h3><p>Limits how many characters the user can enter.</p></div><div class="card "><h3>nextFocusDown</h3><p>Tells Android which field should receive focus next.</p></div><div class="card "><h3>textCapCharacters</h3><p>Shows capital characters, useful for short state/province codes.</p></div><div class="card "><h3>number</h3><p>Shows a numeric keyboard for number input.</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">Practical 12</div>
+  <h2>Add City, State and Zipcode</h2>
+  <div class="practice"><h3>Create the row</h3><ol class="steps"><li>Add <strong>editCity</strong> below <strong>editAddress</strong>.</li><li>Add <strong>editState</strong> to the right of City.</li><li>Add <strong>editZipcode</strong> to the right of State.</li><li>Use the XML examples to set input types, hints and max lengths.</li><li>Preview the screen and make sure the row fits neatly.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Phone fields</div>
+  <h2>Labels and inputs must stay aligned</h2>
+  <p>The phone section has two labels and two input fields.</p><div class="flow"><span>Home Phone label</span><span>Cell Phone label</span><span>Home input</span><span>Cell input</span></div><p>The important idea is to constrain related labels and inputs together.</p>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Home phone label and input</h2>
+  <pre class="code"><code>&lt;TextView
+    android:id=&quot;@+id/textHome&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;16dp&quot;
+    android:layout_marginTop=&quot;16dp&quot;
+    android:text=&quot;Home Phone:&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/editCity&quot; /&gt;
+
+&lt;EditText
+    android:id=&quot;@+id/editHome&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:ems=&quot;8&quot;
+    android:maxLength=&quot;14&quot;
+    android:inputType=&quot;phone&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/textHome&quot; /&gt;</code></pre>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Cell phone label and input</h2>
+  <pre class="code"><code>&lt;TextView
+    android:id=&quot;@+id/textCell&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;16dp&quot;
+    android:text=&quot;Cell Phone:&quot;
+    app:layout_constraintStart_toEndOf=&quot;@id/editHome&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/editCity&quot; /&gt;
+
+&lt;EditText
+    android:id=&quot;@+id/editCell&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:ems=&quot;8&quot;
+    android:maxLength=&quot;14&quot;
+    android:inputType=&quot;phone&quot;
+    app:layout_constraintStart_toStartOf=&quot;@id/textCell&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/textCell&quot; /&gt;</code></pre>
+</section><section class="slide ">
+  <div class="kicker">Practical 13</div>
+  <h2>Add the phone section</h2>
+  <div class="practice"><h3>Add four widgets</h3><ol class="steps"><li>Add <strong>textHome</strong> and <strong>editHome</strong>.</li><li>Add <strong>textCell</strong> and <strong>editCell</strong>.</li><li>Use <strong>inputType="phone"</strong> for the two EditTexts.</li><li>Use <strong>maxLength="14"</strong> to allow formatted phone numbers.</li><li>Check that labels appear above their matching inputs.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Email label and input</h2>
+  <pre class="code"><code>&lt;TextView
+    android:id=&quot;@+id/textEmail&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;16dp&quot;
+    android:layout_marginTop=&quot;16dp&quot;
+    android:text=&quot;E-Mail Address:&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/editHome&quot; /&gt;
+
+&lt;EditText
+    android:id=&quot;@+id/editEmail&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;16dp&quot;
+    android:layout_marginTop=&quot;8dp&quot;
+    android:ems=&quot;16&quot;
+    android:inputType=&quot;textEmailAddress&quot;
+    android:imeOptions=&quot;actionNext&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/textEmail&quot; /&gt;</code></pre>
+</section><section class="slide ">
+  <div class="kicker">Birthday fields</div>
+  <h2>Build the birthday row before coding the dialog</h2>
+  <p>Part 2 will program the birthday button and dialog.</p><div class="goal">But the button must already exist in the XML before Java can find it.</div><p>So Part 1 must create the Birthday label, date TextView and Change button.</p>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Birthday label and date TextView</h2>
+  <pre class="code"><code>&lt;TextView
+    android:id=&quot;@+id/textBDay&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;16dp&quot;
+    android:layout_marginTop=&quot;24dp&quot;
+    android:text=&quot;Birthday:&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/editEmail&quot; /&gt;
+
+&lt;TextView
+    android:id=&quot;@+id/textBirthday&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginStart=&quot;8dp&quot;
+    android:text=&quot;01/01/1970&quot;
+    app:layout_constraintStart_toEndOf=&quot;@id/textBDay&quot;
+    app:layout_constraintTop_toBottomOf=&quot;@id/editEmail&quot; /&gt;</code></pre>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Change Birthday button</h2>
+  <pre class="code"><code>&lt;Button
+    android:id=&quot;@+id/btnBirthday&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginEnd=&quot;60dp&quot;
+    android:text=&quot;Change&quot;
+    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+    app:layout_constraintBaseline_toBaselineOf=&quot;@id/textBirthday&quot; /&gt;</code></pre><p>The ID <strong>btnBirthday</strong> is what Part 2 will use in Java.</p>
+</section><section class="slide ">
+  <div class="kicker">Practical 14</div>
+  <h2>Add Email and Birthday widgets</h2>
+  <div class="practice"><h3>Complete the form section</h3><ol class="steps"><li>Add <strong>textEmail</strong> and <strong>editEmail</strong>.</li><li>Set email input type to <strong>textEmailAddress</strong>.</li><li>Add <strong>textBDay</strong>.</li><li>Add <strong>textBirthday</strong> with a default date.</li><li>Add the <strong>btnBirthday</strong> Change button.</li><li>Preview and make sure the form scrolls correctly.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Final XML checklist</div>
+  <h2>Before moving to Part 2</h2>
+  <ul><li>Navbar exists at the bottom.</li><li>Toolbar exists at the top.</li><li>ScrollView sits between toolbar and navbar.</li><li>Inner ConstraintLayout holds the form.</li><li>Every important widget has an ID.</li><li>Email and Birthday fields are present.</li><li>Change Birthday button ID is <strong>btnBirthday</strong>.</li></ul>
+</section><section class="slide ">
+  <div class="kicker">Run test</div>
+  <h2>Test the interface before coding behaviour</h2>
+  <div class="practice"><h3>Run the app</h3><ol class="steps"><li>Open the emulator.</li><li>Run the application.</li><li>Check that the toolbar appears at the top.</li><li>Check that the navigation bar appears at the bottom.</li><li>Scroll through the contact form.</li><li>Confirm that all input fields are reachable.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Common XML mistakes</div>
+  <h2>Fix these before Part 2</h2>
+  <div class="grid2"><div class="card "><h3>Wrong parent</h3><p>A widget is outside the inner ConstraintLayout, so it does not scroll.</p></div><div class="card "><h3>Missing ID</h3><p>Java cannot find a widget without the correct ID.</p></div><div class="card "><h3>Broken constraints</h3><p>A widget appears in the wrong place or jumps to a corner.</p></div><div class="card "><h3>Hard-coded warnings</h3><p>Use string resources later if required by your lecturer/project standard.</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">Knowledge check</div>
+  <h2>Answer these before continuing</h2>
+  <ol><li>Why does the ScrollView need an inner layout?</li><li>What does <strong>@+id/editName</strong> create?</li><li>Why do ImageButtons need content descriptions?</li><li>What does <strong>inputType</strong> change?</li><li>Which widget ID will Part 2 use to open the birthday dialog?</li></ol>
+</section><section class="slide end">
+  <div class="kicker">Part 1 complete</div>
+  <h2>What comes next in Part 2</h2>
+  <p>Part 1 built the interface. Part 2 makes it respond to the user.</p><div class="flow"><span>findViewById</span><span>listeners</span><span>ToggleButton</span><span>enable/disable fields</span><span>birthday dialog</span></div><div class="goal">Part 2 starts with activating the interface.</div>
+</section></main><div class="controls"><button id="prev">← Prev</button><div class="count"></div><button id="next">Next →</button></div><div class="progress"></div><script>
+const slides=[...document.querySelectorAll('.slide')];
+let idx=0;
+const count=document.querySelector('.count');
+const progress=document.querySelector('.progress');
+function show(i){slides[idx].classList.remove('active');idx=Math.max(0,Math.min(slides.length-1,i));slides[idx].classList.add('active');count.textContent=`${idx+1} / ${slides.length}`;progress.style.width=((idx+1)/slides.length*100)+'%';}
+document.querySelector('#prev').onclick=()=>show(idx-1);
+document.querySelector('#next').onclick=()=>show(idx+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(idx+1);if(e.key==='ArrowLeft')show(idx-1);});
+show(0);
+</script></body></html>

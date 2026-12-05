@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.taskmanager">
+
+    <!-- EXPLANATION (LINE A): Added the INTERNET permission here, as requested, to allow the app to make network calls. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name">
+        <activity android:name=".MainActivity">
+            <!-- EXPLANATION (LINE B): Added an intent-filter with action MAIN and category LAUNCHER. This tells the Android OS that this Activity is the entry point and should appear in the app drawer. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".TaskDetailActivity" />
+    </application>
+</manifest>

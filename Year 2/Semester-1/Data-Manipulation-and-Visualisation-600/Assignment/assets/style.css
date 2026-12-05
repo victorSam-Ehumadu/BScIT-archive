@@ -1,0 +1,15 @@
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("https://static.vecteezy.com/system/resources/previews/029/337/390/non_2x/netflix-logo-black-background-free-vector.jpg");
+    background-size: cover; /* changed from 'contain' */
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 1; /* simplified from 100% */
+    z-index: -1;
+}
+

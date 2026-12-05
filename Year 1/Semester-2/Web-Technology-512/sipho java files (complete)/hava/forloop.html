@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for in Loop</title>
+</head>
+<body>
+    <p id="g"></p>
+    <script>
+        let numbers = [1,2,3,4,5,6,7,8,9,1234,432];
+        let txt = "";
+        for (let x in numbers){
+            txt += numbers[x] + "<br>";
+        }
+        document.getElementById("g").innerHTML = txt;
+    </script>
+</body>
+</html>

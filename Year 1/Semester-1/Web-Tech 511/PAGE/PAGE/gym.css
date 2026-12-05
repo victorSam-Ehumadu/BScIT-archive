@@ -1,0 +1,82 @@
+
+body{
+    background-color: rgb(175, 112, 112);               /* Change the background color for the entire page */
+}
+nav{
+    background-color: rgb(189, 186, 186);            /* Change the background color for the nav section only */
+overflow: hidden;
+border-radius: 10px;
+}
+
+ul{
+
+    list-style-type: none;                        /* Removing the dots on the list */
+
+}
+
+li{
+           
+float: left;                                 /* aliging the lists to be on one line */
+padding-left: 10px;
+margin-bottom: 10px;                     /*creating a margin, bottom part of the links */
+}
+
+li a{                             
+             
+    text-align: center;                        /* aliging your linking to be centered within the links */
+    padding: 5px;
+    color: rgb(51, 56, 59);                /* the color of the text */
+                       
+}
+
+li a:hover{                                  /* when moving or choosing a link, the selected link color should change to that specific color */
+    background-color: blueviolet;        /*background color when you hover over these links */
+    border-radius: 10px;                     /* changing the corners to curves */
+} 
+
+.div1{                                
+    display: flex;               /* Aliging containers  side by side */
+    background-color: aliceblue;           /* Background Color for the bigger container */
+    margin-top: 10px;
+    border-radius: 10px;
+}
+header{
+    margin: 10px;              /* Creating a margin for the header section */
+    
+}
+
+.div11, .div12, .div13{
+margin: 10px;
+border-style: solid;
+border-color: rgb(151, 114, 114);
+border-radius: 10px;
+height: auto;
+background-color: rgb(174, 211, 134);
+border-width: 10px;
+
+
+
+}
+#button{
+    background-color: rgb(18, 18, 20);
+    margin: 10px;
+    padding: 10px;
+    color: white;
+    border-radius: 10px;
+    font-family:
+     'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+#button:hover{
+    background-color: blueviolet;
+
+}
+h1, p{
+    margin: 10px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+img{
+    border-radius: 10px;
+    
+}
+

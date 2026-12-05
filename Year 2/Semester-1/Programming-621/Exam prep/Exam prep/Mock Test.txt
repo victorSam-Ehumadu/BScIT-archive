@@ -1,0 +1,220 @@
+Question 5 
+============
+Write a C++ program that prompts the user to input two numbers. The program should calculate the sum of these numbers and dynamically allocate memory to store both the numbers and their sum. Additionally, the program should display the memory addresses of the two input numbers and their sum. Remember to deallocate Memory. (15)
+
+#include <iostream> // this lets us use input and output (like cout and cin)
+using namespace std;
+
+int main() {
+    // Here we are asking the computer to give you memory to store the first number
+    int* num1 = new int;
+
+    // And now we are asking for memory to store the second number
+    int* num2 = new int;
+
+    // We now ask the user to type in the first number and we store it in num1
+    cout << "Enter the first number: ";
+    cin >> *num1; // the * means we are putting the value into the memory space we made
+
+    // Same thing here: ask the user for the second number and store it
+    cout << "Enter the second number: ";
+    cin >> *num2;
+
+    // Now we ask for memory to store the sum of the two numbers
+    int* sum = new int;
+
+    // We add the two numbers together and store the result in the memory for sum
+    *sum = *num1 + *num2;
+
+    // Let's show the numbers and where they are saved in memory
+    cout << "\nValues and their memory addresses:\n";
+    cout << "First number: " << *num1 << " at address " << num1 << endl;
+    cout << "Second number: " << *num2 << " at address " << num2 << endl;
+    cout << "Sum: " << *sum << " at address " << sum << endl;
+
+    // It's important to clean up the memory we asked for, it kind of like putting toys back ok
+    delete num1;
+    delete num2;
+    delete sum;
+
+    return 0; // Dont forget this line it means the program ended successfully
+}
+
+
+Question 6
+============
+
+2.2 Write a C++ program that prompts the user to enter the height of a half pyramid. The program should then display the half pyramid using asterisks (*) in the following pattern: (10)
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int height;
+
+    // Prompt user to enter the height of the half pyramid
+    cout << "Enter the height of hafl pyramid: ";
+    cin >> height;
+
+    cout << "\nHalf Pyramid:\n";
+
+    // Loop to print the half pyramid
+    for (int i = 1; i <= height; i++) {
+        // Print i asterisks on the ith line
+        for (int j = 1; j <= i; j++) {
+            cout << "* ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+
+
+Question 7
+============
+2.3 Write a program to print all even numbers from 1 to 10 (5)
+//this one is easy 
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Even numbers from 1 to 10 are:" << endl;
+
+    for (int i = 1; i <= 10; i++) {
+        if (i % 2 == 0) {
+            cout << i << " ";
+        }
+    }
+
+    cout << endl;
+    return 0;
+}
+
+
+Question 8
+============
+
+3. Write a C++ program to manage student records using arrays for a class of 10 students. The program should perform the following tasks:
+	Create two arrays of size 10, studentNames to store student names and studentMarks to store their marks.
+	Prompt the user to input the name and mark for each student and store these in the respective arrays.
+	Display the names and marks of all students.
+
+#include <iostream> 
+#include <string>   
+using namespace std;
+
+int main() {
+    const int SIZE = 10; // we are going to work with 10 students
+
+    // So create an array to store 10 student names
+    string studentNames[SIZE];
+
+    // And another array to store 10 marks (numbers) for the students
+    float studentMarks[SIZE];
+
+    // Now we ask the user to enter the names and marks for each student
+    cout << "Enter the names and marks of 10 students:\n";
+
+    // This loop runs 10 times, once for each student
+    for (int i = 0; i < SIZE; i++) {
+        cout << "\nStudent " << i + 1 << " name: ";
+        getline(cin, studentNames[i]); // we use getline so it works with full names like "Mary Jane", so it returns the whole line not just 1 word
+
+        cout << "Student " << i + 1 << " mark: ";
+        cin >> studentMarks[i]; // this stores the number (mark)
+
+        cin.ignore(); // this will clears extra characters so the next name input works properly
+    }
+
+    // Now show all the names and marks that were entered
+    cout << "\nStudent Records:\n";
+    cout << "-----------------\n";
+
+    // This loop also runs 10 times, once for each student
+    for (int i = 0; i < SIZE; i++) {
+        // Print out the name and mark for each student
+        cout << "Name: " << studentNames[i] << ", Mark: " << studentMarks[i] << endl;
+    }
+
+    return 0; 
+}
+
+
+
+Question 9
+============
+
+4. Write a C++ program that prompts the user to enter the name, surname, Test 1 mark, and Test 2 mark of a student. The program should then use three functions: calculateAverage, gradeAverage, and printDetails as follows:
+
+	-calculateAverage: This function should take two integer parameters representing the Test 1 mark and Test 2 mark and return the average of the two 	 marks as a double.
+	-gradeAverage: This function should take the average mark as a parameter and return a string indicating whether the student has passed or failed. If 	 the average mark is greater than or equal to 50, the function should return "Passed"; otherwise, it should return "Failed".
+	-printDetails: This function should take the student's name, surname, Test 1 mark, Test 2 mark, average mark, and grade as parameters and display 	 these details to the console. This function is a void function.
+
+#include <iostream> 
+#include <string>    // lets you use strings for name and surname
+using namespace std;
+
+// This function adds the two test marks and divides by 2 to get the average
+double calculateAverage(int test1, int test2) {
+    return (test1 + test2) / 2.0;  // 2.0 makes sure we get a decimal answer
+}
+
+// This function checks if the average is 50 or more
+// If it is, the student passed; otherwise, they failed
+string gradeAverage(double average) {
+    return (average >= 50.0) ? "Passed" : "Failed";
+}
+
+// This function just prints out all the details we have
+void printDetails(string name, string surname, int test1, int test2, double average, string grade) {
+    cout << "\n--- Student Details ---" << endl;
+    cout << "Name      : " << name << " " << surname << endl;
+    cout << "Test 1    : " << test1 << endl;
+    cout << "Test 2    : " << test2 << endl;
+    cout << "Average   : " << average << endl;
+    cout << "Result    : " << grade << endl;
+}
+
+int main() {
+    string name, surname; // to store student's name and surname
+    int test1, test2;     // to store the two test marks
+
+    // Ask the user to type in the student’s name
+    cout << "Enter student's name: ";
+    getline(cin, name);  // allows full names like "Mary Jane"
+    
+    // Ask for the surname
+    cout << "Enter student's surname: ";
+    getline(cin, surname);
+
+    // Ask for the first test mark
+    cout << "Enter Test 1 mark: ";
+    cin >> test1;
+
+    // Ask for the second test mark
+    cout << "Enter Test 2 mark: ";
+    cin >> test2;
+
+    // Call the function to calculate average
+    double average = calculateAverage(test1, test2);
+
+    // Call the function to check if the student passed or failed
+    string grade = gradeAverage(average);
+
+    // Call the function to print everything nicely
+    printDetails(name, surname, test1, test2, average, grade);
+
+    return 0; 
+}
+
+
+
+
+
+
+
+
+
+

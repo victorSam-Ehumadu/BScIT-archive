@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Prime Number Checker</h1>
+    <button id="prime">Check Prime!</button>
+    <p id="display"></p>
+
+    <script>
+        document.getElementById('prime').onclick = function() {
+            let inputnum = prompt("Enter the number you want to check:");
+
+            // Validate input
+            inputnum = parseInt(inputnum);
+            if (isNaN(inputnum) || inputnum < 1) {
+                document.getElementById('display').innerHTML = "Please enter a valid positive integer!";
+                return;
+            }
+
+            let counter = 0;
+
+            // Check for factors
+            for (let i = 1; i <= inputnum; i++) {
+                if (inputnum % i === 0) {
+                    counter++;
+                }
+            }
+
+            // Determine if the number is prime based on the number of factors
+            if (counter > 2) {
+                document.getElementById('display').innerHTML = "Your number is not a prime number!";
+            } 
+            
+            else if (counter === 2) {
+                document.getElementById('display').innerHTML = "Your number is a prime number!";
+            } 
+            
+            
+            else { // This handles the case where the input is 1
+                document.getElementById('display').innerHTML = "Your number is not a prime number!";
+            }
+        }
+
+    </script>
+</body>
+</html>

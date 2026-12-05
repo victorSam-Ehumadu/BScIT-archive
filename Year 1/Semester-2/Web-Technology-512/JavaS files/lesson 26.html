@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let height = Number(window.prompt('Your height: '))
+        let weight = Number(window.prompt('Your weight: '))
+
+        function BMI(height, weight) {
+            
+            let bmi = weight/height.pow(height,2);
+            return bmi.toFixed
+        }
+
+        let result = BMI(height, weight);
+        document.write("Your BMI: " + result)
+    </script>
+</body>
+</html>

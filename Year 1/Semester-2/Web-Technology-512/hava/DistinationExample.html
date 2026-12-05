@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <h1 style="color: #000; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-style: italic;">The shipping prices for Buffalo Carrier</h1>
+    <p>The is a carrier company that provides the best services all around the world</p>
+    <p id="g"></p>
+    <script>
+
+        let orderTotal = parseInt(prompt("Please enter orderTotal"))
+        let destinantion = prompt("Please enter your destination")
+
+       // Function to calculate the shipping cost based on order total and destination
+function calculateShippingCost(orderTotal, destination) {
+  let shippingCost; // Variable to store the calculated shipping cost
+
+  // Use a switch statement to handle different destinations
+  switch (destination.toLowerCase()) {        //changing whatever the destination is to small letters
+    case 'domestic':
+      // If the order total is less than R50, the shipping cost is R5
+      if (orderTotal < 50) {
+        shippingCost = 5;
+      } 
+      // If the order total is R50 or more, the shipping is free
+      else {
+        shippingCost = 0;
+      }
+      break;
+
+    case 'canada':
+      // If the order total is less than $100, the shipping cost is R10
+      if (orderTotal < 100) {
+        shippingCost = 10;
+      }
+      // If the order total is R100 or more, the shipping cost is R5
+      else {
+        shippingCost = 5;
+      }
+      break;
+
+    case 'international':
+      // If the order total is less than R100, the shipping cost is R20
+      if (orderTotal < 100) {
+        shippingCost = 20;
+      }
+      // If the order total is $100 or more but less than R200, the shipping cost is R15
+      else if (100 < orderTotal < 200) {
+        shippingCost = 15;
+      }
+      // If the order total is R200 or more, the shipping cost is R10
+      else {
+        shippingCost = 10;
+      }
+      break;
+
+    default:
+      // If the destination is not one of the above, return an error message
+      return "Invalid destination";
+  }
+
+  // Return the calculated shipping cost
+  return shippingCost;
+}
+let shippingCost = calculateShippingCost(orderTotal, destinantion)
+
+document.getElementById("g").innerHTML = "The total shipping cost to " + "</b>" + destinantion +"</b>"  
++ " when the total order is " + orderTotal + " should be " + "<b>" + shippingCost+"</b>" 
+
+    </script>
+</body>
+</html>

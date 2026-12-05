@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array of Objects Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .employee {
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Array of Objects Example</h1>
+
+<div id="employeeList"></div> <!-- Div to display employee details -->
+
+<script>
+    // Step 1: Create an empty array
+    let employees = [];
+
+    // Step 2: Create a function to add an employee
+    function addEmployee(name, position, department) {
+        // Create an employee object using key-value pairs
+        const employee = {
+            name: name,
+            position: position,
+            department: department
+        };
+
+        // Append the employee object to the array
+        employees.push(employee);
+    }
+
+    // Step 3: Add some employees
+    addEmployee("Alice Johnson", "Software Engineer", "Development");
+    addEmployee("Bob Smith", "Project Manager", "Management");
+    addEmployee("Charlie Brown", "UX Designer", "Design");
+
+    // Step 4: Loop through the array and display each employee's details using a for loop
+    const employeeListDiv = document.getElementById('employeeList');
+    for (let i = 0; i < employees.length; i++) {
+        // Create a new div for each employee
+        const employeeDiv = document.createElement('div');
+        employeeDiv.classList.add('employee'); // Add a class for styling
+        employeeDiv.innerHTML = `Name: ${employees[i].name}, Position: ${employees[i].position}, Department: ${employees[i].department}`;
+        employeeListDiv.appendChild(employeeDiv); // Append the employee div to the main div
+    }
+</script>
+
+</body>
+</html>

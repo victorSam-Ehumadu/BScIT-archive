@@ -1,0 +1,105 @@
+# ==========================================
+# 1. JAVA & NETBEANS / INTELLIJ (Programming 511 - 732)
+# ==========================================
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+replay_pid*
+target/
+build/
+out/
+bin/
+.nb-gradle/
+nbproject/private/
+.idea/
+*.iml
+
+# ==========================================
+# 2. ANDROID STUDIO & GRADLE (Mobile-App-Development-700)
+# ==========================================
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+*.jks
+*.keystore
+
+# ==========================================
+# 3. PYTHON, DATA SCIENCE, ML, AI & ROBOTICS
+# (Data-Science-500, ML-600/700, AI-700, Robotics-700)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Heavy ML Models, Vector Stores & Datasets (Keep large data on Drive)
+*.pt
+*.pth
+*.onnx
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.faiss
+chroma_db/
+*.csv
+*.xlsx
+*.xls
+*.parquet
+
+# ==========================================
+# 4. WEB TECH & NODE.JS (Web-Tech-511/512, Cloud-600)
+# ==========================================
+node_modules/
+dist/
+.next/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# 5. DATABASES, NETWORKING & CYBER SECURITY
+# (Database-Systems-600, Networks-511/512, Cyber-Security-700)
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.dump
+*.pcap
+*.pcapng
+# Note: Small Cisco Packet Tracer (.pkt) files are fine to keep,
+# uncomment the line below only if you have massive topologies:
+# *.pkt
+
+# ==========================================
+# 6. SECRETS, ENVIRONMENT VARIABLES & OS JUNK
+# ==========================================
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

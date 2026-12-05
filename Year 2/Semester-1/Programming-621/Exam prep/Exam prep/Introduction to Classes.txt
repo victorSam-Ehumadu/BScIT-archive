@@ -1,0 +1,197 @@
+Introduction to Classes
+
+//class Car defines a blueprint for Car objects.
+//Members like brand, model, and year are public and can be accessed outside the class.
+//Please note displayInfo() is a member function that prints details, so you can have both variables and fuctions.
+
+#include <iostream>
+using namespace std;
+
+class Car {
+public:
+    string brand;
+    string model;
+    int year;
+
+    void displayInfo() {
+        cout << brand << " " << model << " (" << year << ")" << endl;
+    }
+};
+
+
+2. Access Specifiers: private, protected, public
+
+//Private: Only accessible within the class in this case see => id it private.
+//Protected: Accessible in this class and derived classes => course.
+//Public: Accessible from outside the class => name.
+
+
+class Student {
+private:
+    int id;
+
+protected:
+    string course;
+
+public:
+    string name;
+
+    void setId(int x) {
+        id = x;
+    }
+
+    void showInfo() {
+        cout << "ID: " << id << ", Name: " << name << ", Course: " << course << endl;
+    }
+};
+
+
+ 3. Constructors and Destructors
+//Constructor is automatically called when an object is created.
+//Destructor is automatically called when an object is destroyed, Heavy on the automatically called.
+
+class Book {
+public:
+    string title;
+
+    // Constructor
+    Book(string t) {
+        title = t;
+        cout << "Book created: " << title << endl;
+    }
+
+    // Destructor
+    ~Book() {
+        cout << "Book destroyed: " << title << endl;
+    }
+};
+
+
+4. Abstract Data Type (ADT)
+
+//ADT means defining operations without revealing internal implementation.
+//Stack provides push, pop, and isEmpty methods but hides how data is stored.
+
+class Stack {
+private:
+    int arr[5];
+    int top = -1;
+
+public:
+    void push(int x) {
+        if (top < 4) arr[++top] = x;
+    }
+
+    int pop() {
+        if (top >= 0) return arr[top--];
+        return -1;
+    }
+
+    bool isEmpty() {
+        return top == -1;
+    }
+};
+
+5. Inheritance (Base and Derived Classes)
+
+//Student inherits from Person.
+//Student gets access to name and greet() from Person.
+
+class Person {
+public:
+    string name;
+
+    void greet() {
+        cout << "Hello, my name is " << name << endl;
+    }
+};
+
+class Student : public Person {
+public:
+    int grade;
+};
+
+6. Types of Inheritance
+
+//Public Inheritance: Base's public/protected members keep their access.
+//Protected Inheritance: Base's public becomes protected.
+//Private Inheritance: Base's public/protected become private.
+
+class A {
+protected:
+    int value = 10;
+};
+
+class B_public : public A {
+public:
+    void show() { cout << "Public Inheritance: " << value << endl; }
+};
+
+class B_protected : protected A {
+public:
+    void show() { cout << "Protected Inheritance: " << value << endl; }
+};
+
+class B_private : private A {
+public:
+    void show() { cout << "Private Inheritance: " << value << endl; }
+};
+
+
+7. Base and Derived Class Constructors
+
+//Base class constructor is called first.
+//Then derived class constructor.
+
+class Base {
+public:
+    Base() {
+        cout << "Base constructor called." << endl;
+    }
+};
+
+class Derived : public Base {
+public:
+    Derived() {
+        cout << "Derived constructor called." << endl;
+    }
+};
+
+
+8. Header File for a Derived Class
+
+//Header (.h) file declares the class and its members.
+//Source (.cpp) file defines how the methods work.
+
+
+#ifndef STUDENT_H
+#define STUDENT_H
+
+#include "Person.h"
+
+class Student : public Person {
+private:
+    int studentId;
+
+public:
+    Student(string name, int id);
+    void display();
+};
+
+#endif
+
+#include "Student.h"
+#include <iostream>
+using namespace std;
+
+Student::Student(string name, int id) {
+    this->name = name;
+    studentId = id;
+}
+
+void Student::display() {
+    cout << "Name: " << name << ", ID: " << studentId << endl;
+}
+
+
+

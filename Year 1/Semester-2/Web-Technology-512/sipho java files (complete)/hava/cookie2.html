@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set and Read a Cookie</title>
+</head>
+<body>
+
+    <form name="myform" action="">
+        Enter Name:
+        <input type="text" name="customer" id="customerInput"><br>
+        <input type="button" value="Set Cookie" onclick="writeCookie()">
+        <input type="button" value="Read Cookie" onclick="alertCustomerCookie()">
+    </form>
+
+    <script>
+        // Function to write a cookie
+        function writeCookie() {
+            var customerName = document.myform.customer.value;
+
+            if (customerName) {
+                document.cookie = "customer=" + customerName + "; path=/";
+                alert("Setting Cookie: " + "customer=" + customerName);
+            } else {
+                alert("Please enter a name.");
+            }
+        }
+
+        // Function to read a specific cookie by name
+        function readCookie(cookieName) {
+            let cookies = document.cookie;
+            let cookieArray = cookies.split(';');
+            for (let i = 0; i < cookieArray.length; i++) {
+                let cookie = cookieArray[i].trim();
+                if (cookie.indexOf(cookieName + "=") === 0) {
+                    return cookie.substring(cookieName.length + 1);
+                }
+            }
+            return null;
+        }
+
+        // Function to alert the customer cookie value
+        function alertCustomerCookie() {
+            let customerCookie = readCookie("customer");
+            if (customerCookie) {
+                alert("Customer name from cookie: " + customerCookie);
+            } else {
+                alert("Customer cookie not found!");
+            }
+        }
+    </script>
+
+</body>
+</html>

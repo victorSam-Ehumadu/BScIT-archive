@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Example when parameters are declared within the function name
+        let height = Number(prompt("Your Height (m):"));
+        let weight = Number(prompt("Your weight (kg):"));
+
+function BMI(height, weight) {
+    let bmi = weight / Math.pow(height, 2);
+    return bmi.toFixed(1);
+}
+
+let result = BMI(height, weight);
+document.write("Your BMI: " + bmi);
+
+    </script>
+</body>
+</html>

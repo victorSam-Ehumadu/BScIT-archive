@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            display: flex;
+            justify-content: center; /* Center the card horizontally */
+            align-items: center; /* Center the card vertically */
+            height: 100vh; /* Full viewport height */
+            margin: 0; /* Remove default margin */
+            background-color: #f9f9f9; /* Background color */
+        }
+
+        .card {
+            display: flex; /* Use flexbox for layout */
+            border: 1px solid #ccc; /* Add a border */
+            padding: 10px; /* Reduced padding */
+            border-radius: 10px; /* Round the corners */
+            background-color: white; /* Card background color */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+            width: 600px; /* Set a fixed width for the card */
+        }
+
+        .card img {
+            width: 250px; /* Set a fixed width for the image */
+            height: 200px; /* Maintain aspect ratio */
+            margin-right: 10px; /* Reduced space between image and text */
+            border-radius: 100%;
+            padding-top: 10%;
+            padding-bottom: 10%;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column; /* Stack text vertically */
+            text-align: center;
+        }
+
+    </style>
+    <title>Digital Invitation</title>
+</head>
+
+<body>
+
+    <div class="card">
+        <!--Image in the invitation card-->
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKpiBpbCY_II2hhXAhWOfk0S-qCfS0jykcew&s" alt="The Married Couple; Mr & Mrs. Bumble">
+        
+        <!--Information in the invitation card-->
+        <div class="card-content">
+            <h1><b>Thank You For Your RSVP....Here Is Your Confirmation Card</h1>
+            <p> <b>Full Name: </b> <span id="i1"></span></p>
+            <p> <b>Phone Number: </b> <span id="i2"></span></p>
+            <p> <b>Email: </b> <a id="i3" href="#" onclick="return false;"></a></p>
+            <p> <b>Number of Attendees: </b> <span id="i4"></span></p>
+            <p> <b>Arrival Time: </b> <span id="i5"></span></p>
+            <p> <b>Menu Preference: </b> <span id="i6"></span></p>
+            <p> <b>Table Options: </b> <span id="i7"></span></p>
+        </div> 
+    </div>
+
+    <!-- Include the canvas-confetti library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Function to trigger confetti
+        function shootConfetti() {
+            var end = Date.now() + (3 * 1000); // Confetti for 3 seconds
+            var colors = ['#bb0000', '#ffffff', '#00bb00', '#0000bb'];
+
+            (function frame() {
+                // Launch confetti
+                confetti({
+                    particleCount: 7,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 7,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x:  1 },
+                    colors: colors
+                });
+
+                // Continue until the end time
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            })();
+        }
+
+        // Trigger confetti on page load
+        window.onload = shootConfetti;
+
+        // Loop through all expected input values
+        for (let x = 1; x <= 7; x++) {
+            // Retrieve value from localStorage for each input
+            var inputVal = localStorage.getItem(`inputValue${x}`);
+            // Set the inner HTML of the corresponding span or anchor
+            if (x === 3) { // If it's the email
+                var emailSpan = document.getElementById(`i${x}`);
+                emailSpan.innerHTML = inputVal ? inputVal : 'N/A'; // Display 'N/A' if no value
+                // Set the href attribute for the email link
+                if (inputVal) {
+                    emailSpan.href = `mailto:${inputVal}`; // Make it a mailto link
+                }
+            } else {
+                document.getElementById(`i${x}`).innerHTML = inputVal ? inputVal : 'N/A'; // For other fields
+            }
+        }
+    </script>
+</body>
+</html>

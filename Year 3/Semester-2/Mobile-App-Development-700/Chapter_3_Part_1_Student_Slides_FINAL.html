@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 Part 1 Student Slides</title>
+<style>
+:root {
+  --navy:#071a33;
+  --navy2:#10284a;
+  --green:#31d158;
+  --green-dark:#0e7a34;
+  --blue:#1e63ff;
+  --sky:#eaf3ff;
+  --cream:#fffaf0;
+  --paper:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#d9e2ee;
+  --orange:#f97316;
+  --code:#0b1220;
+}
+* { box-sizing:border-box; }
+html, body { margin:0; width:100%; height:100%; overflow:hidden; font-family: Aptos, Inter, Segoe UI, Arial, sans-serif; background:black; color:var(--ink); }
+body { display:flex; flex-direction:column; }
+.deck { width:100vw; height:calc(100vh - 72px); display:flex; align-items:center; justify-content:center; padding:10px 8px 0; }
+.slide {
+  display:none;
+  position:relative;
+  width:min(100vw, calc((100vh - 82px) * 1.7778));
+  height:min(calc(100vw * 0.5625), calc(100vh - 82px));
+  background:linear-gradient(135deg,#ffffff 0%,#f5f9ff 100%);
+  overflow:hidden;
+  padding:42px 62px 46px;
+}
+.slide.active { display:block; }
+.slide::after { content:""; position:absolute; right:-110px; top:-125px; width:360px; height:360px; border-radius:50%; background:radial-gradient(circle, rgba(49,209,88,.12), rgba(30,99,255,.05), rgba(255,255,255,0)); }
+.slide::before { content:""; position:absolute; left:0; top:0; width:14px; height:100%; background:linear-gradient(var(--green), var(--blue)); }
+.kicker { position:relative; z-index:1; font-weight:800; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--green-dark); margin-bottom:12px; }
+h1 { position:relative; z-index:1; margin:0 0 20px; font-size:42px; line-height:1.07; color:#082141; letter-spacing:-.035em; max-width:1100px; font-weight:900; }
+.body { position:relative; z-index:1; font-size:23px; line-height:1.32; max-width:1080px; color:#14213d; }
+.body p { margin:0 0 16px; }
+.body strong { color:var(--navy); }
+code { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; background:#eef5ff; padding:.08em .28em; border-radius:6px; font-size:.92em; color:#0b3c85; }
+pre.code code { background:transparent; color:inherit; padding:0; border-radius:0; font-size:inherit; }
+.bullets { position:relative; z-index:1; margin:0; padding-left:30px; max-width:1080px; font-size:23px; line-height:1.27; color:#14213d; }
+.bullets li { margin:12px 0; }
+.steps { position:relative; z-index:1; counter-reset:step; list-style:none; display:grid; gap:10px; padding:0; margin:0; max-width:1120px; }
+.steps li { counter-increment:step; position:relative; background:#ffffff; border:1px solid #cbd5e1; border-radius:16px; padding:11px 16px 11px 58px; font-size:20px; line-height:1.22; box-shadow:0 8px 20px rgba(7,26,51,.06); color:#14213d; }
+.steps li::before { content:counter(step); position:absolute; left:15px; top:50%; transform:translateY(-50%); width:30px; height:30px; display:grid; place-items:center; border-radius:999px; background:var(--navy); color:white; font-weight:800; font-size:16px; }
+pre.code { position:relative; z-index:1; margin:16px 0 0; background:#071221; color:#f8fafc; border-radius:18px; padding:18px 22px; font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size:17px; line-height:1.23; white-space:pre-wrap; box-shadow:0 18px 35px rgba(7,26,51,.2); max-height:none; overflow:visible; border:1px solid rgba(255,255,255,.12); }
+pre.code.xml { color:#f0fdf4; }
+pre.code.text { color:#f8fafc; }
+.callout { position:relative; z-index:1; margin-top:20px; border-left:8px solid var(--green); background:#f0fdf4; color:#064e24; padding:14px 18px; border-radius:14px; font-size:22px; font-weight:800; max-width:1080px; }
+.slide-no { position:absolute; right:34px; bottom:24px; z-index:3; color:#64748b; font-weight:700; font-size:14px; }
+.controls { position:fixed; left:50%; bottom:12px; transform:translateX(-50%); z-index:99; display:flex; align-items:center; gap:10px; background:rgba(7,26,51,.88); color:white; padding:8px 12px; border-radius:999px; box-shadow:0 8px 25px rgba(0,0,0,.25); }
+.controls button { border:0; background:white; color:var(--navy); font-weight:800; border-radius:999px; padding:8px 14px; cursor:pointer; }
+.controls span { font-size:14px; min-width:74px; text-align:center; font-weight:700; }
+.progress { position:fixed; left:0; bottom:0; height:5px; background:var(--green); z-index:120; width:0%; transition:width .2s ease; }
+.title { background:radial-gradient(circle at 84% 8%, rgba(49,209,88,.28), transparent 34%), linear-gradient(135deg,#071a33,#10284a 55%,#0b3c85); color:white; }
+.title::before { background:var(--green); }
+.title .kicker { color:#8ff7a8; }
+.title h1 { color:white; font-size:54px; max-width:1000px; }
+.title .body { color:#f8fbff; font-size:25px; max-width:950px; }
+.title code { background:rgba(255,255,255,.14); color:white; }
+.objectives { background:linear-gradient(135deg,#f4fff6,#ffffff); }
+.practical { background:linear-gradient(135deg,#fffaf0,#ffffff 58%,#eff6ff); }
+.practical .kicker { color:#b45309; }
+.practical h1::before { content:"Do this"; display:inline-block; vertical-align:middle; margin-right:14px; font-size:15px; letter-spacing:.08em; text-transform:uppercase; background:#ffedd5; color:#9a3412; border-radius:999px; padding:8px 12px; }
+.code-slide .kicker { color:#0b5cad; }
+.code-slide { background:linear-gradient(135deg,#ffffff 0%,#f5f9ff 100%); color:#14213d; }
+.code-slide h1 { color:#082141; }
+.code-slide .body { color:#14213d; }
+.diagram { position:relative; z-index:1; margin-top:24px; }
+.phone-row { display:flex; align-items:center; gap:28px; margin-top:8px; }
+.phone { width:210px; height:340px; border:10px solid var(--navy); border-radius:32px; background:#fff; padding:24px 18px; box-shadow:0 14px 30px rgba(7,26,51,.18); position:relative; }
+.phone-title { font-size:21px; font-weight:800; color:var(--navy); margin-bottom:24px; }
+.phone-line, .listline { height:17px; background:#dbeafe; border-radius:999px; margin-bottom:14px; }
+.phone-line.short, .listline.short { width:62%; }
+.navdots { position:absolute; bottom:18px; left:20px; right:20px; display:flex; gap:10px; }
+.navdots span { flex:1; height:42px; background:#1a1a48; border-radius:8px; }
+.arrow { font-size:48px; color:var(--green-dark); font-weight:900; }
+.radio { width:120px; height:20px; border-radius:999px; background:#e2e8f0; margin-bottom:16px; }
+.pair { display:flex; align-items:center; gap:26px; font-size:26px; margin-top:20px; }
+.pair div { background:white; border:1px solid var(--line); border-radius:20px; padding:28px 32px; min-width:300px; box-shadow:0 10px 25px rgba(7,26,51,.08); }
+.pair span { display:block; margin-top:8px; color:var(--muted); font-size:20px; }
+.pair b { color:var(--green-dark); }
+.flow { display:flex; align-items:center; gap:12px; margin-top:22px; }
+.flow div { background:white; border:2px solid #cfe0f5; border-radius:18px; padding:22px 18px; font-weight:800; font-size:22px; text-align:center; min-width:170px; box-shadow:0 10px 22px rgba(7,26,51,.08); }
+.flow small { font-weight:500; color:var(--muted); }
+.flow span { color:var(--green-dark); font-weight:900; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:900px; }
+.mini-card { background:white; border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:0 8px 20px rgba(7,26,51,.06); }
+.mini-card strong { display:block; font-size:22px; color:var(--navy); }
+.mini-card p { font-size:18px; color:var(--muted); margin:8px 0 0; }
+.resource-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-width:1040px; }
+.resource-grid div { background:var(--navy); color:white; padding:26px 18px; border-radius:20px; font-size:27px; font-weight:900; text-align:center; box-shadow:0 14px 28px rgba(7,26,51,.16); }
+.resource-grid small { display:block; color:#a7f3d0; margin-top:6px; font-size:17px; font-weight:700; }
+.linear { display:flex; gap:0; width:850px; border-radius:20px; overflow:hidden; border:5px solid #1a1a48; box-shadow:0 16px 28px rgba(7,26,51,.16); }
+.linear div { flex:1; background:#eef2ff; padding:38px 10px; text-align:center; font-size:24px; font-weight:800; border-right:4px solid #1a1a48; }
+.linear div:last-child { border-right:0; }
+.screen { width:330px; height:510px; border:10px solid var(--navy); border-radius:32px; overflow:hidden; box-shadow:0 18px 32px rgba(7,26,51,.16); background:white; }
+.topbar { height:70px; background:#bebebe; display:grid; place-items:center; font-weight:900; font-size:22px; }
+.content { height:330px; display:grid; place-items:center; color:#64748b; font-size:24px; font-weight:800; background:#f8fafc; }
+.bottombar { height:90px; background:#1a1a48; color:white; display:grid; place-items:center; font-weight:900; font-size:22px; }
+.form-demo { background:white; border:1px solid var(--line); border-radius:24px; padding:26px; max-width:500px; box-shadow:0 14px 30px rgba(7,26,51,.1); }
+.form-demo label { display:block; font-size:18px; color:#64748b; margin:12px 0 6px; font-weight:800; }
+.form-demo input { display:block; width:100%; border:0; border-bottom:2px solid #cbd5e1; padding:12px 4px; font-size:22px; outline:none; }
+pre.code.compact { font-size:14.2px; line-height:1.17; padding:15px 18px; }
+@media print { body { overflow:visible; background:white; } .deck { display:block; } .slide { display:block; page-break-after:always; width:13.333in; height:7.5in; box-shadow:none; } .controls,.progress { display:none; } }
+</style>
+</head>
+<body>
+<div class="deck">
+<section class="slide title" data-slide="1">
+<div class="slide-no">1/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Navigation, Interface Design &amp; Persistent Data</h1>
+<div class="body"><strong>Focus:</strong> build the first part of the MyContactList app: multiple screens, navigation, resources, toolbar, ScrollView, and the start of the contact form.</div>
+</section>
+<section class="slide concept" data-slide="2">
+<div class="slide-no">2/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>What we are building</h1>
+<div class="body">
+<p>In this part, we begin building <strong>MyContactList</strong>.</p>
+<p>The app will eventually save contacts, display a contact list, show contacts on a map, and store settings. Today we build the foundation.</p>
+</div>
+<div class="diagram"><div class="phone-row">
+            <div class="phone"><div class="phone-title">Contact</div><div class="phone-line"></div><div class="phone-line short"></div><div class="navdots"><span></span><span></span><span></span></div></div>
+            <div class="arrow">→</div>
+            <div class="phone"><div class="phone-title">List</div><div class="listline"></div><div class="listline"></div><div class="listline short"></div><div class="navdots"><span></span><span></span><span></span></div></div>
+            <div class="arrow">→</div>
+            <div class="phone"><div class="phone-title">Settings</div><div class="radio"></div><div class="radio"></div><div class="navdots"><span></span><span></span><span></span></div></div>
+        </div></div>
+</section>
+<section class="slide objectives" data-slide="3">
+<div class="slide-no">3/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>By the end of Part 1, you should be able to…</h1>
+<ul class="bullets"><li>Explain what an Activity, Layout, and Intent are.</li><li>Create a project with more than one screen.</li><li>Use an Intent to move from one Activity to another.</li><li>Add image resources and color resources.</li><li>Build a bottom navigation bar using ImageButtons.</li><li>Start building the contact form using layouts and XML attributes.</li></ul>
+</section>
+<section class="slide concept" data-slide="4">
+<div class="slide-no">4/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Quick recap from Chapter 2</h1>
+<div class="body">
+<p>In Chapter 2, you created a basic Android app and worked with two important files:</p>
+</div>
+<div class="diagram"><div class="pair"><div><strong>MainActivity.java</strong><span>behaviour</span></div><b>loads</b><div><strong>activity_main.xml</strong><span>screen design</span></div></div></div>
+</section>
+<section class="slide concept" data-slide="5">
+<div class="slide-no">5/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>What is an Activity?</h1>
+<div class="body">
+<p>An <strong>Activity</strong> is usually one screen of an Android app and the Java code that controls that screen.</p>
+<p>Example: <code>MainActivity.java</code> controls the main screen.</p>
+</div>
+<div class="callout">Remember: Activity = screen behaviour.</div>
+</section>
+<section class="slide concept" data-slide="6">
+<div class="slide-no">6/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>What is a Layout?</h1>
+<div class="body">
+<p>A <strong>Layout</strong> is an XML file that describes what the screen looks like.</p>
+<p>Example: <code>activity_main.xml</code> describes the interface for <code>MainActivity.java</code>.</p>
+</div>
+<div class="callout">Remember: Layout = screen design.</div>
+</section>
+<section class="slide concept" data-slide="7">
+<div class="slide-no">7/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>What is an Intent?</h1>
+<div class="body">
+<p>An <strong>Intent</strong> is a message that tells Android to perform an action.</p>
+<p>In this part, we mainly use Intents to <strong>open another Activity</strong>.</p>
+</div>
+<div class="callout">Remember: Intent = go to another screen.</div>
+</section>
+<section class="slide diagram" data-slide="8">
+<div class="slide-no">8/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>How they work together</h1>
+<div class="body">
+<p>The Activity loads the Layout. When the user clicks a button, an Intent can open another Activity.</p>
+</div>
+<div class="diagram"><div class="flow"><div>Activity<br><small>Java code</small></div><span>loads</span><div>Layout<br><small>XML design</small></div><span>click</span><div>Intent<br><small>opens screen</small></div><span>starts</span><div>New Activity</div></div></div>
+</section>
+<section class="slide practical" data-slide="9">
+<div class="slide-no">9/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Practical 1 — Create the project</h1>
+<ol class="steps"><li>Open Android Studio.</li><li>Create a new project.</li><li>Choose <strong>Empty Views Activity</strong> if available. If your Android Studio says <strong>Empty Activity</strong>, choose that.</li><li>Set the app name to <code>My Contact List</code>.</li><li>Use <code>Java</code> as the language.</li><li>Use a minimum SDK your lecturer specifies. If unsure, keep the default.</li><li>Click <strong>Finish</strong> and wait for Android Studio to build the project.</li></ol>
+</section>
+<section class="slide checkpoint" data-slide="10">
+<div class="slide-no">10/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Checkpoint — Your project should contain</h1>
+<ul class="bullets"><li><code>MainActivity.java</code></li><li><code>activity_main.xml</code></li><li><code>AndroidManifest.xml</code></li><li><code>res</code> folder for resources</li><li>Gradle files for building the app</li></ul>
+</section>
+<section class="slide practical" data-slide="11">
+<div class="slide-no">11/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Practical 2 — Add more Activities</h1>
+<div class="body"><p>We need more screens because MyContactList is not a one-screen app.</p></div>
+<ol class="steps"><li>Right-click your app package, for example <code>com.example.mycontactlist</code>.</li><li>Choose <strong>New → Activity → Empty Views Activity</strong>.</li><li>Create <code>ContactListActivity</code>.</li><li>Create <code>ContactMapActivity</code>.</li><li>Create <code>ContactSettingsActivity</code>.</li><li>Make sure the new screens are <strong>not</strong> launcher activities.</li></ol>
+</section>
+<section class="slide checkpoint" data-slide="12">
+<div class="slide-no">12/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Checkpoint — You should now have 4 Activity files</h1>
+<pre class="code text"><code>MainActivity.java
+ContactListActivity.java
+ContactMapActivity.java
+ContactSettingsActivity.java</code></pre>
+</section>
+<section class="slide checkpoint" data-slide="13">
+<div class="slide-no">13/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Checkpoint — You should also have 4 layout files</h1>
+<pre class="code text"><code>activity_main.xml
+activity_contact_list.xml
+activity_contact_map.xml
+activity_contact_settings.xml</code></pre>
+</section>
+<section class="slide concept" data-slide="14">
+<div class="slide-no">14/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Why each screen has two files</h1>
+<div class="body">
+<p>Each screen normally has:</p>
+<p><strong>1. Java file</strong> — controls what happens.</p>
+<p><strong>2. XML layout file</strong> — controls what the screen looks like.</p>
+</div>
+<div class="diagram"><div class="grid2"><div class="mini-card"><strong>MainActivity.java</strong><p>controls the main contact screen</p></div><div class="mini-card"><strong>activity_main.xml</strong><p>designs the main contact screen</p></div><div class="mini-card"><strong>ContactListActivity.java</strong><p>controls the list screen</p></div><div class="mini-card"><strong>activity_contact_list.xml</strong><p>designs the list screen</p></div></div></div>
+</section>
+<section class="slide code-slide" data-slide="15">
+<div class="slide-no">15/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Code — Open ContactListActivity from MainActivity</h1>
+<div class="body"><p>This method opens the contact list screen.</p></div>
+<pre class="code java"><code>private void openContactList() {
+    Intent intent = new Intent(
+            MainActivity.this,
+            ContactListActivity.class
+    );
+
+    startActivity(intent);
+}</code></pre>
+</section>
+<section class="slide code-slide" data-slide="16">
+<div class="slide-no">16/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Understand the Intent code</h1>
+<ul class="bullets"><li><code>Intent intent</code> creates a variable to hold the Intent.</li><li><code>MainActivity.this</code> means “this screen is where we are now.”</li><li><code>ContactListActivity.class</code> means “this is the screen we want to open.”</li><li><code>startActivity(intent)</code> tells Android to open that screen.</li></ul>
+</section>
+<section class="slide code-slide" data-slide="17">
+<div class="slide-no">17/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Call the method when a button is clicked</h1>
+<div class="body"><p>For now, this shows the basic pattern. Later we will connect it to ImageButtons.</p></div>
+<pre class="code java"><code>Button buttonOpenList = findViewById(R.id.buttonOpenList);
+
+buttonOpenList.setOnClickListener(v -&gt; {
+    openContactList();
+});</code></pre>
+</section>
+<section class="slide practical" data-slide="18">
+<div class="slide-no">18/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Practical 3 — Test simple navigation</h1>
+<ol class="steps"><li>Add a Button to <code>activity_main.xml</code>.</li><li>Give the Button this ID: <code>buttonOpenList</code>.</li><li>Add the navigation code in <code>MainActivity.java</code>.</li><li>Import <code>android.content.Intent</code> if Android Studio asks.</li><li>Run the app.</li><li>Tap the button and confirm that <code>ContactListActivity</code> opens.</li></ol>
+</section>
+<section class="slide checkpoint" data-slide="19">
+<div class="slide-no">19/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Build checkpoint</h1>
+<div class="body">
+<p>At this point, the app does not look beautiful yet. That is okay.</p>
+<p>The goal is to prove that one screen can open another screen.</p>
+</div>
+<div class="callout">If navigation works, the Activity + Layout + Intent idea is working.</div>
+</section>
+<section class="slide concept" data-slide="20">
+<div class="slide-no">20/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Android resources</h1>
+<div class="body">
+<p>Resources are app files that are not Java code.</p>
+<p>Examples include images, colors, text values, icons, and layouts.</p>
+</div>
+<div class="diagram"><div class="resource-grid"><div>drawable<br><small>images</small></div><div>mipmap<br><small>icons</small></div><div>values<br><small>colors/text</small></div><div>layout<br><small>screens</small></div></div></div>
+</section>
+<section class="slide concept" data-slide="21">
+<div class="slide-no">21/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Important resource folders</h1>
+<ul class="bullets"><li><code>res/drawable</code> — images used inside the app interface.</li><li><code>res/mipmap</code> — launcher icons for the app.</li><li><code>res/values/colors.xml</code> — reusable colors.</li><li><code>res/values/strings.xml</code> — reusable text values.</li><li><code>res/layout</code> — XML screen layouts.</li></ul>
+</section>
+<section class="slide practical" data-slide="22">
+<div class="slide-no">22/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Practical 4 — Add navigation images</h1>
+<ol class="steps"><li>Find or prepare three images: contact list, map, and settings.</li><li>Copy them into <code>res/drawable</code>.</li><li>Use simple names, for example: <code>contactlisticon.png</code>, <code>mapicon.png</code>, <code>settingsicon.png</code>.</li><li>If you do not have the exact images, use any three simple images or Vector Assets for now.</li><li>The important part is learning how ImageButtons use image resources.</li></ol>
+</section>
+<section class="slide code-slide" data-slide="23">
+<div class="slide-no">23/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Add a color resource for the navigation bar</h1>
+<div class="body"><p>Open <code>res/values/colors.xml</code> and add this color inside the <code>&lt;resources&gt;</code> element.</p></div>
+<pre class="code xml"><code>&lt;color name=&quot;navbar_background&quot;&gt;#1a1a48&lt;/color&gt;</code></pre>
+</section>
+<section class="slide concept" data-slide="24">
+<div class="slide-no">24/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>What is a LinearLayout?</h1>
+<div class="body">
+<p>A <strong>LinearLayout</strong> arranges its child views in one direction.</p>
+<p>For the navigation bar, we use a horizontal LinearLayout because the buttons sit side by side.</p>
+</div>
+<div class="diagram"><div class="linear"><div>ImageButton 1</div><div>ImageButton 2</div><div>ImageButton 3</div></div></div>
+</section>
+<section class="slide practical" data-slide="25">
+<div class="slide-no">25/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Practical 5 — Create the bottom navigation bar</h1>
+<ol class="steps"><li>Open <code>activity_main.xml</code>.</li><li>Delete the default <code>Hello World!</code> TextView if it is still there.</li><li>Add a horizontal <code>LinearLayout</code>.</li><li>Set its ID to <code>navbar</code>.</li><li>Place it at the bottom of the screen using constraints.</li><li>Set its background to <code>@color/navbar_background</code>.</li></ol>
+</section>
+<section class="slide practical" data-slide="26">
+<div class="slide-no">26/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Practical 6 — Add three ImageButtons</h1>
+<ol class="steps"><li>Add one ImageButton for the contact list.</li><li>Add one ImageButton for the map.</li><li>Add one ImageButton for settings.</li><li>Place all three ImageButtons inside the navigation bar LinearLayout.</li><li>Set each ImageButton image using the drawable resources you added.</li></ol>
+</section>
+<section class="slide concept" data-slide="27">
+<div class="slide-no">27/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>IDs and content descriptions</h1>
+<div class="body">
+<p><strong>ID</strong> lets Java code find the view.</p>
+<p><strong>contentDescription</strong> explains an image for accessibility tools such as screen readers.</p>
+</div>
+<pre class="code text"><code>imageButtonList
+imageButtonMap
+imageButtonSettings</code></pre>
+</section>
+<section class="slide code-slide" data-slide="28">
+<div class="slide-no">28/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>XML snapshot — Navigation bar structure</h1>
+<div class="body"><p>This is a simplified version of the navigation bar structure.</p></div>
+<pre class="code xml compact"><code>&lt;LinearLayout
+    android:id=&quot;@+id/navbar&quot;
+    android:layout_width=&quot;0dp&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:orientation=&quot;horizontal&quot;
+    android:background=&quot;@color/navbar_background&quot;
+    app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+    app:layout_constraintEnd_toEndOf=&quot;parent&quot;&gt;
+
+    &lt;ImageButton
+        android:id=&quot;@+id/imageButtonList&quot;
+        android:contentDescription=&quot;Open contact list&quot; /&gt;
+
+    &lt;ImageButton
+        android:id=&quot;@+id/imageButtonMap&quot;
+        android:contentDescription=&quot;Open map&quot; /&gt;
+
+    &lt;ImageButton
+        android:id=&quot;@+id/imageButtonSettings&quot;
+        android:contentDescription=&quot;Open settings&quot; /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+</section>
+<section class="slide code-slide" data-slide="29">
+<div class="slide-no">29/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Code — Make the list ImageButton work</h1>
+<pre class="code java"><code>private void initListButton() {
+    ImageButton listButton = findViewById(R.id.imageButtonList);
+
+    listButton.setOnClickListener(v -&gt; {
+        Intent intent = new Intent(
+                MainActivity.this,
+                ContactListActivity.class
+        );
+
+        startActivity(intent);
+    });
+}</code></pre>
+</section>
+<section class="slide code-slide" data-slide="30">
+<div class="slide-no">30/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Call the method inside onCreate()</h1>
+<div class="body"><p>The button must be set up when the Activity is created.</p></div>
+<pre class="code java"><code>@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+
+    initListButton();
+}</code></pre>
+</section>
+<section class="slide code-slide" data-slide="31">
+<div class="slide-no">31/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Code pattern for the other buttons</h1>
+<div class="body"><p>The Map and Settings buttons use the same idea. Only the ID and destination Activity change.</p></div>
+<pre class="code text"><code>// Map button
+R.id.imageButtonMap
+ContactMapActivity.class
+
+// Settings button
+R.id.imageButtonSettings
+ContactSettingsActivity.class</code></pre>
+</section>
+<section class="slide practical" data-slide="32">
+<div class="slide-no">32/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Practical 7 — Test the navigation bar</h1>
+<ol class="steps"><li>Run the app.</li><li>Tap the contact list image button.</li><li>Confirm that <code>ContactListActivity</code> opens.</li><li>Go back to the main screen.</li><li>Repeat the test for the map and settings buttons.</li><li>If the app crashes, check spelling of IDs and Activity names first.</li></ol>
+</section>
+<section class="slide concept" data-slide="33">
+<div class="slide-no">33/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Layout types we are using</h1>
+<ul class="bullets"><li><strong>ConstraintLayout</strong> — good for positioning items using constraints.</li><li><strong>LinearLayout</strong> — good for placing items in a row or column.</li><li><strong>ScrollView</strong> — lets the user scroll when content is taller than the screen.</li></ul>
+</section>
+<section class="slide concept" data-slide="34">
+<div class="slide-no">34/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>The contact screen has three main areas</h1>
+<div class="body">
+<p>The main contact screen will be easier to build if we think of it in sections.</p>
+</div>
+<div class="diagram"><div class="screen"><div class="topbar">Toolbar</div><div class="content">Scrollable contact form</div><div class="bottombar">Navigation bar</div></div></div>
+</section>
+<section class="slide concept" data-slide="35">
+<div class="slide-no">35/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>What is a toolbar?</h1>
+<div class="body">
+<p>A toolbar is an area at the top of the screen that contains actions for that screen.</p>
+<p>In this app, the toolbar will contain:</p>
+<ul><li>a ToggleButton for edit/view mode</li><li>a Save button</li></ul>
+</div>
+</section>
+<section class="slide practical" data-slide="36">
+<div class="slide-no">36/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Practical 8 — Create the toolbar</h1>
+<ol class="steps"><li>Open <code>activity_main.xml</code>.</li><li>Add a horizontal <code>LinearLayout</code> near the top.</li><li>Set its ID to <code>toolbar</code>.</li><li>Add a <code>ToggleButton</code> inside it.</li><li>Set the ToggleButton ID to <code>toggleButtonEdit</code>.</li><li>Add a Button next to it.</li><li>Set the Button ID to <code>buttonSave</code> and its text to <code>Save</code>.</li></ol>
+</section>
+<section class="slide code-slide" data-slide="37">
+<div class="slide-no">37/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Add a toolbar color</h1>
+<div class="body"><p>Open <code>colors.xml</code> and add a reusable toolbar color.</p></div>
+<pre class="code xml"><code>&lt;color name=&quot;toolbar_background&quot;&gt;#bebebe&lt;/color&gt;</code></pre>
+</section>
+<section class="slide concept" data-slide="38">
+<div class="slide-no">38/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Why do we need a ScrollView?</h1>
+<div class="body">
+<p>A phone screen is small. The contact form has many fields.</p>
+<p>A <strong>ScrollView</strong> lets the user move up and down to reach all the fields.</p>
+</div>
+<div class="callout">Without a ScrollView, some form fields may be hidden on smaller screens.</div>
+</section>
+<section class="slide diagram" data-slide="39">
+<div class="slide-no">39/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>ScrollView structure</h1>
+<div class="body"><p>A ScrollView can have only one direct child. That child is usually another layout.</p></div>
+<pre class="code text"><code>ScrollView
+    └── ConstraintLayout
+            ├── TextView
+            ├── EditText
+            ├── EditText
+            └── more form widgets</code></pre>
+</section>
+<section class="slide practical" data-slide="40">
+<div class="slide-no">40/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Practical 9 — Add the ScrollView</h1>
+<ol class="steps"><li>Add a <code>ScrollView</code> between the toolbar and the bottom navigation bar.</li><li>Set its ID to <code>scrollView</code>.</li><li>Constrain it below the toolbar and above the navigation bar.</li><li>Inside the ScrollView, use a <code>ConstraintLayout</code> to hold the form fields.</li><li>The form widgets must go inside the inner ConstraintLayout, not directly beside the ScrollView.</li></ol>
+</section>
+<section class="slide concept" data-slide="41">
+<div class="slide-no">41/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Starting the contact form</h1>
+<div class="body">
+<p>The first form fields collect the contact name and address.</p>
+<p>We use <strong>TextView</strong> for labels and <strong>EditText</strong> for user input.</p>
+</div>
+<div class="diagram"><div class="form-demo"><label>Contact:</label><input value="" placeholder="Name"><label>Address:</label><input value="" placeholder="Enter Street Address"></div></div>
+</section>
+<section class="slide code-slide" data-slide="42">
+<div class="slide-no">42/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>XML — Contact name EditText</h1>
+<div class="body"><p>This is the kind of EditText we use for the contact name.</p></div>
+<pre class="code xml"><code>&lt;EditText
+    android:id=&quot;@+id/editName&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:ems=&quot;14&quot;
+    android:hint=&quot;Name&quot;
+    android:inputType=&quot;textPersonName&quot;
+    android:imeOptions=&quot;actionNext&quot; /&gt;</code></pre>
+</section>
+<section class="slide concept" data-slide="43">
+<div class="slide-no">43/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Important EditText attributes</h1>
+<ul class="bullets"><li><code>android:id</code> — gives the input a name Java can use.</li><li><code>android:hint</code> — shows helpful grey text before the user types.</li><li><code>android:inputType</code> — chooses the correct keyboard/input style.</li><li><code>android:imeOptions</code> — controls the keyboard action button, such as Next.</li><li><code>android:ems</code> — helps control the width of the input field.</li></ul>
+</section>
+<section class="slide practical" data-slide="44">
+<div class="slide-no">44/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Practical 10 — Add Name and Address fields</h1>
+<ol class="steps"><li>Inside the ScrollView’s inner ConstraintLayout, add a TextView with text <code>Contact:</code>.</li><li>Add an EditText below it with ID <code>editName</code>.</li><li>Add a TextView with text <code>Address:</code>.</li><li>Add an EditText below it with ID <code>editAddress</code>.</li><li>Use hints such as <code>Name</code> and <code>Enter Street Address</code>.</li><li>Run the app and confirm that the screen scrolls if needed.</li></ol>
+</section>
+<section class="slide checkpoint" data-slide="45">
+<div class="slide-no">45/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Part 1 final build checkpoint</h1>
+<ul class="bullets"><li>The app has multiple Activities.</li><li>The main screen can open the other screens using Intents.</li><li>The app has image resources and color resources.</li><li>The main screen has a bottom navigation bar.</li><li>The main screen has a toolbar with Edit and Save controls.</li><li>The contact form has started inside a ScrollView.</li></ul>
+</section>
+<section class="slide quiz" data-slide="46">
+<div class="slide-no">46/47</div>
+<div class="kicker">Chapter 3 • Part 1</div>
+<h1>Knowledge check</h1>
+<ul class="bullets"><li>What is the difference between an Activity and a Layout?</li><li>What does an Intent do in this lesson?</li><li>Why do ImageButtons need IDs?</li><li>Why should ImageButtons have content descriptions?</li><li>Why do we use a ScrollView for the contact form?</li><li>What is the purpose of <code>hint</code> in an EditText?</li></ul>
+</section>
+<section class="slide title" data-slide="47">
+<div class="slide-no">47/47</div>
+<div class="kicker">Coming next</div>
+<h1>Next in Chapter 3</h1>
+<div class="body"><p>Next, we make the interface behave properly: edit/view mode, enabling and disabling fields, custom birthday dialog, SharedPreferences, and later SQLite.</p></div>
+</section>
+</div>
+<div class="controls"><button id="prev">← Prev</button><span id="count"></span><button id="next">Next →</button></div>
+<div class="progress" id="progress"></div>
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+function show(i) {
+  current = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+  document.getElementById('count').textContent = (current + 1) + ' / ' + slides.length;
+  document.getElementById('progress').style.width = ((current + 1) / slides.length * 100) + '%';
+}
+document.getElementById('prev').onclick = () => show(current - 1);
+document.getElementById('next').onclick = () => show(current + 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') show(current + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(current - 1);
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+show(0);
+</script>
+</body>
+</html>

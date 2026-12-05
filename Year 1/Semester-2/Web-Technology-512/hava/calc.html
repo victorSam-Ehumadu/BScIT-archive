@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body>
+    
+    <p id="gg"></p>
+    <script>
+    var x = prompt("Please enter the first number");    //entering a number
+    var y = prompt("Please enter the second number");  //entering the second number
+        
+    var n = parseFloat(x);   //changing the x to an integer
+    var k = parseFloat(y);           //changing y to an integar
+    var jk = n + k;              //adding the two numbers
+    var b = x % y;                   
+
+    document.getElementById("gg").innerHTML="The sum of the two numbers is: " + jk;         //outputting the sum
+    document.write("<b>your answer is </b> " + k + "<br>")
+    document.write("the Module of the two numbers is " + b)
+    </script>
+</body>
+</html>

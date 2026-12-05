@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+</head>
+<body>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Registration Form</title>
+        <style>
+            .error {
+                color: red;
+                font-size: 12px;
+            }
+            .form-container {
+                width: 300px;
+                margin: auto;
+                padding: 20px;
+                border: 1px solid #be6666;
+                border-radius: 5px;
+                background-color: rgb(213, 225, 213);
+            }
+            input {
+                width: 100%;
+                padding: 8px;
+                margin-right: 20px;
+            }
+            input[type="submit"] {
+                background-color: rgb(139, 139, 198);
+                color: white;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="form-container">
+            <h2>Register With Us</h2>
+            <form name="registerForm" onsubmit="return validateForm()">
+                <!-- Username Input -->
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" required>
+                <span class="error" id="username_error"></span><br>
+    
+                <!-- Email Input -->
+                <label>Email</label>
+                <input type="text" name="email" placeholder="Enter email">
+                <span class="error" id="email_error"></span><br>
+    
+                <!-- Password Input -->
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password">
+                <span class="error" id="password_error"></span><br>
+    
+                <!-- Confirm Password Input -->
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password" placeholder="Enter password again">
+                <span class="error" id="confirm_password_error"></span><br>
+    
+                <!-- Submit Button -->
+                <input type="submit" value="Submit">
+            </form>
+        </div>
+    
+        <script>
+            function validateForm() {
+                // Get form fields
+                let username = document.registerForm.username.value;
+                let email = document.registerForm.email.value;
+                let password = document.registerForm.password.value;
+                let confirmPassword = document.registerForm.confirm_password.value;
+                
+                // Flags to check if all fields are valid
+                let isValid = true;
+
+    
+                // Validate email: must contain "@"
+                if (!email.includes("@")) {
+                    document.getElementById("email_error").innerHTML = "Email must contain '@'.";
+                    isValid = false;
+                }
+    
+                // Validate password: must not be empty
+                if (password === "") {
+                    document.getElementById("password_error").innerHTML = "Password is required.";
+                    isValid = false;
+                }
+    
+                // Validate confirm password: must match password
+                if (confirmPassword !== password) {
+                    document.getElementById("confirm_password_error").innerHTML = "Passwords do not match.";
+                    isValid = false;
+                }
+    
+                // Return the validity status
+                return isValid;
+            }
+        </script>
+    </body>
+    </html>
+    
+
+</body>
+</html>

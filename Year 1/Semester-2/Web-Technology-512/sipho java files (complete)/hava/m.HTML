@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let email = "meme@meme.com";  //declaring the email address
+        let at_sign = email.indexOf("@");          // find the position of the sign
+
+        if ( at_sign == -1)             // testing when the charater is not in the email address
+    {
+        document.write("no @ sign in email address");   //output in case that happens
+    
+    } else {        
+        var character = email.charAt(at_sign );  //finding the character at that position
+        document.write( character);   // outputing the charater at that position
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+===========================================================================
+SMART PANTRY MANAGER - TTS NARRATION SCRIPT
+Paste each block separately into your text-to-speech tool.
+Kept OUTSIDE the project folder on purpose, so it does not land in the ZIP.
+===========================================================================
+
+HOW TO BUILD THE VIDEO (Clipchamp is preinstalled on Windows 11)
+
+  1. Open Clipchamp. Use "Record & create" -> "Screen" to capture your
+     screen WITHOUT talking. Do the actions in the script's "Do" steps.
+     Record each of the 4 parts as its own clip so a mistake only costs
+     you that part.
+  2. Still in Clipchamp, left sidebar -> "Audio" -> "Text to speech".
+     Paste ONE block below at a time, pick a voice (a South African or
+     British English voice will sound least jarring), generate, and it
+     drops onto the timeline as an audio clip.
+  3. Drag each audio clip so it starts where that action happens on
+     screen. Stretch or trim the silent video to match the audio.
+  4. Export -> 1080p -> that produces an MP4 (H.264). Check the total
+     runtime is between 5:00 and 7:00 before you export.
+
+WHY CODE NAMES ARE HYPHENATED BELOW
+  Text-to-speech mangles camelCase. "onBindViewHolder" gets read as one
+  nonsense word, so it is written "on-bind-view-holder" to force the
+  engine to say it properly. Same for line numbers: "one five four"
+  instead of "154", which would be read as "one hundred fifty four".
+
+MEASURED TIMING (word count / typical TTS rates)
+
+    Part 1  GitHub walkthrough    0:49   (brief suggests ~1 min)
+    Part 2  Live demonstration    2:43   (brief suggests ~2-3 min)
+    Part 3  Concept explanation   1:48   (brief suggests ~2-3 min)
+    Part 4  Database choice       0:37   (brief suggests 30s-1 min)
+
+    Speech only:  5:37 (fast voice) to 6:24 (slow voice)
+    Plus ~30s of silent action time  ->  6:07 to 6:54 finished video
+    Required window: 5:00 to 7:00. Fits at any voice speed.
+
+  Let the code sit on screen for a beat between the three concepts in
+  Part 3 while you scroll to each file - that is where most of the silent
+  action time belongs, and it brings Part 3 closer to the suggested 2 min.
+
+REMEMBER TO EDIT
+  Block 1A contains [SAY YOUR NAME] - replace it before generating.
+
+
+===========================================================================
+PART 1 - GITHUB WALKTHROUGH
+===========================================================================
+
+--- BLOCK 1A --- (on screen: GitHub repo home page, scrolling the README)
+
+Hi, my name is [SAY YOUR NAME], student number four oh two, three oh nine, nine eight five. This is my Mobile App Development 700 practical assignment: Smart Pantry Manager. It is an Android app, written in Java, that suggests recipes based strictly on the leftover ingredients you already have at home.
+
+
+--- BLOCK 1B --- (on screen: click the commits counter, scroll the history)
+
+This is the public GitHub repo. The README covers what the app does, which database I chose and why, and how to run it.
+
+Here is the commit history. The project was built up in layers: first the Gradle setup, manifest, theme and icons, then the model classes, then the three logic classes that do the ingredient matching, then the database layer. The screens went on top one at a time, each in its own commit.
+
+
+===========================================================================
+PART 2 - LIVE APP DEMONSTRATION
+===========================================================================
+
+--- BLOCK 2A --- (on screen: launch the app, empty pantry)
+
+Here is the app on a fresh install. My pantry is empty, and instead of a blank screen, it tells me what to do: add the ingredients I already have.
+
+
+--- BLOCK 2B --- (on screen: add Eggs, 6, piece)
+
+I will add my first ingredient. The name field auto-completes from the names the recipe book uses, which keeps my spelling consistent so the matching works. I pick a quantity and a unit. The expiry date is optional. I save, and it appears in the list. That is the Create, in CRUD.
+
+
+--- BLOCK 2C --- (on screen: save an empty form, then quantity zero)
+
+The form validates before it writes anything. If I save an empty form, every field tells me what is wrong, all at once. And a quantity of zero is rejected, because you cannot have zero of an ingredient.
+
+
+--- BLOCK 2D --- (on screen: add cheddar, butter, salt, then milk with expiry)
+
+I will add cheddar cheese, butter and salt the same way. For the milk I will set an expiry two days out. That row is flagged amber, with a warning banner at the top. That is the point of the app: use what is about to go off, first.
+
+
+--- BLOCK 2E --- (on screen: sort menu, then search)
+
+This list is the Read, in CRUD. It is a recycler view, bound straight to the database. I can sort by name, by expiry date, or by what I added most recently. And I can search it.
+
+
+--- BLOCK 2F --- (on screen: bottom nav to Suggested, then the info dialog)
+
+Now the Suggested Recipes screen. Out of twenty recipes, exactly one qualifies: Cheese Omelette. It needs eggs, cheddar, butter and salt, and I have all four. The rule is strict: every ingredient must be in the pantry, in at least the amount the recipe asks for.
+
+
+--- BLOCK 2G --- (on screen: delete cheddar, return to Suggested)
+
+Let me prove that. I will delete the cheddar, with a confirmation first. That is the Delete, in CRUD. Back on Suggested, Cheese Omelette has gone. It dropped into the separate Almost There section, which names the one ingredient I am short. Those are not suggestions.
+
+
+--- BLOCK 2H --- (on screen: re-add cheddar, edit eggs 6 to 2, check, set back to 6)
+
+I will put the cheddar back. Now the Update, in CRUD. I tap the eggs row and change six down to two. The recipe needs three. Cheese Omelette is excluded again, even though I still have eggs. That is the quantity half of the rule. Back to six, and it returns.
+
+
+--- BLOCK 2I --- (on screen: recipe detail, then Recipes tab, then Settings)
+
+Tapping a recipe opens the detail screen: every ingredient with a tick or a cross against my pantry, then the method. The Recipe Book tab shows all twenty recipes unfiltered, and Settings controls the expiry window.
+
+
+--- BLOCK 2J --- (on screen: swipe the app away, relaunch it)
+
+Finally, persistence. I will close the app completely, not just minimise it, and reopen it. Everything is still here, because it is read back out of the SQLite database on the device, rather than held in memory.
+
+
+===========================================================================
+PART 3 - CONCEPT EXPLANATION (code open in Android Studio)
+===========================================================================
+
+--- BLOCK 3A --- (on screen: RecipeMatcher.java, cursor on lines 154, 159, 160, 173, 208, then RecipeMatch.java line 59)
+
+Now the code. First, the matching algorithm: Recipe-Matcher, line one five four, the evaluate method. It runs once per required ingredient, in three stages.
+
+Stage one, line one five nine: find pantry rows for the same ingredient, comparing normalised keys rather than raw text, so tomatoes matches fresh tomato. Nothing found, and line one six zero returns missing.
+
+Stage two, line one seven three: convert both amounts to the same base unit, so half a kilogram covers four hundred grams.
+
+Stage three, line two zero eight: the pantry total must be greater than or equal to what the recipe needs.
+
+The decision itself is one line: Recipe-Match, line fifty nine. A recipe qualifies only if the missing count is zero.
+
+
+--- BLOCK 3B --- (on screen: DatabaseHelper.java lines 141 and 193, PantryRepository.java lines 47, 165, 173, 204, MainActivity.java line 133)
+
+Second, the database, end to end. Database-Helper extends SQLite-Open-Helper. Its on-create method, line one four one, runs once on first launch: it creates the three tables, then calls seed-recipes at line one nine three, which writes all twenty recipes in one transaction.
+
+My activities never touch SQL. They go through Pantry-Repository: insert at line forty seven, update at one six five, delete at one seven three. From-cursor, line two oh four, turns a row back into a Pantry-Item.
+
+Main-Activity re-reads the table in on-resume, line one three three, which is why the data survives closing the app.
+
+
+--- BLOCK 3C --- (on screen: PantryAdapter.java lines 78, 159, 85)
+
+Third, how the list draws. On-create-view-holder, line seventy eight, inflates one row layout. The view holder, line one five nine, caches that row's views with find-view-by-I-D once, so scrolling does not re-walk the view tree every frame. And on-bind-view-holder, line eighty five, pours one pantry item into a row that already exists. That is how a few views display a list of any length.
+
+
+===========================================================================
+PART 4 - DATABASE JUSTIFICATION
+===========================================================================
+
+--- BLOCK 4A --- (on screen: the database section of the README, or DatabaseHelper.java)
+
+Last, why I chose SQLite, over Firebase or PostgreSQL.
+
+This app is single-user and offline. A pantry only matters on the phone in my kitchen, so Firebase's sync and accounts would add a network dependency and buy me nothing.
+
+And the matching runs against the whole pantry at once. Locally that is one query and a few milliseconds. Behind a REST API in front of PostgreSQL it becomes a network round trip that can fail, on the screen that has to feel instant.
+
+SQLite also means no permissions at all: no internet, no location.
+
+Thank you for watching.
+
+===========================================================================
+END
+===========================================================================

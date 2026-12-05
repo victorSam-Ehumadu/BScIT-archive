@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+
+        <style>
+            table {
+                width: 50%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+            th, td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+            th {
+                background-color: #f2f2f2;
+            }
+            .delete-button {
+            background-color: red; /* Red background */
+            color: white; /* White text */
+            border: none; /* No border */
+            padding: 5px 10px; /* Padding for the button */
+            cursor: pointer; /* Pointer cursor on hover */
+            border-radius: 12px;
+            }
+
+            .delete-button:hover {
+                background-color: darkred; /* Darker red on hover */
+            }
+
+        </style>
+
+    </head>
+    <body>
+        <h1>Employee Management System!</h1>
+
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="fname"><br><br>
+
+        <label for="position">Position:</label>
+        <input type="text" id="position" name="position"><br><br>
+
+        <label for="department">Department:</label>
+        <input type="text" id="department" name="department"><br><br>
+
+        <button id="add">Add Employee!</button>
+
+        <table id="employee_table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Position</th>
+                    <th>Department</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                
+            </tbody>
+        </table>
+
+        <div id="update">Total Employees: 0</div>
+        <script>
+
+            
+            document.getElementById('add').onclick = function() {
+                
+                const name = document.getElementById('name').value;
+                const position = document.getElementById('position').value;
+                const department = document.getElementById('department').value;
+
+                if (name  === '' || position ==='' || department ==='') {
+                    alert('Entry Fields cannot be empty');
+                    return false; // Validation failed
+                }
+
+                else {
+                    const tablebody = document.getElementById('employee_table').getElementsByTagName('tbody')[0];
+
+                    const tablerow = tablebody.insertRow()
+
+                    const cell1 = tablerow.insertCell(0);
+                    const cell2 = tablerow.insertCell(1);
+                    const cell3 = tablerow.insertCell(2);
+                    const cell4 = tablerow.insertCell(3);
+
+                    cell1.innerHTML = name;
+                    cell2.innerHTML = position;
+                    cell3.innerHTML = department;
+                    
+                    const button = document.createElement('button');
+                    button.innerHTML = "Delete Employee Row"; // Button text
+                    button.className = 'delete-button'
+                    button.onclick = function() {
+                        // Delete the row
+                        tablebody.deleteRow(tablerow.rowIndex - 1); // Subtract 1 because rowIndex is 1-based
+                        updateEmployeeCount()
+                    };
+
+                    // Append the button to the action cell
+                    cell4.appendChild(button);
+
+                    document.getElementById('name').value = '';
+                    document.getElementById('position').value = '';
+                    document.getElementById('department').value = '';
+
+                    updateEmployeeCount()
+                }
+
+            }
+            function updateEmployeeCount() {
+
+                const tableBody = document.getElementById('employee_table').getElementsByTagName('tbody')[0];
+                const count = tableBody.rows.length; // Get the number of rows
+                document.getElementById('update').innerHTML = "Total Employees: " + count; // Update the count display
+            }
+
+        </script>
+    </body>
+</html>

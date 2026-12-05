@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sphere Volume Calculator</title>
+   
+</head>
+<body>
+    <div id="c" style="background-color: aqua; padding: 10px;">
+        <h2>Input radius value and get the volume of a sphere.</h2>
+        <label for="ra">Radius</label><br>
+        <input type="number" id="ra"><br>
+        <label for="volume">Volume</label><br>
+        <input type="number" id="vol" readonly value="0.0000"><br>
+        <br>
+        <button onclick="myfunction()">Calculate</button>
+        
+    </div>
+
+    <script>
+
+        function myfunction() {
+
+            let radius = parseFloat(document.getElementById('ra').value);
+
+            let volume = (4/3) * Math.PI * Math.pow(radius, 3);
+
+            document.getElementById('vol').value = volume.toFixed(4);
+        }
+    </script>
+</body>
+</html>

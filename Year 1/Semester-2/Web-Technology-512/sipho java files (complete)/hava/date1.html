@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //create today's full date
+        let day_of_month = new Date();
+        document.write("Today's day is: " + "<b>" + day_of_month + "</B>" + "<br>")
+
+            //lets only find the year
+        let year = day_of_month.getFullYear();  
+        document.write("the year is: " + year + "<br>")
+
+        //lets get the month only
+        let month = day_of_month.getMonth();
+        document.write(month + "<br>")
+
+        //lets get the mins only
+        let mins = day_of_month.getMinutes();
+        document.write("the mins right now are " + mins) 
+
+         
+    </script>
+</body>
+</html>

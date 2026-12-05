@@ -1,0 +1,10 @@
+navigation ffrom one web page to another is called web browsing
+what makes the ending tag differ from the starting tag = it contains a foward slash b4 the name of the tag
+why do we use headings and paragraphs in a web page = for the web page to understand your page
+<br> is line break
+which attribute would you use to incr thikness of the horizontal line that appears on the web page = width
+the <hr> is for = horizontal rule
+which tag can be used to indent text = shif tag <>
+use of the line break = create space between text in one line
+<h1> is the largest font size heading tag
+

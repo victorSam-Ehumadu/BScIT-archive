@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //GET THE CURRENT FULL DATE
+        let d = new Date()
+
+//CHANGE THE CURRENT DATE TO 
+        let f = d.toUTCString()
+
+        // to get date as a string using the locate conventions 
+        let l = d.toLocaleDateString()
+        
+        // get the date of the month
+        let a = d.getUTCDate()
+
+        //get the time 
+        let z = d.toLocaleTimeString()
+
+
+        document.write(f + "<br>" + 
+        
+        l + "<Br>" +
+        a + "<br>" +
+        z
+          
+
+         )
+
+    </script>
+</body>
+</html>

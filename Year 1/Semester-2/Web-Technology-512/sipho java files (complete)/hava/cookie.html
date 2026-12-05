@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set a Cookie</title>
+</head>
+<body>
+
+    <!-- Form to enter a name and set a cookie -->
+    <form name="myform" action="">
+        Enter Name:
+        <input type="text" name="customer" id="customerInput"><br>
+        <br>
+        <input type="button" value="Set Cookie" onclick="writeCookie()">
+    </form>
+
+    <script>
+        <!--
+        // Function to write a cookie
+        function writeCookie() {
+            // Get the value from the input field
+            let customerName = document.myform.customer.value;
+
+            if (customerName) {
+                // Set the cookie with name "customer" and value of customerName
+                 // 'path=/' ensures it's accessible throughout the site
+                let cookieValue = "customer=" + customerName + "; path=/";
+
+                // Set the cookie
+                document.cookie = cookieValue;
+
+                // Alert to show the cookie has been set
+                alert("Setting Cookie: " + cookieValue);
+            } else {
+                alert("Please enter a name.");
+            }
+        }
+        -->
+    </script>
+
+    <!-- Now you can set a cookie with the customer's name. -->
+</body>
+</html>

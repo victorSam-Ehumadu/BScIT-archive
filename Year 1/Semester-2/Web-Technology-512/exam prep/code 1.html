@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form id="myForm">
+        <label for="email">Email:</label><br>
+        <input type="text" id="email" name="email"><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <script>
+        function validateEmailForm() {
+            
+            // Get the email input value
+            const emailInput = document.getElementById('email').value;
+
+            // Check if the email input is empty
+            if (emailInput === '') {
+                alert('Email cannot be empty.');
+                return false; // Validation failed
+            }
+
+            // Check if the email contains the "@" character
+            if (emailInput.indexOf('@') === -1) {
+                alert('Please enter a valid email address.');
+                return false; // Validation failed
+            }
+
+            // If all checks pass
+            alert('Email is valid!');
+            return true; // Validation succeeded
+
+        }
+
+        // Attach the function to the form submission event
+        document.getElementById('myForm').onsubmit = function(event) {
+            if (!validateEmailForm()) {
+                event.preventDefault(); // Prevent form submission if validation fails
+            }
+        };
+
+        
+    </script>
+</body>
+</html>

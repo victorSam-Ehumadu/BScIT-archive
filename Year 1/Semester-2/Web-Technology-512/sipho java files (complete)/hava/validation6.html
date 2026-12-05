@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown</title>
+</head>
+<body>
+    <form action="" id="frmone">
+        <p>Where did you hear about us?</p>
+        <select name="hear" id="hear">
+            <option value="none">None</option>
+            <option value="paper">Newspaper</option>
+            <option value="tv">TV</option>
+        </select>
+        <span style="color: rebeccapurple;" id="dropdown_error"></span>
+        <br><br>
+        <input type="button" value="Submit" onclick="validate()">
+    </form>
+
+    <script>
+        function validate() {
+            // Get the selected value from the dropdown
+            let selectedValue = document.getElementById("hear").value;
+
+            // Check if the selected value is "none"
+            if (selectedValue === "none") {
+                document.getElementById("dropdown_error").innerHTML = "No option chosen";
+                return false;
+            } else {
+                document.getElementById("dropdown_error").innerHTML = "";
+                alert("Form submitted successfully!");
+                return true;
+            }
+        }
+    </script>
+</body>
+</html>

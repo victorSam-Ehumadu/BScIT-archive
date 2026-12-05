@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divide by Zero Example</title>
+</head>
+<body>
+    <p>Click the following to see the result:</p>
+    <button onclick="myFunc();">Click me</button>
+
+    <script>
+        function myFunc() {
+            let a = 100;
+            let b = 0;
+
+            try {
+                // Check if 'b' is zero to prevent division by zero
+                if (b === 0) {
+                    // Throwing a custom error message
+                    throw new Error("Divide by zero error.");
+                } else {
+                    // This code will run only if b is not zero
+                    let c = a / b;
+                    alert("Result: " + c);
+                }
+
+            } catch (e) {
+                // Catching and displaying the error message
+                alert("Error: " + e.message);
+            } finally {
+                // The finally block runs regardless of whether an error was thrown
+                alert("Execution completed.");
+            }
+        }
+    </script>
+</body>
+</html>

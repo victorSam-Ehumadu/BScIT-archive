@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            let randomnum = Math.floor(Math.random() * 10) + 1
+            let guess = parseInt(prompt('Guess the number between 1 and 10: '))
+
+            for (let tries = 0; tries <  5; tries ++) {
+                
+                if (guess != randomnum){
+
+                    if (guess < randomnum){
+                        alert("Guess is lower than the number, carry on guessing")
+                        guess = parseInt(prompt('Guess the number between 1 and 10: '))
+                    }
+
+                    else {
+                        alert("Guess is higher than the number, carry on guessing")
+                        guess = parseInt(prompt('Guess the number between 1 and 10: '))
+                    }
+                    
+                }
+
+                else {
+                    alert("Correct")
+                    break;
+                }
+            }
+        </script>
+    </body>
+</html>

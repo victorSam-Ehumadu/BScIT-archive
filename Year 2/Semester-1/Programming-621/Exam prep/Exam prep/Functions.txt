@@ -1,0 +1,158 @@
+1. Templates
+
+Templates help create generic functions or classes.
+We can use them for different data types without rewriting code.
+
+Function Template
+
+#include <iostream>
+using namespace std;
+
+template <typename T>
+T add(T a, T b) {
+    return a + b;
+}
+
+int main() {
+    cout << add<int>(3, 4) << endl;      // Output: 7
+    cout << add<double>(2.5, 3.5) << endl; // Output: 6.0
+    return 0;
+}
+
+Class Template
+
+template <class T>
+class Box {
+private:
+    T value;
+public:
+    Box(T v) : value(v) {}
+    void display() {
+        cout << "Value: " << value << endl;
+    }
+};
+
+int main() {
+    Box<int> intBox(10);
+    Box<string> strBox("Hello");
+    intBox.display();
+    strBox.display();
+    return 0;
+}
+
+
+2. Virtual Functions
+
+Virtual functions enable polymorphism, allowing function overriding in derived classes.
+virtual allows base class functions to be overridden in derived classes.
+Pointer of base type calls the derived version of the function.
+
+class Animal {
+public:
+    virtual void sound() {
+        cout << "Animal sound" << endl;
+    }
+};
+
+class Dog : public Animal {
+public:
+    void sound() override {
+        cout << "Dog barks" << endl;
+    }
+};
+
+int main() {
+    Animal* a;
+    Dog d;
+    a = &d;
+    a->sound();  // Output: Dog barks
+    return 0;
+}
+
+
+3. Function Overloading
+
+Function overloading allows multiple functions with the same name but different parameters.
+Compiler chooses the correct function based on the argument type.
+
+class Print {
+public:
+    void show(int x) {
+        cout << "Integer: " << x << endl;
+    }
+
+    void show(double x) {
+        cout << "Double: " << x << endl;
+    }
+
+    void show(string x) {
+        cout << "String: " << x << endl;
+    }
+};
+
+int main() {
+    Print p;
+    p.show(5);
+    p.show(3.14);
+    p.show("Hello");
+    return 0;
+}
+
+4. Operator Overloading
+
+Allows you to define how operators behave with objects of your class.
+
+Example: Overload + Operator
+
+class Complex {
+public:
+    int real, imag;
+
+    Complex(int r = 0, int i = 0) : real(r), imag(i) {}
+
+    Complex operator + (const Complex& c) {
+        return Complex(real + c.real, imag + c.imag);
+    }
+
+    void display() {
+        cout << real << " + " << imag << "i" << endl;
+    }
+};
+
+int main() {
+    Complex c1(2, 3), c2(1, 4);
+    Complex c3 = c1 + c2;
+    c3.display(); // Output: 3 + 7i
+    return 0;
+}
+
+
+🔹 5. The this Pointer
+
+The this pointer is an implicit pointer to the current object.
+this->name refers to the member variable, resolving conflicts with parameters.
+Useful in constructors, setters, or fluent interfaces.
+
+
+class Student {
+private:
+    string name;
+
+public:
+    Student(string name) {
+        this->name = name;  // Resolves name conflict
+    }
+
+    void display() {
+        cout << "Student name: " << this->name << endl;
+    }
+};
+
+int main() {
+    Student s("Alice");
+    s.display();
+    return 0;
+}
+
+
+

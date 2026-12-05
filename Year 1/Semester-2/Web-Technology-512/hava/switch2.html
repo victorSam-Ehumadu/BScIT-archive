@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switch example</title>
+</head>
+<body>
+    <h1>The gender of Students in Richfield Umhlanga</h1>
+
+    <script>
+        let gender = prompt("Enter your gender, Male or Female or other") 
+
+        switch(gender){
+            case "Male":   //first case
+                document.write("The person is Male")   // the output if the case is met
+                break;
+            case "Female":  // second case
+                document.write("The person is Female")  // the output if the second case is met
+                break;
+            default:  // default if any case above is not met
+                document.write("The person has not specified their gender")   // the output incase the all cases are not met
+
+        }
+    </script>
+    
+</body>
+</html>

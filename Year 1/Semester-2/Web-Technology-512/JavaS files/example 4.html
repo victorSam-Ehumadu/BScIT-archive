@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="aa"></p>
+    <script>
+        let count = 0;
+        let i = parseInt(prompt("What is your starting range: "));
+        let j = parseInt(prompt("What is your ending range: "));
+        document.getElementById('aa').innerHTML = "Your starting point is " + i;
+        document.write("Your ending point is " + j + '<br>');
+        for (i=0; i<j; i++) {
+            if(i%2 != 0) {
+                count ++;
+                document.write("answer = " + i + '<br>');
+            }
+        }
+
+        document.write("The amount of odd numbers in the range is " + count + '<br>');
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkbox</title>
+</head>
+<body>
+    <form id="frmone" onsubmit="return validate();">
+        <label for="CBI">Terms and Conditions</label>
+        <input type="checkbox" name="terms" id="CBI" value="TAC">
+        <span style="color: red;" id="checkbox_error"></span>
+        <br><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <script>
+        function validate() {
+            // Access the checkbox element using its ID
+            let checkbox = document.getElementById("CBI").checked;
+
+            // Check if the checkbox is checked
+            if (checkbox) {
+                document.getElementById("checkbox_error").innerHTML = "";
+                return true;
+            } else {
+                document.getElementById("checkbox_error").innerHTML = "Terms and conditions not checked";
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>

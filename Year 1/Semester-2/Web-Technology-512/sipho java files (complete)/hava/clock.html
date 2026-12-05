@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        function timeLeftForFlight(arrivalHour, arrivalMinute) {
+    const now = new Date();
+    const arrivalTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), arrivalHour, arrivalMinute);
+
+    // Calculate time difference in milliseconds
+    let timeDifference = arrivalTime - now;
+
+    // If the arrival time is earlier than the current time, it assumes it's for tomorrow
+    if (timeDifference < 0) {
+        arrivalTime.setDate(arrivalTime.getDate() + 1); // Set to tomorrow's date
+        timeDifference = arrivalTime - now;
+    }
+
+    // Convert milliseconds to hours, minutes, and seconds
+    const hoursLeft = Math.floor(timeDifference / (1000 * 60 * 60));
+    const minutesLeft = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+    const secondsLeft = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+    console.log(`Time left for the flight: ${hoursLeft} hours, ${minutesLeft} minutes, and ${secondsLeft} seconds.`);
+}
+
+// Example: Flight arrives at 3:00 PM (15:00)
+timeLeftForFlight(15, 0);
+
+   
+    
+
+
+    </script>
+</body>
+</html>

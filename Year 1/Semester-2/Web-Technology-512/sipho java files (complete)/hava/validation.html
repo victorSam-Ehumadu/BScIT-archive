@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1 style="color: blue; font-style: italic;"> Please Fill In This Form</h1>
+    <div style="padding: 10px; background-color: rgb(172, 215, 172); padding: 20px;">
+
+        <form name="frmone" method="post" style="margin: 20px;">
+            
+            <!-- Email Input -->
+            
+                <b>Email:</b><br>
+                <input type="text" name="email" value="" placeholder="Email address">
+                <span style="color: red;" id="email_error"></span><br>
+                <br>
+
+            <!-- Payment Options -->
+            
+                <b>Payment:</b><br>
+                <input type="radio" name="payment" value="CC">Credit card
+                <input type="radio" name="payment" value="DC">Debit card
+                <input type="radio" name="payment" value="PP">Paypal
+                <span style="color: rgb(234, 63, 63);" id="radio_error"></span><br>
+    
+<br>
+            <!-- Source of Information Dropdown -->
+            
+                <b>Where did you hear about us?</b>
+                <select name="hear">
+                    <option value="none">None</option>
+                    <option value="paper">Newspaper</option>
+                    <option value="tv">TV</option>
+                    <option value="mouth">Word of mouth</option>
+                    <option value="search">Search Engine</option>
+                </select>
+                <span style="color: rgb(251, 45, 45);" id="dropdown_error"></span><br>
+            <br>
+            
+            <!-- Terms and Conditions Checkbox -->
+            
+                <label for="CBI"><b>Terms and Conditions</b></label>
+                <input type="checkbox" name="terms" id="CBI" value="tac">
+                <span style="color: rgb(253, 75, 75);" id="checkbox_error"></span>
+            
+<br>
+<br>
+            <!-- Submit Button -->
+            
+                <input type="button" value="Submit" onclick="validate()">
+            
+        </form>
+    </div>
+
+    <script>
+        
+
+         // Main validation function triggered on form submission
+         
+        function validate() {
+            // Validate each part of the form and store the result
+            let emailError = checkEmail();
+            let radioError = checkRadio();
+            let dropdownError = checkDropdown();
+            let checkboxError = checkCheckbox();
+        }
+       
+
+         // Checks if the email field is filled
+               function checkEmail() {
+            let email = document.frmone.email.value; // Get and trim the email value
+            if (email === "") {
+                document.getElementById("email_error").innerHTML = "No Email address"; // Show error if empty
+                return false;
+            } else {
+                document.getElementById("email_error").innerHTML = ""; // Clear error if valid
+                return true;
+            }
+        }
+         //Checks if any radio button for payment is selected
+         
+        function checkRadio() {
+            let paymentOptions = document.frmone.payment; // Get all radio buttons
+            let isChecked = false;
+
+            // Loop through radio buttons to check if any is selected
+            for (let i = 0; i < paymentOptions.length; i++) {
+                if (paymentOptions[i].checked) {
+                    isChecked = true;
+                    break;
+                }
+            }
+
+            if (isChecked) {  // operator
+                document.getElementById("radio_error").innerHTML = ""; 
+                return false;
+            } else {
+                document.getElementById("radio_error").innerHTML = "No payment option selected"; // Clear error
+                return true;
+            }
+        }
+
+        
+         //Checks if a valid option is selected from the dropdown
+         
+        function checkDropdown() {
+            let dropdown = document.frmone.hear; // Get the dropdown element
+            let selectedValue = dropdown.options[dropdown.selectedIndex].value; // Get selected value
+
+            if (selectedValue === "none") {
+                document.getElementById("dropdown_error").innerHTML = "Top option chosen"; // Show error if 'none' is selected
+                return false;
+            } else {
+                document.getElementById("dropdown_error").innerHTML = ""; // Clear error if valid
+                return true;
+            }
+        }
+
+        
+         // Checks if the terms and conditions checkbox is checked
+         
+        function checkCheckbox() {
+            let checkbox = document.getElementById("CBI").checked; // Get the checkbox element
+
+            if (checkbox) {  //not operator
+                document.getElementById("checkbox_error").innerHTML = ""; // Show nothing if the checked
+                return false;
+            } else {
+                document.getElementById("checkbox_error").innerHTML = "You must agree to the terms and conditions"; // Clear error if not checked
+                return true;
+            }
+        }
+
+
+        
+    </script>
+</body>
+</html>

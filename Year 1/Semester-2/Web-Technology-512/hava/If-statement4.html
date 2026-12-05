@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If statement 4</title>
+</head>
+<body>
+    <h1>The If statement </h1>
+
+    <script>
+            let name = prompt("Please enter your name")  // inserting your name
+            let age = prompt("Please enter your age");   //inserting your age
+            let gender = prompt("Please gender: Male or Female");  // inserting your gender
+
+                    if(age < 18 || gender === "Male"){         // if statement begins, where if age is less than 18 and gender is male
+                        document.write(name + " is under and they are " + gender)   // the output if the condition is met
+                    } else if(age < 18 || gender === "Female"){      //second condtion 
+                        document.write(name + " is under age and they are " + gender)     //output is the conditon met
+                    }else if(age > 18 || gender === "Male"){                // third condition 
+                        document.write(name + " is not under age and they are " + gender)  // output if condtion met
+                    }else if(age > 18 || gender === "Female"){                              // 4th condition
+                        document.write(name + " is not under age and they are " + gender)  // output
+                    }else{
+                        document.write(name + " we are not sure about them")           // default condition
+                    }
+    </script>
+</body>
+</html>

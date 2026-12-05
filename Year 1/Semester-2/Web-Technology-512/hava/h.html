@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //age section
+let points = 0 
+let age = Number(prompt("What is your Age?"));
+if (age < 20) {
+    points +=1;
+    }
+    else if (age < 30){
+        points +=2;
+    }
+    
+    else {
+        points +=3;
+    }
+
+//smoking details
+let smokingDetails = prompt("Are you a smoker?");
+if (smokingDetails == "Y" || smokingDetails == "Yes"){
+    points +=4;
+}else {
+    points +=2;
+}
+
+//high blood pressure 
+let bloodPressure = prompt("What is blood pressure rated as? \n Answers Low, Medium, High");
+if (bloodPressure == "High"){ //|| bloodPressure == "Yes"){
+points +=2;
+}else if(bloodPressure =="Medium"){
+    points +=1;
+}
+else{
+    points +=0;
+}
+
+//high fat diet 
+let fatDiet = prompt("Do you have a high fat diet? Answers Yes, Y, No, N");
+if (fatDiet == "Y" || fatDiet=="Yes"){
+    points +=4;
+}else
+{
+    points +=1;
+}
+
+//switch statement for the result
+let levelOfRisk;
+switch(true){
+    case (points >=1 && points <= 3):
+        levelOfRisk = "Low risk";
+        alert(`You scored ${points} out of 10. \n You are at a ${levelOfRisk} of developing Cardiovascular disease`)
+        break;
+        case(points >=4 && points <=6):
+        levelOfRisk = "Moderate risk";
+        alert(`You scored ${points} out of 10. \n You are at a ${levelOfRisk} of developing Cardiovascular disease`)
+        break;
+        case(points>=7 && points <=10):
+        levelOfRisk = "High risk";
+        alert(`You scored ${points} out of 10. \n You are at a ${levelOfRisk} of developing Cardiovascular disease`)
+        break;
+        default:
+            levelOfRisk = "Invalid input or an unexpected error.";
+}
+    </script>
+</body>
+</html>

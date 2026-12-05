@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Try...Catch Example</title>
+</head>
+<body>
+    <h2>JavaScript Try...Catch Example</h2>
+    <button onclick="testException();">Run Code</button>
+
+    <script>
+        function testException() {
+            //contains the code that might casue an error
+            try {
+                // Intentionally causing a ReferenceError by using an undefined variable
+                let result = undefinedVariable * 10;
+                alert("The result is: " + result);
+
+                //find the error and displays the an alert with a message to be read by human
+            } catch (error) {
+                // This block will handle any errors that occur in the try block
+                alert("An error occurred: " + error.message);
+
+                //shows the message indicating that this code runs no matter what
+            } finally {
+                // The finally block always executes, regardless of whether an error was thrown
+                alert("This message is shown whether an error occurred or not.");
+            }
+        }
+    </script>
+</body>
+</html>

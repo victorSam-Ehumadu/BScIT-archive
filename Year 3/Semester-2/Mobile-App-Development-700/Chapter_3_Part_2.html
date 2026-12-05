@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Chapter 3 Part 2 Activate Interface Student Slides</title><style>
+:root{--bg:#061120;--panel:#0f1e33;--panel2:#132842;--green:#39d98a;--blue:#62b0ff;--yellow:#ffd166;--white:#fff;--muted:#d9e6f7;--line:#2d4a6f;--code:#f7fbff;--codeText:#071425;}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at top right,#133b63 0,#071120 42%,#040912 100%);color:#fff;min-height:100vh;overflow:hidden}.deck{height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 28px 84px}.slide{display:none;width:min(1240px,calc(100vw - 56px));height:min(698px,calc(100vh - 112px));aspect-ratio:16/9;overflow-y:auto;background:linear-gradient(145deg,#0d1a2d 0%,#102747 72%,#0e342d 100%);border:1px solid #2d4d72;border-radius:24px;box-shadow:0 25px 80px rgba(0,0,0,.48);padding:34px 46px 38px;position:relative}.slide.active{display:block}.slide:before{content:"";position:absolute;left:0;top:0;width:10px;height:100%;background:linear-gradient(180deg,var(--green),var(--blue));}.kicker{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:800;margin-bottom:12px}h1{font-size:50px;line-height:1.04;margin:0 0 20px;color:#fff;max-width:1050px}h2{font-size:36px;line-height:1.08;margin:0 0 14px;color:#fff;max-width:1100px}h3{font-size:20px;margin:0 0 8px;color:#fff}p,li{font-size:19px;line-height:1.34;color:#f7fbff}p{margin:0 0 12px}.lead{font-size:23px;max-width:980px}.muted{color:var(--muted)}strong{color:#fff}.accent{color:var(--green);font-weight:800}.yellow{color:var(--yellow);font-weight:800}ul,ol{margin:10px 0 0 28px;padding:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:stretch}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.mini-grid div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;font-size:17px;color:#fff}.card{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px;min-height:98px}.card p,.card li{font-size:17px;color:#f7fbff}.callout,.goal{background:rgba(57,217,138,.15);border:1px solid rgba(57,217,138,.45);border-radius:18px;padding:16px;margin-top:14px;color:#fff;font-size:19px;line-height:1.32}.goal{background:rgba(98,176,255,.16);border-color:rgba(98,176,255,.48)}.practice{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px;margin-top:6px}.practice h3{color:var(--yellow)}.steps{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;gap:8px}.steps li{font-size:17px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.15);border-radius:13px;padding:9px 14px 9px 48px;position:relative;color:#fff}.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#061120;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}.code{background:#f7fbff;color:#071425;border:1px solid #c8d6e8;border-radius:16px;padding:14px 16px;margin:10px 0 0;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;font-family:Consolas,Monaco,'Courier New',monospace;font-size:15px;line-height:1.24;box-shadow:inset 0 0 0 1px rgba(0,0,0,.03)}.flow{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.flow span{background:#fff;color:#071425;border-radius:999px;padding:10px 15px;font-size:17px;font-weight:800}.controls{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:20px;background:rgba(4,9,18,.88);border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:10px 18px;box-shadow:0 12px 40px rgba(0,0,0,.45)}button{border:0;border-radius:22px;padding:10px 20px;font-weight:900;background:#fff;color:#071425;cursor:pointer}.count{font-weight:900;color:#fff;font-size:18px}.progress{position:fixed;bottom:0;left:0;height:6px;background:var(--green);width:0;transition:width .2s}.title{padding-top:90px}.title h2{font-size:52px}.end{padding-top:70px}@media(max-height:760px){.slide{height:calc(100vh - 108px);padding:26px 40px 34px}h1{font-size:42px}h2{font-size:31px}p,li{font-size:17px}.code{font-size:13px;line-height:1.22}.steps li{font-size:15px}.card p{font-size:15px}.lead{font-size:20px}}
+</style></head>
+<body><main class="deck"><section class="slide active title">
+  <div class="kicker">Chapter 3 • Part 2</div>
+  <h2>Activating the interface</h2>
+  <p class="lead">In Part 1, we built the screens and XML layout. In Part 2, we connect the interface to Java code so the app responds to user actions.</p><div class="goal">Main goal: buttons should open screens, the ToggleButton should control editing, and the Birthday button should open a date dialog.</div>
+</section><section class="slide ">
+  <div class="kicker">Part 2 roadmap</div>
+  <h2>What we are activating</h2>
+  <div class="flow"><span>Navigation buttons</span><span>ToggleButton</span><span>Edit/View mode</span><span>Birthday dialog</span><span>Selected date</span></div><p>We are still not saving contacts to the database yet. Saving comes later.</p>
+</section><section class="slide ">
+  <div class="kicker">Before we start</div>
+  <h2>The XML must already have these IDs</h2>
+  <pre class="code"><code>imageButtonList
+imageButtonMap
+imageButtonSettings
+
+toggleButtonEdit
+buttonSave
+
+editName
+editAddress
+editCity
+editState
+editZipcode
+editPhone
+editCell
+editEmail
+
+textBirthday
+btnBirthday</code></pre><div class="callout">Java uses these IDs with <strong>findViewById()</strong>. If an ID is wrong in XML, the Java code will not find the widget.</div>
+</section><section class="slide ">
+  <div class="kicker">The big idea</div>
+  <h2>XML creates the widgets. Java activates them.</h2>
+  <div class="grid2"><div class="card"><h3>XML</h3><p>Defines the buttons, text fields, labels and layout positions.</p></div><div class="card"><h3>Java</h3><p>Finds the widgets by ID and tells them what to do.</p></div><div class="card"><h3>ID</h3><p>The bridge between XML and Java.</p></div><div class="card"><h3>Listener</h3><p>Code that waits for a user action, such as a click.</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">Java pattern</div>
+  <h2>Most interface code follows the same pattern</h2>
+  <pre class="code"><code>Button myButton = findViewById(R.id.myButton);
+
+myButton.setOnClickListener(v -&gt; {
+    // code to run when the button is clicked
+});</code></pre><div class="mini-grid"><div><strong>1</strong><br>Find the widget</div><div><strong>2</strong><br>Listen for a click</div><div><strong>3</strong><br>Run the action</div></div>
+</section><section class="slide ">
+  <div class="kicker">Practical 1</div>
+  <h2>Open MainActivity.java</h2>
+  <div class="practice"><h3>Where we will write code</h3><ol class="steps"><li>Open <strong>MainActivity.java</strong>.</li><li>Find the <strong>onCreate()</strong> method.</li><li>Keep <strong>setContentView(R.layout.activity_main)</strong> near the top of onCreate().</li><li>All button setup methods will be called after setContentView().</li><li>New methods can be written below onCreate(), but still inside the MainActivity class.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Navigation buttons</div>
+  <h2>We will activate the bottom navigation bar</h2>
+  <p>Each ImageButton should open one Activity:</p><div class="grid3"><div class="card"><h3>Contact List button</h3><p>Opens ContactListActivity</p></div><div class="card"><h3>Map button</h3><p>Opens ContactMapActivity</p></div><div class="card"><h3>Settings button</h3><p>Opens ContactSettingsActivity</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">Navigation code</div>
+  <h2>List button method</h2>
+  <pre class="code"><code>private void initListButton() {
+    ImageButton listButton = findViewById(R.id.imageButtonList);
+
+    listButton.setOnClickListener(v -&gt; {
+        Intent intent = new Intent(
+                MainActivity.this,
+                ContactListActivity.class
+        );
+
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        startActivity(intent);
+    });
+}</code></pre><p>This method connects <strong>imageButtonList</strong> to <strong>ContactListActivity</strong>.</p>
+</section><section class="slide ">
+  <div class="kicker">Code meaning</div>
+  <h2>Understand the list button method</h2>
+  <div class="grid3"><div class="card"><h3>ImageButton listButton</h3><p>A Java variable that represents the image button.</p></div><div class="card"><h3>findViewById(...)</h3><p>Finds the button using the ID from XML.</p></div><div class="card"><h3>setOnClickListener(...)</h3><p>Waits for the user to click the button.</p></div><div class="card"><h3>new Intent(...)</h3><p>Creates the message that says which Activity to open.</p></div><div class="card"><h3>FLAG_ACTIVITY_CLEAR_TOP</h3><p>Helps avoid stacking extra copies of the same Activity.</p></div><div class="card"><h3>startActivity(intent)</h3><p>Tells Android to open the target Activity.</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">Practical 2</div>
+  <h2>Call the list button method</h2>
+  <pre class="code"><code>@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    EdgeToEdge.enable(this);
+    setContentView(R.layout.activity_main);
+
+    initListButton();
+
+    ViewCompat.setOnApplyWindowInsetsListener(
+            findViewById(R.id.main), (v, insets) -&gt; {
+        Insets systemBars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars());
+        v.setPadding(systemBars.left, systemBars.top,
+                systemBars.right, systemBars.bottom);
+        return insets;
+    });
+}</code></pre><p>If your template does not have EdgeToEdge code, that is okay. The important part is calling <strong>initListButton()</strong> after <strong>setContentView()</strong>.</p>
+</section><section class="slide ">
+  <div class="kicker">Practical 3</div>
+  <h2>Add the map and settings methods</h2>
+  <pre class="code"><code>private void initMapButton() {
+    ImageButton mapButton = findViewById(R.id.imageButtonMap);
+
+    mapButton.setOnClickListener(v -&gt; {
+        Intent intent = new Intent(
+                MainActivity.this,
+                ContactMapActivity.class
+        );
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        startActivity(intent);
+    });
+}
+
+private void initSettingsButton() {
+    ImageButton settingsButton = findViewById(R.id.imageButtonSettings);
+
+    settingsButton.setOnClickListener(v -&gt; {
+        Intent intent = new Intent(
+                MainActivity.this,
+                ContactSettingsActivity.class
+        );
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        startActivity(intent);
+    });
+}</code></pre>
+</section><section class="slide ">
+  <div class="kicker">Practical 4</div>
+  <h2>Call all three navigation methods</h2>
+  <pre class="code"><code>setContentView(R.layout.activity_main);
+
+initListButton();
+initMapButton();
+initSettingsButton();</code></pre><div class="callout">If a method is grey, it usually means the method exists but is not being called.</div>
+</section><section class="slide ">
+  <div class="kicker">Checkpoint</div>
+  <h2>Test navigation now</h2>
+  <div class="practice"><h3>What should work</h3><ol class="steps"><li>Run the app.</li><li>Tap the Contact List icon.</li><li>Confirm ContactListActivity opens.</li><li>Use the device Back button to return.</li><li>Tap the Map icon and Settings icon.</li><li>Fix any wrong Activity names or wrong IDs before continuing.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Common error</div>
+  <h2>If Android Studio shows red text</h2>
+  <div class="grid2"><div class="card"><h3>Missing import</h3><p>Click the red item and press Alt + Enter.</p></div><div class="card"><h3>Wrong ID</h3><p>Check that the XML ID matches the Java ID exactly.</p></div><div class="card"><h3>Wrong Activity name</h3><p>Check spelling: ContactListActivity, ContactMapActivity, ContactSettingsActivity.</p></div><div class="card"><h3>Method not called</h3><p>Call the method inside onCreate().</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">ToggleButton</div>
+  <h2>Now we control edit mode</h2>
+  <p>The ToggleButton switches the Contact screen between two states:</p><div class="grid2"><div class="card"><h3>OFF</h3><p>The user is viewing the contact information. Text fields are disabled.</p></div><div class="card"><h3>ON</h3><p>The user is editing. Text fields and buttons become enabled.</p></div></div><div class="goal">The ToggleButton will not save data yet. It only controls whether the form is editable.</div>
+</section><section class="slide ">
+  <div class="kicker">Practical 5</div>
+  <h2>Initialize the ToggleButton</h2>
+  <pre class="code"><code>private void initToggleButton() {
+    ToggleButton editToggle = findViewById(R.id.toggleButtonEdit);
+
+    editToggle.setOnClickListener(v -&gt; {
+        setForEditing(editToggle.isChecked());
+    });
+}</code></pre><p><strong>isChecked()</strong> returns true when the ToggleButton is ON and false when it is OFF.</p>
+</section><section class="slide ">
+  <div class="kicker">Practical 6</div>
+  <h2>Call the ToggleButton setup</h2>
+  <pre class="code"><code>setContentView(R.layout.activity_main);
+
+initListButton();
+initMapButton();
+initSettingsButton();
+initToggleButton();
+setForEditing(false);</code></pre><div class="callout"><strong>setForEditing(false)</strong> starts the screen in view mode.</div>
+</section><section class="slide ">
+  <div class="kicker">setForEditing()</div>
+  <h2>This method enables or disables the form</h2>
+  <p>We will write one method that receives a true/false value.</p><pre class="code"><code>private void setForEditing(boolean enabled) {
+    // Find all widgets the user can interact with
+
+    // enabled == true  → allow editing
+    // enabled == false → block editing
+}</code></pre>
+</section><section class="slide ">
+  <div class="kicker">Practical 7</div>
+  <h2>Find the editable widgets</h2>
+  <pre class="code"><code>private void setForEditing(boolean enabled) {
+    EditText editName = findViewById(R.id.editName);
+    EditText editAddress = findViewById(R.id.editAddress);
+    EditText editCity = findViewById(R.id.editCity);
+    EditText editState = findViewById(R.id.editState);
+    EditText editZipcode = findViewById(R.id.editZipcode);
+    EditText editPhone = findViewById(R.id.editPhone);
+    EditText editCell = findViewById(R.id.editCell);
+    EditText editEmail = findViewById(R.id.editEmail);
+
+    Button buttonChange = findViewById(R.id.btnBirthday);
+    Button buttonSave = findViewById(R.id.buttonSave);
+
+    // next slide: enable or disable them
+}</code></pre><p>These IDs must already exist in <strong>activity_main.xml</strong>.</p>
+</section><section class="slide ">
+  <div class="kicker">Practical 8</div>
+  <h2>Enable or disable the widgets</h2>
+  <pre class="code"><code>editName.setEnabled(enabled);
+editAddress.setEnabled(enabled);
+editCity.setEnabled(enabled);
+editState.setEnabled(enabled);
+editZipcode.setEnabled(enabled);
+editPhone.setEnabled(enabled);
+editCell.setEnabled(enabled);
+editEmail.setEnabled(enabled);
+
+buttonChange.setEnabled(enabled);
+buttonSave.setEnabled(enabled);
+
+if (enabled) {
+    editName.requestFocus();
+}</code></pre><div class="callout">Add this code inside <strong>setForEditing()</strong>, after you find the widgets.</div>
+</section><section class="slide ">
+  <div class="kicker">Full method</div>
+  <h2>setForEditing() structure</h2>
+  <pre class="code"><code>private void setForEditing(boolean enabled) {
+    EditText editName = findViewById(R.id.editName);
+    EditText editAddress = findViewById(R.id.editAddress);
+    EditText editCity = findViewById(R.id.editCity);
+    EditText editState = findViewById(R.id.editState);
+    EditText editZipcode = findViewById(R.id.editZipcode);
+    EditText editPhone = findViewById(R.id.editPhone);
+    EditText editCell = findViewById(R.id.editCell);
+    EditText editEmail = findViewById(R.id.editEmail);
+    Button buttonChange = findViewById(R.id.btnBirthday);
+    Button buttonSave = findViewById(R.id.buttonSave);
+
+    editName.setEnabled(enabled);
+    editAddress.setEnabled(enabled);
+    editCity.setEnabled(enabled);
+    editState.setEnabled(enabled);
+    editZipcode.setEnabled(enabled);
+    editPhone.setEnabled(enabled);
+    editCell.setEnabled(enabled);
+    editEmail.setEnabled(enabled);
+    buttonChange.setEnabled(enabled);
+    buttonSave.setEnabled(enabled);
+
+    if (enabled) {
+        editName.requestFocus();
+    }
+}</code></pre>
+</section><section class="slide ">
+  <div class="kicker">Checkpoint</div>
+  <h2>Test the ToggleButton</h2>
+  <div class="practice"><h3>What should happen</h3><ol class="steps"><li>Run the app.</li><li>When the screen opens, try typing in a field.</li><li>The fields should not allow editing while ToggleButton is OFF.</li><li>Tap the ToggleButton to turn it ON.</li><li>Try typing again.</li><li>The fields should now allow input.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Birthday dialog</div>
+  <h2>Next: make the Change button open a dialog</h2>
+  <p>The birthday area was created in XML during Part 1.</p><pre class="code"><code>TextView:  textBirthday
+Button:    btnBirthday</code></pre><p>Now we need a new dialog layout and Java code to show it.</p>
+</section><section class="slide ">
+  <div class="kicker">Dialog layout</div>
+  <h2>What the birthday dialog needs</h2>
+  <div class="grid3"><div class="card"><h3>CalendarView</h3><p>Lets the user choose a date.</p></div><div class="card"><h3>Cancel button</h3><p>Closes the dialog without changing the date.</p></div><div class="card"><h3>Select button</h3><p>Sends the selected date back to MainActivity.</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">Practical 9</div>
+  <h2>Create select_date.xml</h2>
+  <div class="practice"><h3>Create the dialog layout file</h3><ol class="steps"><li>Right-click <strong>res → layout</strong>.</li><li>Select <strong>New → Layout Resource File</strong>.</li><li>Name the file: <strong>select_date</strong>.</li><li>Use a <strong>LinearLayout</strong> root if Android Studio asks.</li><li>Open the file in XML/Text view.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Add the dialog button color</h2>
+  <pre class="code"><code>&lt;resources&gt;
+    &lt;color name="dialog_button_color"&gt;#26C6DA&lt;/color&gt;
+&lt;/resources&gt;</code></pre><p>Add this in <strong>colors.xml</strong>. We will use it for the dialog buttons.</p>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>select_date.xml root layout</h2>
+  <pre class="code"><code>&lt;LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="end"&gt;
+
+    &lt;!-- CalendarView and buttons go here --&gt;
+
+&lt;/LinearLayout&gt;</code></pre><p><strong>vertical</strong> stacks items from top to bottom. <strong>gravity="end"</strong> places dialog buttons toward the end side.</p>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Add the CalendarView</h2>
+  <pre class="code"><code>&lt;CalendarView
+    android:id="@+id/calendarView"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content" /&gt;</code></pre><p>The Java code will use <strong>R.id.calendarView</strong> to know which date was selected.</p>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Add a horizontal layout for the buttons</h2>
+  <pre class="code"><code>&lt;LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"&gt;
+
+    &lt;!-- Cancel and Select buttons go here --&gt;
+
+&lt;/LinearLayout&gt;</code></pre><p>This inner LinearLayout puts the Cancel and Select buttons next to each other.</p>
+</section><section class="slide ">
+  <div class="kicker">XML example</div>
+  <h2>Cancel and Select buttons</h2>
+  <pre class="code"><code>&lt;Button
+    android:id="@+id/buttonCancel"
+    style="?android:attr/borderlessButtonStyle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:text="Cancel"
+    android:textColor="@color/dialog_button_color" /&gt;
+
+&lt;Button
+    android:id="@+id/buttonSelect"
+    style="?android:attr/borderlessButtonStyle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:text="Select"
+    android:textColor="@color/dialog_button_color" /&gt;</code></pre>
+</section><section class="slide ">
+  <div class="kicker">XML meaning</div>
+  <h2>Important dialog attributes</h2>
+  <div class="grid2"><div class="card"><h3>style</h3><p>Makes the buttons look like simple dialog buttons.</p></div><div class="card"><h3>layout_weight</h3><p>Gives both buttons equal space in the row.</p></div><div class="card"><h3>textColor</h3><p>Uses the reusable colour from colors.xml.</p></div><div class="card"><h3>buttonCancel / buttonSelect</h3><p>IDs used later in Java.</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">Checkpoint</div>
+  <h2>Check select_date.xml</h2>
+  <div class="practice"><h3>What should appear</h3><ol class="steps"><li>Switch to Design view.</li><li>You should see a CalendarView.</li><li>Cancel and Select should be below it.</li><li>The buttons should be side by side.</li><li>If Design view looks broken, check that all XML tags are closed.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Dialog Java</div>
+  <h2>Create a class for the custom dialog</h2>
+  <div class="practice"><h3>Create DatePickerDialog.java</h3><ol class="steps"><li>Right-click your Java package.</li><li>Select <strong>New → Java Class</strong>.</li><li>Name the class: <strong>DatePickerDialog</strong>.</li><li>Do not import Android’s built-in DatePickerDialog by mistake.</li><li>This class will extend <strong>DialogFragment</strong>.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Java example</div>
+  <h2>Basic DatePickerDialog class</h2>
+  <pre class="code"><code>public class DatePickerDialog extends DialogFragment {
+
+    private Calendar selectedDate;
+
+    public interface SaveDateListener {
+        void didFinishDatePickerDialog(Calendar selectedTime);
+    }
+
+    public DatePickerDialog() {
+        // Empty constructor required for DialogFragment
+    }
+}</code></pre><p>The interface is how the dialog sends the selected date back to MainActivity.</p>
+</section><section class="slide ">
+  <div class="kicker">Java example</div>
+  <h2>Create the dialog view</h2>
+  <pre class="code"><code>@Override
+public View onCreateView(LayoutInflater inflater,
+                         ViewGroup container,
+                         Bundle savedInstanceState) {
+
+    View view = inflater.inflate(
+            R.layout.select_date,
+            container,
+            false
+    );
+
+    getDialog().setTitle("Select Date");
+    selectedDate = Calendar.getInstance();
+
+    return view;
+}</code></pre><p><strong>inflate()</strong> turns the XML file into a View that Android can display.</p>
+</section><section class="slide ">
+  <div class="kicker">Java example</div>
+  <h2>Listen for date changes</h2>
+  <pre class="code"><code>CalendarView calendar = view.findViewById(R.id.calendarView);
+
+calendar.setOnDateChangeListener(
+        (calendarView, year, month, dayOfMonth) -&gt; {
+            selectedDate.set(year, month, dayOfMonth);
+        }
+);</code></pre><p>Whenever the user picks a date, we store it in <strong>selectedDate</strong>.</p>
+</section><section class="slide ">
+  <div class="kicker">Java example</div>
+  <h2>Activate Select and Cancel buttons</h2>
+  <pre class="code"><code>Button selectButton = view.findViewById(R.id.buttonSelect);
+selectButton.setOnClickListener(v -&gt; {
+    saveItem(selectedDate);
+});
+
+Button cancelButton = view.findViewById(R.id.buttonCancel);
+cancelButton.setOnClickListener(v -&gt; {
+    getDialog().dismiss();
+});</code></pre><p>Select sends the date back. Cancel closes the dialog.</p>
+</section><section class="slide ">
+  <div class="kicker">Java example</div>
+  <h2>Send the selected date back</h2>
+  <pre class="code"><code>private void saveItem(Calendar selectedTime) {
+    SaveDateListener activity =
+            (SaveDateListener) getActivity();
+
+    activity.didFinishDatePickerDialog(selectedTime);
+    getDialog().dismiss();
+}</code></pre><p>MainActivity must implement <strong>SaveDateListener</strong> so it can receive the date.</p>
+</section><section class="slide ">
+  <div class="kicker">Full flow</div>
+  <h2>How the dialog communicates</h2>
+  <div class="flow"><span>User selects date</span><span>Dialog stores date</span><span>User taps Select</span><span>Dialog calls listener</span><span>MainActivity updates TextView</span></div>
+</section><section class="slide ">
+  <div class="kicker">MainActivity change</div>
+  <h2>Make MainActivity receive the date</h2>
+  <pre class="code"><code>public class MainActivity extends AppCompatActivity
+        implements DatePickerDialog.SaveDateListener {
+
+    // existing MainActivity code
+}</code></pre><div class="callout">After adding <strong>implements</strong>, Android Studio may ask you to implement the required method.</div>
+</section><section class="slide ">
+  <div class="kicker">Java example</div>
+  <h2>Add the required listener method</h2>
+  <pre class="code"><code>@Override
+public void didFinishDatePickerDialog(Calendar selectedTime) {
+    TextView birthDay = findViewById(R.id.textBirthday);
+
+    birthDay.setText(
+            DateFormat.format("MM/dd/yyyy", selectedTime)
+    );
+}</code></pre><p>This code receives the selected date and displays it in <strong>textBirthday</strong>.</p>
+</section><section class="slide ">
+  <div class="kicker">Practical 10</div>
+  <h2>Activate the Change Birthday button</h2>
+  <pre class="code"><code>private void initChangeDateButton() {
+    Button changeDate = findViewById(R.id.btnBirthday);
+
+    changeDate.setOnClickListener(v -&gt; {
+        FragmentManager fm = getSupportFragmentManager();
+        DatePickerDialog dialog = new DatePickerDialog();
+        dialog.show(fm, "DatePick");
+    });
+}</code></pre><p>This method opens the custom dialog when the user taps the Change button.</p>
+</section><section class="slide ">
+  <div class="kicker">Practical 11</div>
+  <h2>Call the Change button method</h2>
+  <pre class="code"><code>setContentView(R.layout.activity_main);
+
+initListButton();
+initMapButton();
+initSettingsButton();
+initToggleButton();
+initChangeDateButton();
+setForEditing(false);</code></pre><p>If the Change button does nothing, first check that <strong>initChangeDateButton()</strong> is called.</p>
+</section><section class="slide ">
+  <div class="kicker">Imports</div>
+  <h2>Common imports for Part 2</h2>
+  <pre class="code"><code>import android.content.Intent;
+import android.os.Bundle;
+import android.text.format.DateFormat;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.CalendarView;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.ToggleButton;
+
+import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.FragmentManager;
+
+import java.util.Calendar;</code></pre><p>You do not need to type all imports manually. Use <strong>Alt + Enter</strong> on red items.</p>
+</section><section class="slide ">
+  <div class="kicker">Final test</div>
+  <h2>What should work by the end of Part 2</h2>
+  <div class="practice"><h3>Run the app and test</h3><ol class="steps"><li>Navigation icons open the correct Activities.</li><li>The ToggleButton starts OFF.</li><li>Fields are disabled while editing is OFF.</li><li>Fields become editable when ToggleButton is ON.</li><li>Change Birthday opens the date dialog.</li><li>Selecting a date updates the birthday TextView.</li></ol></div>
+</section><section class="slide ">
+  <div class="kicker">Troubleshooting</div>
+  <h2>Fix the most common problems</h2>
+  <div class="grid3"><div class="card"><h3>Button does nothing</h3><p>Check that the init method is called in onCreate().</p></div><div class="card"><h3>Cannot find symbol</h3><p>Use Alt + Enter or check spelling.</p></div><div class="card"><h3>App crashes on click</h3><p>Check the ID used in findViewById().</p></div><div class="card"><h3>Dialog does not open</h3><p>Check select_date.xml and DatePickerDialog class name.</p></div><div class="card"><h3>Date does not display</h3><p>Check textBirthday ID and didFinishDatePickerDialog().</p></div><div class="card"><h3>Fields still editable at start</h3><p>Check setForEditing(false) in onCreate().</p></div></div>
+</section><section class="slide ">
+  <div class="kicker">Knowledge check</div>
+  <h2>Part 2 questions</h2>
+  <ol><li>What does <strong>findViewById()</strong> do?</li><li>What is a listener?</li><li>Why do we call setup methods inside <strong>onCreate()</strong>?</li><li>What does the ToggleButton control?</li><li>What XML file controls the birthday dialog layout?</li><li>How does the dialog send the selected date back to MainActivity?</li></ol>
+</section><section class="slide end">
+  <div class="kicker">Part 2 complete</div>
+  <h2>Where we go next</h2>
+  <p>Now the interface responds to user actions.</p><div class="flow"><span>Part 1: Build XML interface</span><span>Part 2: Activate interface</span><span>Next: Persistent data</span></div><div class="goal">Next part: SharedPreferences, files concept, and preparing data to persist.</div>
+</section></main><div class="controls"><button id="prev">← Prev</button><div class="count"></div><button id="next">Next →</button></div><div class="progress"></div><script>
+let current = 0;
+const slides = [...document.querySelectorAll('.slide')];
+const count = document.querySelector('.count');
+const progress = document.querySelector('.progress');
+function show(i){
+  slides[current].classList.remove('active');
+  current = (i + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  count.textContent = `${current+1} / ${slides.length}`;
+  progress.style.width = `${((current+1)/slides.length)*100}%`;
+}
+document.querySelector('#prev').onclick=()=>show(current-1);
+document.querySelector('#next').onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight' || e.key===' ') show(current+1);
+  if(e.key==='ArrowLeft') show(current-1);
+});
+show(0);
+</script></body></html>

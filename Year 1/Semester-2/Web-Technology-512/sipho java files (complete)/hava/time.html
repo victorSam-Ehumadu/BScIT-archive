@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div style="padding: 20px; border-style: dotted;background-color: bisque;">
+    <h1>The flight leaves at 16:00pm, make sure you arrive of time</h1>
+    <p style="color:rgb(231, 13, 13); font-style:italic;">The arrival time before the departure is 30 mins before the flight</p>
+
+    <script>
+
+    function checkInTime(departureHour, departureMinute, checkInBeforeMinutes) {
+        // Get current date and time
+        let now = new Date();
+    
+        // Set the flight departure time
+        let departureTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), departureHour, departureMinute);
+    
+        // Calculate the check-in time (30 minutes before departure)
+        let checkInTime = new Date(departureTime.getTime() - checkInBeforeMinutes * 60000);
+    
+       //(toLocalstring) method formats the date and time into a human-readable format.
+        document.write("Flight Departure Time:", departureTime.toLocaleString() + "<br>");
+        
+        document.write("<br>")
+        //(toLocalstring)method formats the date and time into a human-readable format.
+        document.write("You should check in by:", checkInTime.toLocaleString());
+    }
+    
+    // Example: Flight leaves at 4:00 PM (16:00), and check-in is 30 minutes before
+    checkInTime(16, 20, 50);
+    
+    </script>
+    </div>
+</body>
+</html>

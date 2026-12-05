@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <h1>Division Calculator!</h1>
+        <p>Click the button below to enter two numbers to divide</p>
+
+        <form onsubmit="return false;"> <!-- Prevent form submission -->
+            <button id="divide">Divide</button>
+        </form>
+        
+        <p id="response">Your answer is: </p>
+
+        <script>
+            document.getElementById('divide').onclick = function() {
+                let num1 = prompt("Please enter the first number:");
+                if (num1 === null) {
+                    alert("User  cancelled the input.");
+                    return; // Exit the function
+                }
+                
+                let num2 = prompt("Please enter the second number:");
+                if (num2 === null) {
+                    alert("User  cancelled the input.");
+                    return; // Exit the function
+                }
+        
+                // Convert inputs to numbers
+                let number1 = parseFloat(num1);
+                let number2 = parseFloat(num2);
+        
+                // Check for NaN (not a number) or division by zero
+                if (isNaN(number1) || isNaN(number2)) {
+                    alert("Both inputs must be valid numbers.");
+                    return; // Exit the function
+                }
+        
+                if (number2 === 0) {
+                    alert("Cannot divide by zero.");
+                    return; // Exit the function
+                }
+        
+                // Perform the division
+                let answer = number1 / number2;
+                document.getElementById('response').innerHTML = "Your answer is: " + answer;
+            }
+        </script>
+    </body>
+</html>

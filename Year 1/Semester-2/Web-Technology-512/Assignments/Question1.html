@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exchange Rate Calculator</title>
+    <style>
+        .heading {
+            background-color: lightblue;
+        }
+
+        th, td {
+            padding: 9px;
+        }
+
+        table, th, td {
+            border: 1px solid grey;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        input {
+            width: 530px;
+            border-radius: 5px;
+        }
+
+        .moneyInput {
+            margin-bottom: 10px;
+        }
+
+        .convert {
+            margin-top: 10px;
+        }
+
+        #convertButton {
+            color: white;
+            background-color: rgb(0, 81, 255);
+            padding: 5px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Exchange Rate Calculator</h1>
+    <p>Please Enter The Amount you want to Exchange in ZAR:</p>
+
+    <form class="moneyInput">
+        <input type="number" min="1" id="zarAmount" placeholder="Please Enter amount in ZAR" required>
+    </form>
+
+    <table>
+        <thead>
+            <tr class="heading">
+                <th>Currency</th>
+                <th>Today's Exchange Rates</th>
+                <th>Amount You will Receive in ZAR Currency</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>USD</td>
+                <td>18.24</td>
+                <td id="amountUSD"></td>
+            </tr>
+            <tr>
+                <td>EUR</td>
+                <td>19.89</td>
+                <td id="amountEUR"></td>
+            </tr>
+            <tr>
+                <td>GBP</td>
+                <td>23.60</td>
+                <td id="amountGBP"></td>
+            </tr>
+            <tr>
+                <td>JPY</td>
+                <td>0.12</td>
+                <td id="amountJPY"></td>
+            </tr>
+            <tr>
+                <td>AUD</td>
+                <td>12.22</td>
+                <td id="amountAUD"></td>
+            </tr>
+            <tr>
+                <td>CAD</td>
+                <td>13.31</td>
+                <td id="amountCAD"></td>
+            </tr>
+            <tr>
+                <td>CHF</td>
+                <td>20.56</td>
+                <td id="amountCHF"></td>
+            </tr>
+            <tr>
+                <td>CNY</td>
+                <td>2.51</td>
+                <td id="amountCNY"></td>
+            </tr>
+            <tr>
+                <td>INR</td>
+                <td>0.22</td>
+                <td id="amountINR"></td>
+            </tr>
+            <tr>
+                <td>BRL</td>
+                <td>3.37</td>
+                <td id="amountBRL"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <form class="convert">
+        <button type="button" id="convertButton">Convert Currency To ZAR</button> <!-- Button to trigger conversion -->
+    </form>
+
+    <script>
+        // Get the input field and all the currency amount cells
+        const zarInput = document.getElementById("zarAmount");
+        const convertButton = document.getElementById("convertButton");
+
+        // put
+        const exchangeRates = {
+            USD: 18.24,
+            EUR: 19.89,
+            GBP: 23.60,
+            JPY: 0.12,
+            AUD: 12.22,
+            CAD: 13.31,
+            CHF: 20.56,
+            CNY: 2.51,
+            INR: 0.22,
+            BRL: 3.37
+        };
+
+        // Function to calculate and display the converted amounts
+        function calculateAmounts() {
+            const amountInZAR = parseFloat(zarInput.value); // Get the input value and convert to float
+            if (!isNaN(amountInZAR)) { // Check if the input is a valid number
+                for (const currency in exchangeRates) {
+                    const rate = exchangeRates[currency]; // Get the exchange rate for the currency
+                    const amount = (amountInZAR * rate).toFixed(2); // Calculate the amount in the foreign currency
+                    document.getElementById(`amount${currency}`).innerHTML = amount; // Display the amount in the corresponding cell
+                }
+            } 
+            
+            else {
+                // Clear the amounts if the input is not a valid number
+                for (const currency in exchangeRates) {
+                    document.getElementById(`amount${currency}`).innerHTML = ""; // Clear the cell
+                }
+            }
+        }
+
+        // Add an event listener to the button to trigger calculation on click
+        convertButton.addEventListener("click", calculateAmounts);
+    </script>
+</body>
+</html>

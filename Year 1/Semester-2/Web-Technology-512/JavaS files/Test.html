@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <p id="aa"></p>
+    <script>
+        let username = prompt("What is your name: ")
+        let destination = prompt("Where do you live: ")
+        let orderTotalQ = prompt("What is your order total: ")
+        let orderTotal = parseFloat(orderTotalQ) // turns a string into a int
+
+        function calculateShippingCost(orderTotal, destination) {
+            switch(destination.toLowerCase()) {
+
+                case "domestic":
+                    if (orderTotal < 50) {
+                        let shipping = orderTotal + 5
+                        return shipping
+                    }
+                        
+                    else if (orderTotal >= 50) {
+                        let shipping = orderTotal
+                        return shipping
+                    }
+
+                case "canada":
+                    if (orderTotal < 100) {
+                        var shipping = orderTotal + 10
+                        return shipping
+                    }
+                        
+                    else if (orderTotal >= 100) {
+                        let shipping = orderTotal + 5; 
+                        return shipping;
+                    }            
+                
+                case "international":
+                    if (orderTotal < 100) {
+                        let shipping = orderTotal + 120;
+                        return shipping;
+                    }
+                        
+                    else if (orderTotal >= 100 && orderTotal < 200) {
+                        let shipping = orderTotal + 15;
+                        return shipping;
+                    }
+
+                    else if (orderTotal > 200) {
+                        let shipping = orderTotal + 15;
+                        return shipping;
+                    }
+                
+                default:
+                    return "invalid destination";
+            }
+
+             
+        }
+
+    let invoice = calculateShippingCost(orderTotal, destination)
+    if (typeof invoice === "number") {
+        document.getElementById("aa").innerHTML = 
+            "Name of the recipient: " + username + '<br>' +
+            "Order Total: $" + orderTotal.toFixed(2) + "<br>" + 
+            "Destination: " + destination + "<br>" + 
+            "Result: $" + invoice.toFixed(2) // Display result with two decimal places
+    } 
+    else {
+        document.getElementById("aa").innerHTML = invoice // Display error message
+    }
+    </script>
+</body>
+</html>

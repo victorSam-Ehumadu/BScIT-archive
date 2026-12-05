@@ -1,0 +1,7 @@
+dependencies {
+    // EXPLANATION (LINE C): Added the 'implementation' dependency to include the AndroidX AppCompat library necessary for UI support.
+    implementation 'androidx.appcompat:appcompat:1.4.2'
+
+    // EXPLANATION (LINE D): Added 'testImplementation' for JUnit, ensuring the testing framework is available only during tests, not production builds.
+    testImplementation 'junit:junit:4.13.2'
+}

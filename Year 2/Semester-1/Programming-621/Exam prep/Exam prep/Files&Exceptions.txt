@@ -1,0 +1,160 @@
+1. What is a Stream?
+Streams are used to perform input and output operations. They act like channels of data.
+
+Types of Streams:
+
+| Stream Type | Description        | Example             |
+| ----------- | ------------------ | ------------------- |
+| `cin`       | Input stream       | Reads from keyboard |
+| `cout`      | Output stream      | Prints to screen    |
+| `ifstream`  | Input file stream  | Reads from a file   |
+| `ofstream`  | Output file stream | Writes to a file    |
+
+Example:
+cin reads input from the user.
+cout prints output to the screen.
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int age;
+    cout << "Enter your age: ";  // Output stream
+    cin >> age;                 // Input stream
+    cout << "You are " << age << " years old." << endl;
+    return 0;
+}
+
+Reading and Writing to a File
+
+| Step        | Description                                       |
+| ----------- | ------------------------------------------------- |
+| `ofstream`  | Used to **write to a file** (`example.txt`).      |
+| `ifstream`  | Used to **read from a file**.                     |
+| `getline()` | Reads the file **line by line**.                  |
+| `cerr`      | Prints an **error message** to the console.       |
+| `.close()`  | Closes the file after operations (good practice). |
+
+
+#include <iostream>
+#include <fstream>  // Required for file streams
+using namespace std;
+
+int main() {
+    // 1. Write to a file
+    ofstream outFile("example.txt");  // Create and open a text file
+
+    if (!outFile) {
+        cerr << "File could not be created!" << endl;
+        return 1;
+    }
+
+    outFile << "Hello students!" << endl;
+    outFile << "This is a file example in C++." << endl;
+    outFile.close();  // Close the file after writing
+
+    cout << "Data written to file successfully.\n" << endl;
+
+    // 2. Read from the file
+    ifstream inFile("example.txt");  // Open the file for reading
+
+    if (!inFile) {
+        cerr << "File could not be opened!" << endl;
+        return 1;
+    }
+
+    string line;
+    cout << "Reading from file:" << endl;
+    while (getline(inFile, line)) {
+        cout << line << endl;
+    }
+
+    inFile.close();  // Close the file after reading
+    return 0;
+}
+
+================================================================================================================================
+
+ERROR HANDLING
+
+What is an Exception?
+An exception is an error or unexpected event that occurs during program execution.
+
+How to Handle Exceptions: by using a try/catch Block
+
+Code that may throw an error is placed in the try block.
+If an exception is thrown, the catch block handles it.
+throw is used to raise an exception.
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    try {
+        int a, b;
+        cout << "Enter two numbers (a and b): ";
+        cin >> a >> b;
+
+        if (b == 0)
+            throw "Division by zero!";  // Throwing a string exception
+
+        cout << "Result: " << (a / b) << endl;
+    }
+    catch (const char* msg) {
+        cout << "Error: " << msg << endl;
+    }
+
+    return 0;
+}
+
+Throwing Exceptions
+You can throw different types of exceptions: integers, strings, objects.
+
+
+void testAge(int age) {
+    if (age < 0)
+        throw age;  // Throwing an integer
+    cout << "Age is valid." << endl;
+}
+
+int main() {
+    try {
+        testAge(-5);
+    }
+    catch (int e) {
+        cout << "Invalid age: " << e << endl;
+    }
+    return 0;
+}
+
+
+Using C++ Exception Classes
+C++ provides a standard hierarchy of exception classes in the <exception> library.
+
+Example: Using std::runtime_error
+
+std::runtime_error is part of the C++ Standard Library.
+what() returns a description of the error.
+
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+double divide(double a, double b) {
+    if (b == 0)
+        throw runtime_error("Cannot divide by zero");
+    return a / b;
+}
+
+int main() {
+    try {
+        cout << divide(10, 0) << endl;
+    }
+    catch (runtime_error& e) {
+        cout << "Exception caught: " << e.what() << endl;
+    }
+    return 0;
+}
+
+
+

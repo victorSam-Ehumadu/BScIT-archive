@@ -1,0 +1,3 @@
+3|Gambling Compertition|06/07/2026|08:00|Venue 4|2
+1|Movies|25/05/2026|12:30|Auditorim|3
+2|Sip 'n Paint|12/06/2026|14:00|Venue 5|2

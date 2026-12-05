@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <input type="text" id="inputField"/>
+    <button onclick="storeInput()">Submit</button>
+    <script>
+      function storeInput() {
+        var inputVal = document.getElementById("inputField").value;
+        localStorage.setItem("inputValue", inputVal);
+        window.location.href = "test2.html";
+      }
+    </script>
+  </body>
+</html>

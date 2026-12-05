@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        var at_sign = "@meme@meme@.com@";   // declare your address
+        var counter = 0;     // at this point you have zero @ signs
+        var i;              // declaring i
+        for (i = 0; i < at_sign.length; i ++)   // your starting point, condition, incrementing
+    {
+        var char = at_sign.substr(i, 1);       // unknown times, wanting one character which is @
+        if( char == "@"){                     // the character we want is @
+            counter ++;                           // adding the 1 from the previous run
+        }
+    }document.write("number of times @ appears is: " + counter);     // output
+    </script>
+</body>
+</html>

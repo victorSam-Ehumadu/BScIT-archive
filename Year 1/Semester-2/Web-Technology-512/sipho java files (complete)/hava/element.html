@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        .red_text{
+            color: brown;
+        }
+        .blue_text{
+            color: blue;
+        }
+    </style>
+
+
+<h1>
+    Top Header 
+</h1>
+
+<section>
+    <article>
+        <header>
+            <h2>Section Title</h2>
+        </header>
+        <section>
+            <p class="red_text">Section body - The main content goes here</p>
+        </section>
+    </article>
+</section>
+
+<footer id="footer">
+    <p class="blue_text">Footer content here</p>
+    <p><input type="button" value="Get the latest news" onclick = "latestNews()"></p>
+
+
+    <script>
+
+        function latestNews(){
+
+        
+        //create HTML Elements using createElement...
+        let newPara = document.createElement("p")
+
+        //create new text nodes
+        let add_news = document.createTextNode("The latest news goes here.")
+
+        //adding the new twxt to your new element
+        newPara.appendChild(add_news)
+
+        let getFooter = document.getElementById("footer")
+
+        //inserting the new html into the body
+        document.body.insertBefore(newPara, getFooter)
+
+       
+        }
+    </script>
+
+</footer>
+</body>
+</html>

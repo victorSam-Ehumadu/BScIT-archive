@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+
+    <body>
+
+        <p id="gg"></p>
+        
+        <script>
+            var favdrink = prompt("What is your favourite drink? ")
+            switch (favdrink) {
+                case "Black Label":
+                    document.getElementById("gg").innerHTML = "Excellent Choice."
+                    break;
+
+                case "Hennessy":
+                    document.getElementById("gg").innerHTML = "Hannessy is my favourite too"
+                    break;
+
+                case "Savanna":
+                    document.getElementById("gg").innerHTML = "Are you sure?"
+                    break;
+
+                case "Ice tropez":
+                    document.getElementById("gg").innerHTML = "Swak brah"
+                    break;
+
+                default:
+                    document.getElementById("gg").innerHTML = "I havent heard of that."
+                    break;
+            }
+        </script>
+    </body>
+
+</html>

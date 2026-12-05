@@ -1,0 +1,48 @@
+#include <iostream>
+using namespace std;
+
+int BinarySearch(int array[], int size, int searchVal) {
+    int start = 0;
+    int end = size -1;
+    
+    int mid;
+    
+    while(start <= end)
+    {
+        mid = (start + end) / 2;
+        
+        if(searchVal == array[mid]){
+            return mid;
+        } else if(searchVal > array[mid]) {
+            start = mid + 1;
+        } else {
+            end = mid - 1;
+        }
+    }
+    
+    return -1;
+}
+
+
+int main()
+{
+    
+    
+    int a[] = {1,2,3,4,5,6,7,8,9};
+    int len = sizeof(a) / sizeof(a[0]);
+    
+    int num;
+    
+    cout << "What number are you looking for: " << endl;
+    cin >> num;
+    
+    int result = BinarySearch(a, len, num);
+    
+    if(result >= 0)
+    {
+        cout << "The number " << a[result] << " was found at the element with index " << result << endl;
+    }
+    
+    
+}
+

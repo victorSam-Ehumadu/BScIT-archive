@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <p id="in"></p>
+    <p id="out"></p>
+
+    <script>
+        let fullname = prompt("Please enter your name and Last Name")
+        
+        let spaceindex = fullname.indexOf(" ");
+
+        let surname = fullname.substring(spaceindex)
+
+        let intial = fullname.charAt(0);
+
+        let output = surname + ", " + intial;
+
+        document.getElementById("in").innerHTML = fullname;
+        document.getAnimations("out").innerHTML = output;
+    
+    </script>
+</body>
+</html>

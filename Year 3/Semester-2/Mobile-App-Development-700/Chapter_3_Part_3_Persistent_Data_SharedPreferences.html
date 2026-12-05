@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 3 Part 3 Student Slides</title>
+  <style>
+    :root{
+      --bg:#071426;
+      --panel:#0d1d33;
+      --panel2:#10243e;
+      --white:#f7fbff;
+      --muted:#c9d7ea;
+      --green:#3ddc84;
+      --blue:#61a5ff;
+      --yellow:#ffd166;
+      --red:#ff6b6b;
+      --border:rgba(255,255,255,.14);
+      --shadow:0 24px 70px rgba(0,0,0,.35);
+      --codeBg:#eef6ff;
+      --codeText:#092247;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(140deg,#06101f,#0b1830 55%,#08111f);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--white)}
+    body{display:flex;align-items:center;justify-content:center}
+    .deck{width:min(96vw, calc(96vh * 16 / 9));height:min(96vh, calc(96vw * 9 / 16));position:relative}
+    .slide{position:absolute;inset:0;border-radius:24px;background:linear-gradient(135deg,#0b1628 0%,#10213a 58%,#0e2331 100%);box-shadow:var(--shadow);padding:32px 44px 68px;display:none;overflow-y:auto;overflow-x:hidden;border:1px solid rgba(255,255,255,.10);scrollbar-width:thin}
+    .slide.active{display:flex;flex-direction:column;gap:14px}
+    .slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(180deg,var(--green),var(--blue));opacity:.95}
+    .slide::after{content:"";position:absolute;right:-90px;top:-100px;width:310px;height:310px;background:radial-gradient(circle,rgba(61,220,132,.22),rgba(97,165,255,.10) 55%,transparent 70%);border-radius:50%;pointer-events:none}
+    .kicker{font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-size:15px;margin-bottom:4px}
+    h1{font-size:40px;line-height:1.08;margin:0;color:var(--white);max-width:1040px;letter-spacing:-.02em}
+    h2{font-size:30px;line-height:1.1;margin:0;color:var(--white);letter-spacing:-.015em}
+    h3{font-size:24px;margin:0;color:var(--green)}
+    p{font-size:20px;line-height:1.32;margin:0;color:var(--muted)}
+    .lead{font-size:24px;color:var(--white);line-height:1.28;max-width:1120px}
+    .small{font-size:18px;color:var(--muted)}
+    .tiny{font-size:14px;color:var(--muted)}
+    .grid{display:grid;gap:18px;min-height:0;flex:1}
+    .two{grid-template-columns:1fr 1fr}
+    .three{grid-template-columns:repeat(3,1fr)}
+    .card{background:rgba(255,255,255,.055);border:1px solid var(--border);border-radius:18px;padding:22px;min-height:0}
+    .card h3{margin-bottom:10px;font-size:22px;color:var(--green)}
+    ul,ol{margin:0;padding-left:24px;color:var(--muted);font-size:18px;line-height:1.32}
+    li{margin:5px 0}
+    .tag{display:inline-block;border-radius:999px;padding:8px 13px;background:rgba(61,220,132,.16);color:#dfffea;border:1px solid rgba(61,220,132,.35);font-weight:700;font-size:17px;margin-right:8px;margin-bottom:8px}
+    .path{font-family:Consolas,Menlo,monospace;background:rgba(255,255,255,.11);padding:4px 8px;border-radius:8px;color:#ffffff}
+    pre{margin:0;white-space:pre-wrap;tab-size:2;background:var(--codeBg);color:var(--codeText);border-radius:16px;padding:14px 16px;border:1px solid rgba(255,255,255,.20);font-family:Consolas,"Courier New",monospace;font-size:17px;line-height:1.22;overflow:visible;box-shadow:0 12px 30px rgba(0,0,0,.18);max-height:none}
+    pre.smallcode{font-size:15px;line-height:1.18;padding:13px 15px}
+    pre.xsmallcode{font-size:13px;line-height:1.14;padding:12px 14px}
+    .codeWrap{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
+    .explain{background:rgba(97,165,255,.12);border:1px solid rgba(97,165,255,.32);border-radius:16px;padding:12px 16px;color:var(--white)}
+    .explain strong{color:#ffffff}
+    .steps{counter-reset:step;list-style:none;padding-left:0;display:grid;gap:10px;font-size:18px}
+    .steps li{counter-increment:step;background:rgba(255,255,255,.065);border:1px solid var(--border);border-radius:14px;padding:11px 14px 11px 50px;position:relative;color:var(--white)}
+    .steps li::before{content:counter(step);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#062016;font-weight:900;text-align:center;line-height:26px}
+    .checklist{list-style:none;padding-left:0;display:grid;gap:8px;font-size:18px}
+    .checklist li{padding-left:36px;position:relative;color:var(--white)}
+    .checklist li::before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:900}
+    .flow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+    .flow span{background:rgba(255,255,255,.08);border:1px solid var(--border);padding:12px 15px;border-radius:14px;font-weight:800;font-size:18px;color:var(--white)}
+    .arrow{font-size:28px;color:var(--green);font-weight:900}
+    .table{display:grid;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.04)}
+    .row{display:grid;grid-template-columns:1.15fr 2fr;border-bottom:1px solid var(--border)}
+    .row:last-child{border-bottom:none}
+    .cell{padding:12px 16px;font-size:17px;color:var(--muted);line-height:1.22}
+    .cell:first-child{font-weight:900;color:var(--white);background:rgba(61,220,132,.10)}
+    .nav{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;background:rgba(0,0,0,.26);border:1px solid var(--border);border-radius:999px;padding:8px 12px;z-index:5}
+    .nav button{border:0;border-radius:999px;padding:10px 16px;background:#ffffff;color:#06101f;font-weight:900;cursor:pointer}
+    .counter{font-size:16px;font-weight:900;color:#fff;min-width:70px;text-align:center}
+    .footer{position:absolute;right:28px;bottom:24px;color:rgba(255,255,255,.72);font-size:13px;z-index:2}
+    .warn{color:var(--yellow);font-weight:800}
+    .good{color:var(--green);font-weight:800}
+    .bad{color:var(--red);font-weight:800}
+
+    .explain ul{font-size:16px;line-height:1.25;padding-left:20px}
+    .codeOnly h2{margin-bottom:4px}
+    .codeOnly pre{font-size:15px;line-height:1.16}
+    .splitNotice{font-size:14px;color:#eaf4ff;background:rgba(61,220,132,.16);display:inline-block;border-radius:999px;padding:6px 10px;border:1px solid rgba(61,220,132,.35);width:max-content}
+    @media (max-width:900px){
+      .slide{padding:30px 34px 70px}
+      h1{font-size:32px} h2{font-size:28px} p,.lead{font-size:20px} ul,ol{font-size:18px} pre{font-size:15px}
+      .two,.three{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck"></div>
+  <script>
+    const rawSlides = [
+      {type:'title', title:'Chapter 3: Persistent Data & SharedPreferences', subtitle:'Part 3 — Settings that stay saved', kicker:'Chapter 3 • Part 3'},
+      {type:'concept', title:'Where we are in the app build', body:'So far, the app has screens, navigation, a contact form, and interface actions. Now we start saving small pieces of data so the app remembers user choices.', flow:['Interface','User choice','Save value','Leave screen','Return later','Value is still there']},
+      {type:'objectives', title:'By the end of Part 3, you should be able to:', bullets:['Explain what persistent data means.','Compare SharedPreferences, files and SQLite at a beginner level.','Build the Settings screen using TextView, RadioGroup and RadioButton.','Save selected settings using SharedPreferences.','Load saved settings when the Settings screen opens.']},
+      {type:'concept', title:'What is persistent data?', body:'Persistent data is data that remains available after the current screen changes, the app pauses, or the app is opened again later.', cards:[['Not persistent','A temporary variable that disappears when the Activity is destroyed.'],['Persistent','A saved value, file, or database record that can be retrieved later.']]},
+      {type:'table', title:'Three ways Android can persist data', rows:[['SharedPreferences','Small settings stored as key/value pairs. Good for app preferences.'],['Files','Data saved as a file. Useful for export, backup, or data that has its own file format.'],['SQLite database','Structured data in tables. Good for contact records, lists, searches and updates.']]},
+      {type:'concept', title:'Part 3 focuses on SharedPreferences', body:'SharedPreferences are best for small app choices, not large records.', cards:[['Good use','Sort by Name, City or Birthday.'],['Good use','Sort order: Ascending or Descending.'],['Not ideal','Saving hundreds of contacts. That belongs in SQLite.']]},
+      {type:'concept', title:'SharedPreferences uses key/value pairs', body:'A key is the name used to find a saved value later.', flow:['key: sortfield','value: city','key: sortorder','value: DESC']},
+      {type:'codeExplain', title:'The basic SharedPreferences idea', code:`SharedPreferences preferences = getSharedPreferences(
+        "MyContactListPreferences",
+        Context.MODE_PRIVATE
+);
+
+String sortBy = preferences.getString(
+        "sortfield",
+        "contactname"
+);`, explain:['The first line opens a private preference file for this app.','"sortfield" is the key we are reading.','"contactname" is the default value if nothing has been saved yet.']},
+      {type:'section', title:'Build the Settings screen first', subtitle:'The layout comes before the Java code.'},
+      {type:'practical', title:'Practical 1 — Open the Settings layout', steps:['Open activity_contact_settings.xml.','Keep the root ConstraintLayout.','Keep or paste in the navigation bar from Part 1.','Remove any default Hello World/TextView content.','Switch between Design view and Code/XML view as you work.']},
+      {type:'concept', title:'What the Settings screen needs', body:'The screen has two questions. Each question uses a RadioGroup so only one option can be selected at a time.', cards:[['Sort Contacts By','Name, City, Birthday'],['Sort Order','Ascending, Descending']]},
+      {type:'codeExplain', title:'XML — heading for the first setting', code:`<TextView
+    android:id="@+id/textSortBy"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginTop="16dp"
+    android:text="Sort Contacts By:"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent" />`, explain:['TextView displays the label on the screen.','wrap_content makes the TextView only as large as its content.','The constraints attach it to the top-left of the parent layout.']},
+      {type:'codeExplain', title:'XML — RadioGroup for sort field', code:`<RadioGroup
+    android:id="@+id/radioGroupSortBy"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="32dp"
+    android:layout_marginTop="8dp"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/textSortBy">
+
+</RadioGroup>`, explain:['RadioGroup groups related RadioButtons together.','Only one RadioButton inside the group can be selected.','The group is placed under the “Sort Contacts By” label.']},
+      {type:'code', title:'XML — Add the three RadioButtons', code:`<RadioButton
+    android:id="@+id/radioName"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Name" />
+
+<RadioButton
+    android:id="@+id/radioCity"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="City" />
+
+<RadioButton
+    android:id="@+id/radioBirthday"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Birthday" />`, note:'Place these inside radioGroupSortBy.'},
+      {type:'practical', title:'Practical 2 — Create “Sort Contacts By”', steps:['Add a TextView that says Sort Contacts By:.','Add a RadioGroup below it.','Inside the RadioGroup, add three RadioButtons: Name, City, Birthday.','Set IDs: radioGroupSortBy, radioName, radioCity, radioBirthday.','Run or preview the layout before moving on.']},
+      {type:'codeExplain', title:'XML — heading for Sort Order', code:`<TextView
+    android:id="@+id/textSortOrder"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginTop="16dp"
+    android:text="Sort Order:"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/radioGroupSortBy" />`, explain:['This is the label for the second setting.','It is positioned below the first RadioGroup.','Notice how layout_constraintTop_toBottomOf links one widget to another.']},
+      {type:'codeExplain', title:'XML — RadioGroup for sort order', code:`<RadioGroup
+    android:id="@+id/radioGroupSortOrder"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="32dp"
+    android:layout_marginTop="8dp"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/textSortOrder">
+
+</RadioGroup>`, explain:['This second RadioGroup is separate from the first one.','That means the user can choose one sort field and one sort order.']},
+      {type:'code', title:'XML — Add Ascending and Descending', code:`<RadioButton
+    android:id="@+id/radioAscending"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Ascending" />
+
+<RadioButton
+    android:id="@+id/radioDescending"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Descending" />`, note:'Place these inside radioGroupSortOrder.'},
+      {type:'checkpoint', title:'Checkpoint — Settings screen layout', checks:['The navigation bar is still at the bottom.','The screen shows “Sort Contacts By:” with Name, City and Birthday.','The screen shows “Sort Order:” with Ascending and Descending.','The IDs match the XML and Java code exactly.']},
+      {type:'concept', title:'Why IDs matter again', body:'Java code cannot save a RadioButton choice unless it can find the correct widgets by ID.', flow:['radioCity','findViewById','check selected value','save city']},
+      {type:'section', title:'Now code the Settings behaviour', subtitle:'The screen must load saved choices and save new choices.'},
+      {type:'practical', title:'Practical 3 — Open ContactSettingsActivity.java', steps:['Open ContactSettingsActivity.java.','Check that setContentView(...) loads activity_contact_settings.xml.','Add the needed imports when Android Studio asks.','We will add three methods: initSettings, initSortByClick, initSortOrderClick.']},
+      {type:'codeExplain', title:'Java — onCreate plan', code:`@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_contact_settings);
+
+    initSettings();
+    initSortByClick();
+    initSortOrderClick();
+}`, explain:['setContentView connects this Activity to the Settings XML.','initSettings loads saved choices.','The click methods save new choices when the user changes RadioButtons.']},
+      {type:'concept', title:'Important order', body:'Call initSettings first, then attach the listeners. This avoids saving values while the screen is still being set up.', cards:[['1st','Load saved/default choices.'],['2nd','Start listening for new user changes.']]},
+      {type:'code', title:'Java — imports you may need', code:`import android.content.Context;
+import android.content.SharedPreferences;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;`, note:'Android Studio may add these automatically when you press Alt + Enter.'},
+      {type:'codeExplain', title:'Java — create initSettings()', code:`private void initSettings() {
+    SharedPreferences preferences = getSharedPreferences(
+            "MyContactListPreferences",
+            Context.MODE_PRIVATE
+    );
+
+    String sortBy = preferences.getString(
+            "sortfield",
+            "contactname"
+    );
+
+    String sortOrder = preferences.getString(
+            "sortorder",
+            "ASC"
+    );
+}`, explain:['This opens the saved preferences.','sortfield decides which contact field to sort by.','sortorder decides Ascending or Descending.','The second value in getString is the default.']},
+      {type:'codeExplain', title:'Java — connect RadioButtons for sort field', code:`RadioButton rbName = findViewById(R.id.radioName);
+RadioButton rbCity = findViewById(R.id.radioCity);
+RadioButton rbBirthday = findViewById(R.id.radioBirthday);
+
+if (sortBy.equalsIgnoreCase("contactname")) {
+    rbName.setChecked(true);
+} else if (sortBy.equalsIgnoreCase("city")) {
+    rbCity.setChecked(true);
+} else {
+    rbBirthday.setChecked(true);
+}`, explain:['findViewById connects Java code to the XML widgets.','setChecked(true) selects the correct RadioButton on screen.','The saved value controls what the user sees when the page opens.']},
+      {type:'codeExplain', title:'Java — connect RadioButtons for sort order', code:`RadioButton rbAscending = findViewById(R.id.radioAscending);
+RadioButton rbDescending = findViewById(R.id.radioDescending);
+
+if (sortOrder.equalsIgnoreCase("ASC")) {
+    rbAscending.setChecked(true);
+} else {
+    rbDescending.setChecked(true);
+}`, explain:['ASC means ascending order.','DESC means descending order.','This restores the user’s previous sort order choice.']},
+      {type:'checkpoint', title:'Checkpoint — loading saved settings', checks:['The app opens the SharedPreferences file.','It reads sortfield and sortorder.','It selects the correct RadioButtons.','If nothing is saved yet, it uses default choices.']},
+      {type:'section', title:'Save the user’s new choices', subtitle:'Now we write values back into SharedPreferences.'},
+      {type:'codeExplain', title:'Java — SharedPreferences.Editor', code:`SharedPreferences.Editor editor = getSharedPreferences(
+        "MyContactListPreferences",
+        Context.MODE_PRIVATE
+).edit();
+
+editor.putString("sortfield", "city");
+editor.apply();`, explain:['edit() opens the preferences for changes.','putString saves a String value using a key.','apply() commits the change so it persists.']},
+      {type:'codeExplain', title:'Java — save Sort Contacts By', code:`private void initSortByClick() {
+    RadioGroup sortByGroup = findViewById(R.id.radioGroupSortBy);
+
+    sortByGroup.setOnCheckedChangeListener((group, checkedId) -> {
+        SharedPreferences.Editor editor = getSharedPreferences(
+                "MyContactListPreferences",
+                Context.MODE_PRIVATE
+        ).edit();
+
+        if (checkedId == R.id.radioName) {
+            editor.putString("sortfield", "contactname");
+        } else if (checkedId == R.id.radioCity) {
+            editor.putString("sortfield", "city");
+        } else {
+            editor.putString("sortfield", "birthday");
+        }
+
+        editor.apply();
+    });
+}`, explain:['The listener runs when the selected RadioButton changes.','checkedId tells us which RadioButton was selected.','The selected option is saved under the key sortfield.']},
+      {type:'codeExplain', title:'Java — save Sort Order', code:`private void initSortOrderClick() {
+    RadioGroup orderGroup = findViewById(R.id.radioGroupSortOrder);
+
+    orderGroup.setOnCheckedChangeListener((group, checkedId) -> {
+        SharedPreferences.Editor editor = getSharedPreferences(
+                "MyContactListPreferences",
+                Context.MODE_PRIVATE
+        ).edit();
+
+        if (checkedId == R.id.radioAscending) {
+            editor.putString("sortorder", "ASC");
+        } else {
+            editor.putString("sortorder", "DESC");
+        }
+
+        editor.apply();
+    });
+}`, explain:['This saves the order separately from the field.','The app now remembers both the selected field and selected order.']},
+      {type:'practical', title:'Practical 4 — Add the save methods', steps:['Add initSortByClick() below initSettings().','Add initSortOrderClick() below it.','Call both methods in onCreate after initSettings().','Fix any missing imports with Alt + Enter.','Run the app and open the Settings screen.']},
+      {type:'checkpoint', title:'Test the Settings screen', checks:['Select City.','Select Descending.','Navigate to another screen.','Return to Settings.','City and Descending should still be selected.','Close and reopen the app if possible and test again.']},
+      {type:'concept', title:'What exactly was saved?', body:'The app does not save the words shown on the screen. It saves small values that the code understands.', cards:[['radioCity','saves: sortfield = city'],['radioDescending','saves: sortorder = DESC']]},
+      {type:'concept', title:'SharedPreferences is private here', body:'Context.MODE_PRIVATE means these preferences belong to this app. Other apps should not read or change them.', cards:[['Preference file','MyContactListPreferences'],['Mode','Context.MODE_PRIVATE']]},
+      {type:'codeExplain', title:'Common mistake — mismatched keys', code:`// Saved with this key
+editor.putString("sortfield", "city");
+
+// Must be read with the same key
+preferences.getString("sortfield", "contactname");`, explain:['If the key names do not match, the app will not find the saved value.','Spelling matters. Capitalisation matters less only if your comparison ignores case.']},
+      {type:'codeExplain', title:'Common mistake — forgetting apply()', code:`editor.putString("sortorder", "DESC");
+
+// Without this line, the change may not persist.
+editor.apply();`, explain:['putString prepares the change.','apply() actually saves it.','If values do not stay saved, check for apply().']},
+      {type:'codeExplain', title:'Common mistake — wrong ID', code:`RadioGroup orderGroup = findViewById(
+        R.id.radioGroupSortOrder
+);`, explain:['The ID in Java must match the ID in XML.','If the ID is wrong, Android Studio may show an error or the app may crash.']},
+      {type:'section', title:'Files and SQLite: what comes next?', subtitle:'Part 3 only introduces them. Later parts use SQLite properly.'},
+      {type:'concept', title:'Files: useful but not our main solution here', body:'Files are useful for exporting, importing or backing up data. They are less convenient for searching and updating individual contact records.', cards:[['Internal file','Private to the app.'],['External file','Can be accessed outside the app.'],['Use case','Backup/export contacts.']]},
+      {type:'concept', title:'SQLite: better for contact records', body:'Contacts have many fields and there can be many contacts. A database gives us tables, rows, columns, insert, update and query operations.', flow:['Contact form','Contact object','SQLite table','Saved records']},
+      {type:'checkpoint', title:'Part 3 final checkpoint', checks:['You can explain persistent data.','You can build a Settings screen with RadioGroups.','You can read saved preferences with getString().','You can save preferences with putString() and apply().','You understand why contacts will need SQLite next.']},
+      {type:'quiz', title:'Quick knowledge check', questions:['What is persistent data?','Why is SharedPreferences suitable for settings?','What is the difference between a key and a value?','Why do we use RadioGroup?','What does apply() do?']},
+      {type:'title', title:'Next: SQLite Database', subtitle:'We will create the Contact database helper, data source class and Contact class.', kicker:'Chapter 3 • Part 4'}
+    ];
+
+
+    function splitCodeIntoChunks(code, maxLines = 12){
+      const lines = code.split('\n');
+      const chunks = [];
+      for(let i=0; i<lines.length; i+=maxLines){
+        chunks.push(lines.slice(i, i+maxLines).join('\n'));
+      }
+      return chunks;
+    }
+
+    function expandSlides(input){
+      const out = [];
+      input.forEach(s => {
+        if((s.type === 'code' || s.type === 'codeExplain') && s.code){
+          const lineCount = s.code.split('\n').length;
+          const charCount = s.code.length;
+          const shouldSplit = lineCount > 13 || charCount > 620;
+          if(shouldSplit){
+            const chunks = splitCodeIntoChunks(s.code, 12);
+            chunks.forEach((chunk, idx) => {
+              out.push({
+                type: 'code',
+                title: `${s.title} (${idx+1}/${chunks.length})`,
+                code: chunk,
+                note: idx === 0 ? 'This code was split across slides so nothing is cut off.' : undefined,
+                kicker: s.kicker
+              });
+            });
+            if(s.explain){
+              out.push({type:'concept', title:`Understand: ${s.title}`, body:'Focus on what each important part of the code is doing.', cards: s.explain.map((x, i)=>[`Point ${i+1}`, x])});
+            }
+            if(s.note && !s.explain){
+              out.push({type:'concept', title:`Note: ${s.title}`, body:s.note});
+            }
+          } else {
+            out.push(s);
+          }
+        } else {
+          out.push(s);
+        }
+      });
+      return out;
+    }
+
+    const slides = expandSlides(rawSlides);
+
+    const deck = document.getElementById('deck');
+    let current = 0;
+
+    function el(tag, cls, text){
+      const node = document.createElement(tag);
+      if(cls) node.className = cls;
+      if(text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function addHeader(s, slide){
+      slide.appendChild(el('div','kicker',s.kicker || 'Chapter 3 • Part 3'));
+      slide.appendChild(el('h2','',s.title));
+    }
+
+    function addFooter(slide, i){
+      const foot = el('div','footer',`${i+1} / ${slides.length}`);
+      slide.appendChild(foot);
+    }
+
+    function renderSlide(s, i){
+      const slide = el('section','slide');
+      if(i===0) slide.classList.add('active');
+      if(s.type==='code' || s.type==='codeExplain') slide.classList.add('codeOnly');
+
+      if(s.type==='title'){
+        slide.appendChild(el('div','kicker',s.kicker || 'Chapter 3'));
+        slide.appendChild(el('h1','',s.title));
+        slide.appendChild(el('p','lead',s.subtitle));
+        const tags = el('div','flow');
+        ['Android Studio','Java','XML','SharedPreferences'].forEach(t=>tags.appendChild(el('span','',t)));
+        slide.appendChild(tags);
+      } else if(s.type==='section'){
+        slide.appendChild(el('div','kicker','New section'));
+        slide.appendChild(el('h1','',s.title));
+        slide.appendChild(el('p','lead',s.subtitle));
+      } else if(s.type==='objectives'){
+        addHeader(s,slide);
+        const ul=el('ul','checklist'); s.bullets.forEach(b=>ul.appendChild(el('li','',b))); slide.appendChild(ul);
+      } else if(s.type==='concept'){
+        addHeader(s,slide);
+        if(s.body) slide.appendChild(el('p','lead',s.body));
+        if(s.flow){const f=el('div','flow'); s.flow.forEach((x,idx)=>{f.appendChild(el('span','',x)); if(idx<s.flow.length-1) f.appendChild(el('div','arrow','→'));}); slide.appendChild(f);}
+        if(s.cards){const grid=el('div','grid '+(s.cards.length===3?'three':'two')); s.cards.forEach(c=>{const card=el('div','card'); card.appendChild(el('h3','',c[0])); card.appendChild(el('p','',c[1])); grid.appendChild(card);}); slide.appendChild(grid);}
+      } else if(s.type==='table'){
+        addHeader(s,slide);
+        const table=el('div','table'); s.rows.forEach(r=>{const row=el('div','row'); row.appendChild(el('div','cell',r[0])); row.appendChild(el('div','cell',r[1])); table.appendChild(row);}); slide.appendChild(table);
+      } else if(s.type==='practical'){
+        slide.appendChild(el('div','kicker','Practical task'));
+        slide.appendChild(el('h2','',s.title));
+        const ol=el('ol','steps'); s.steps.forEach(st=>ol.appendChild(el('li','',st))); slide.appendChild(ol);
+      } else if(s.type==='code' || s.type==='codeExplain'){
+        addHeader(s,slide);
+        const wrap=el('div','codeWrap');
+        const pre=el('pre',s.code.split('\n').length>10 || s.code.length>520?'smallcode':''); pre.textContent=s.code; wrap.appendChild(pre);
+        if(s.note){wrap.appendChild(el('div','splitNotice',s.note));}
+        if(s.explain){const ex=el('div','explain'); const ul=el('ul',''); s.explain.forEach(e=>ul.appendChild(el('li','',e))); ex.appendChild(ul); wrap.appendChild(ex);}
+        slide.appendChild(wrap);
+      } else if(s.type==='checkpoint'){
+        slide.appendChild(el('div','kicker','Checkpoint'));
+        slide.appendChild(el('h2','',s.title));
+        const ul=el('ul','checklist'); s.checks.forEach(c=>ul.appendChild(el('li','',c))); slide.appendChild(ul);
+      } else if(s.type==='quiz'){
+        addHeader(s,slide);
+        const ol=el('ol','steps'); s.questions.forEach(q=>ol.appendChild(el('li','',q))); slide.appendChild(ol);
+      }
+      addFooter(slide,i);
+      return slide;
+    }
+
+    slides.forEach((s,i)=>deck.appendChild(renderSlide(s,i)));
+    function initialSlideIndex(){
+      const n = parseInt(window.location.hash.replace('#',''), 10);
+      return Number.isFinite(n) ? n - 1 : 0;
+    }
+
+    const nav = document.createElement('div'); nav.className='nav';
+    const prev = el('button','','← Prev');
+    const count = el('div','counter',`1 / ${slides.length}`);
+    const next = el('button','','Next →');
+    nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next); deck.appendChild(nav);
+
+    function show(idx){
+      const all=[...document.querySelectorAll('.slide')];
+      current=Math.max(0,Math.min(idx,slides.length-1));
+      all.forEach((s,i)=>s.classList.toggle('active',i===current));
+      count.textContent=`${current+1} / ${slides.length}`;
+    }
+    prev.addEventListener('click',()=>show(current-1));
+    next.addEventListener('click',()=>show(current+1));
+    document.addEventListener('keydown',e=>{
+      if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}
+      if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}
+      if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+    });
+    show(initialSlideIndex());
+  </script>
+</body>
+</html>

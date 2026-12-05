@@ -1,0 +1,221 @@
+#include <iostream>
+using namespace std;
+
+// DOUBLY LINKED LIST - STEP BY STEP
+
+// STEP 1: Define Node structure with data, next AND prev pointers
+struct Node {
+
+	int data;
+	Node* next;
+	Node* prev;
+
+	Node(int val) {
+		data = val;
+		next = nullptr;
+		prev = nullptr;
+	}
+};
+
+// STEP 2: Create DoublyLinkedList class with head AND tail pointers
+class DoublyLinkedList {
+
+private:
+	Node* head;
+	Node* tail;
+
+public:
+
+// STEP 3: Implement constructor - initialize both head and tail to nullptr
+	DoublyLinkedList() {
+
+		head = nullptr;
+		tail = nullptr;
+	}
+
+// STEP 4: Implement insertAtFront - create node, update new node's next to head, update head's prev, update head
+	void insertAtFront(int data) {
+
+		Node* newNode = new Node(data);
+
+		if (head == nullptr) {
+			head = tail = newNode;
+		} else {
+            newNode->next = head;
+            head->prev = newNode;
+            head = newNode;
+		}
+		
+	}
+
+// STEP 5: Implement insertAtEnd - create node, update tail's next, update new node's prev, update tail
+    void insertAtEnd(int data) {
+        
+        Node* newNode = new Node(data);
+        
+        if (tail == nullptr) {
+            tail = head = newNode;
+        } else {
+            tail->next = newNode;
+            newNode->prev = tail;
+            tail = newNode;
+        }
+        
+    }
+
+// STEP 6: Implement displayForward - traverse from head to tail using next pointers
+    void displayForward() {
+        
+        if (head == nullptr) {
+            cout << "List is empty!" << endl;
+            return;
+        }
+        
+        Node* temp = head;
+        cout << "NULL <- ";
+        while (temp != nullptr) {
+            
+            cout << temp->data;
+            if (temp->next != nullptr){
+                cout << " <-> ";
+            } else {
+                cout << " -> ";
+            }
+            temp = temp->next;
+            
+        }
+        
+        cout << "NULL" << endl;
+        
+    }
+
+// STEP 7: Implement displayBackward - traverse from tail to head using prev pointers
+    void displayBackward() {
+        
+        if (tail == nullptr) {
+            cout << "List is empty!" << endl;
+            return;
+        }
+        
+        Node* temp = tail;
+        cout << "NULL <- ";
+        while (temp != nullptr) {
+            cout << temp->data;
+            if (temp->prev != nullptr){
+                cout << " <-> ";
+            } else {
+                cout << " -> ";
+            }
+            temp = temp->prev;
+        }
+        
+        cout << "NULL" << endl;
+    }
+
+// STEP 8: Implement deleteFromFront - remove head, update new head's prev to nullptr
+    void deleteFromFront() {
+        
+        if (head == nullptr) {
+            cout << "List is empty" << endl;
+            return;
+        }
+        
+        Node* temp = head;
+        head = head->next;
+        
+        if (head != nullptr) {
+            head->prev = nullptr;
+        } else {
+            tail = nullptr;
+        }
+        
+        delete temp;
+    }
+
+// STEP 9: Implement deleteFromEnd - remove tail, update new tail's next to nullptr
+    void deleteFromEnd() {
+        
+        if (tail == nullptr) {
+            cout << "List is empty" << endl;
+            return;
+        }
+        
+        Node* temp = tail;
+        tail = tail->prev;
+        
+        if (tail != nullptr) {
+            tail->next = nullptr;
+        } else {
+            head = nullptr;
+        }
+        
+        delete temp;
+    }
+    
+// Step 10: Search for an element
+    bool search(int key) {
+        
+        if (head == nullptr) {
+            return false;
+        }
+        
+        Node* temp = head;
+        while (temp != nullptr) {
+            
+            if (temp->data == key) {
+                return true;
+            }
+            
+            temp = temp->next;
+        }
+        
+        return false;
+        
+    }
+    
+// Step 11: initialize a destructor to free memory
+    ~DoublyLinkedList() {
+        
+        Node* temp = head;
+
+        while (temp != nullptr) {
+            Node* next = temp->next;
+            delete temp;
+            temp = next;
+        }
+        
+    }
+
+};
+
+// STEP 12: Test both directions and all operations in main()
+int main() {
+	
+	cout << "\n=== DOUBLY LINKED LIST DEMO ===" << endl;
+    DoublyLinkedList dll;
+    
+    dll.insertAtFront(30);
+    dll.insertAtFront(20);
+    dll.insertAtFront(10);
+    dll.insertAtEnd(40);
+    dll.insertAtEnd(50);
+    
+    cout << "Doubly Linked List Forward: ";
+    dll.displayForward();
+    
+    cout << "Doubly Linked List Backward: ";
+    dll.displayBackward();
+    
+    cout << "Search 40: " << (dll.search(40) ? "Found" : "Not Found") << endl;
+    
+    dll.deleteFromFront();
+    cout << "After deleting front: ";
+    dll.displayForward();
+    
+    dll.deleteFromEnd();
+    cout << "After deleting end: ";
+    dll.displayForward();
+    
+    cout << "Search 50: " << (dll.search(50) ? "Found" : "Not Found") << endl;
+	return 0;
+}

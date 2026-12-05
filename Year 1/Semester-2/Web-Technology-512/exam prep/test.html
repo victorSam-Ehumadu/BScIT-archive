@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table {
+            width: 50%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Employee Management System!</h1>
+
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="fname"><br><br>
+
+    <label for="position">Position:</label>
+    <input type="text" id="position" name="position"><br><br>
+
+    <label for="department">Department:</label>
+    <input type="text" id="department" name="department"><br><br>
+
+    <button id="add">Add Employee!</button>
+
+    <table id="employee_table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Department</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- New employee rows will be added here -->
+        </tbody>
+    </table>
+
+    <script>
+        document.getElementById('add').onclick = function() {
+            // Retrieve values from input fields when the button is clicked
+            const name = document.getElementById('name').value;
+            const position = document.getElementById('position').value;
+            const department = document.getElementById('department').value;
+
+            const tableBody = document.getElementById('employee_table').getElementsByTagName('tbody')[0];
+
+            // Create a new row in the table
+            const tableRow = tableBody.insertRow();
+
+            // Insert new cells in the new row
+            const cell1 = tableRow.insertCell(0);
+            const cell2 = tableRow.insertCell(1);
+            const cell3 = tableRow.insertCell(2);
+            const cell4 = tableRow.insertCell(3);
+
+            // Set the cell values
+            cell1.innerHTML = name;
+            cell2.innerHTML = position;
+            cell3.innerHTML = department;
+
+            // Create a delete button
+            const button = document.createElement('button');
+            button.innerHTML = "Delete Employee Row"; // Button text
+            button.onclick = function() {
+                // Delete the row when the button is clicked
+                tableBody.deleteRow(tableRow.rowIndex - 1); // Subtract 1 because rowIndex is 1-based
+            };
+
+            // Append the button to the action cell
+            cell4.appendChild(button);
+
+            // Optionally clear the input fields after adding the employee
+            document.getElementById('name').value = '';
+            document.getElementById('position').value = '';
+            document.getElementById('department').value = '';
+        }
+    </script>
+</body>
+</html>

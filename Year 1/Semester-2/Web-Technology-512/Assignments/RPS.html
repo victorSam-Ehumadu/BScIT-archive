@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <!-- Character encoding for the document -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive design for mobile devices -->
+    <title>Rock, Paper, Scissors Game</title> <!-- Title of the webpage -->
+
+    <style>
+        /* Basic styles for the body */
+        body {
+            font-family: Arial, sans-serif; /* Font style */
+            display: flex; /* Use flexbox for layout */
+            justify-content: center; /* Center content horizontally */
+            align-items: center; /* Center content vertically */
+            height: 100vh; /* Full viewport height */
+            background-color: #f4f4f4; /* Light grey background color */
+        }
+
+        /* Container for the game elements */
+        .container {
+            text-align: center; /* Center text inside the container */
+            background-color: white; /* White background for the container */
+            border: 1px solid #ccc; /* Optional: add a border */
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.2); /* Shadow effect for depth */
+            padding: 20px; /* Padding inside the container */
+            margin: 20px; /* Margin around the container */
+        }
+
+        /* Styles for the button container */
+        .buttons {
+            margin: 20px 0; /* Margin above and below the button container */
+        }
+
+        /* Common styles for buttons */
+        .btn {
+            padding: 15px 30px; /* Padding inside buttons */
+            font-size: 18px; /* Font size for button text */
+            margin: 0 10px; /* Margin between buttons */
+            border: none; /* Remove default border */
+            border-radius: 5px; /* Rounded corners for buttons */
+            cursor: pointer; /* Change cursor to pointer on hover */
+            color: white; /* Text color for buttons */
+        }
+
+        /* Specific styles for each button type */
+        .rock {
+            background-color: red; /* Background color for Rock button */
+        }
+
+        .paper {
+            background-color: green; /* Background color for Paper button */
+        }
+
+        .scissors {
+            background-color: yellow; /* Background color for Scissors button */
+            color: black; /* Change text color for visibility */
+        }
+
+        /* Styles for the result display */
+        .result {
+            margin-top: 20px; /* Margin above the result display */
+            font-size: 24px; /* Font size for result text */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container"> <!-- Main container for the game -->
+        <h1>Rock, Paper, Scissors</h1> <!-- Game title -->
+
+        <div class="buttons"> <!-- Container for the buttons -->
+            <!-- Buttons for player choices with onclick event to call playGame function -->
+            <button id="rock" class="btn rock" onclick="playGame('rock')">Rock</button>
+            <button id="paper" class="btn paper" onclick="playGame('paper')">Paper</button>
+            <button id="scissors" class="btn scissors" onclick="playGame('scissors')">Scissors</button>
+        </div>
+
+        <div class="result"> <!-- Container for displaying the result -->
+            <h2 id="resultText"></h2> <!-- Element to show the result text -->
+        </div>
+    </div>
+
+    <script>
+        // Function to handle the game logic when a player makes a choice
+        function playGame(playerChoice) {
+            const choices = ['rock', 'paper', 'scissors']; // Array of possible choices
+            // Randomly select a choice for the computer
+            const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+            // Determine the winner based on player and computer choices
+            const result = determineWinner(playerChoice, computerChoice);
+            // Display the result to the user
+            displayResult(result, playerChoice, computerChoice);
+        }
+
+        // Function to determine the winner of the game
+        function determineWinner(player, computer) {
+            // Check for a draw
+            if (player === computer) {
+                return "It's a draw!";
+            } 
+            // Check for player win conditions
+            else if (
+                (player === 'rock' && computer === 'scissors') ||
+                (player === 'scissors' && computer === 'paper') ||
+                (player === 'paper' && computer === 'rock')
+            ) {
+                return "You win!"; // Player wins
+            } 
+            else {
+                return "You lose!"; // Computer wins
+            }
+        }
+
+        // Function to display the result to the user
+        function displayResult(result, playerChoice, computerChoice) {
+            const resultText = document.getElementById('resultText');
+            // Update the result text with the game outcome
+            resultText.innerHTML = `You chose ${playerChoice}. Computer chose ${computerChoice}. ${result}`;
+        }
+    </script>
+</body>
+</html>

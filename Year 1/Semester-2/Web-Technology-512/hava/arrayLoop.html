@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let fruits = ["Banana", "Orange", "Apple", "Mango"];
+        let Totalfruits = fruits.length;  //finding the length
+        let v = "<ol type = a>"                 // opening the ordered list
+            for (let i = 0; i < Totalfruits; i++){  //the conditions that needs to be met for this loop
+                v += "<li>" + fruits[i] + "</li>";   // creating all the fruits to show in a list
+            }
+            v += "<ol>";  //closing the list tag
+                document.write(v);             //executing the javascript
+
+    </script>
+</body>
+</html>

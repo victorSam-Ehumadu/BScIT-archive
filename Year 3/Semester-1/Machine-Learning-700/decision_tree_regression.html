@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decision Tree Regression | MAL700</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #1a3a2a;
+  --leaf: #2d6a4f;
+  --moss: #40916c;
+  --mint: #74c69d;
+  --pale: #d8f3dc;
+  --cream: #f8f5f0;
+  --bark: #4a3728;
+  --gold: #e9c46a;
+  --coral: #e76f51;
+  --sky: #90e0ef;
+  --ink: #0d1f13;
+  --mid: #2d4a38;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--forest);font-family:'DM Sans',sans-serif}
+
+/* ── SLIDE CONTAINER ── */
+#deck{width:100%;height:100vh;position:relative}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s ease,transform .5s ease;
+  transform:translateX(60px);
+}
+.slide.active{opacity:1;pointer-events:all;transform:translateX(0)}
+.slide.prev{opacity:0;transform:translateX(-60px)}
+
+/* ── PROGRESS ── */
+#progress-bar{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--mint),var(--gold));
+  transition:width .4s ease;z-index:100;
+}
+#slide-counter{
+  position:fixed;bottom:22px;right:28px;
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--mint);letter-spacing:2px;z-index:100;
+  opacity:.7;
+}
+
+/* ── NAV ── */
+.nav-btn{
+  position:fixed;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(116,198,157,.3);
+  background:rgba(26,58,42,.7);backdrop-filter:blur(8px);
+  color:var(--mint);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;z-index:100;
+}
+.nav-btn:hover{background:var(--moss);border-color:var(--mint)}
+#btn-prev{left:16px}
+#btn-next{right:16px}
+
+/* ── SLIDE DOTS ── */
+#dots{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  display:flex;gap:7px;z-index:100;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(116,198,157,.25);cursor:pointer;transition:all .3s}
+.dot.active{background:var(--mint);width:22px;border-radius:4px}
+
+/* ══════════════════════════════
+   SLIDE 1 — TITLE
+══════════════════════════════ */
+#s1{
+  background:radial-gradient(ellipse at 20% 50%, #1a3a2a 0%, #0d1f13 70%);
+  justify-content:center;align-items:center;text-align:center;
+  padding:40px;
+}
+#s1 .tree-bg{
+  position:absolute;right:-40px;top:0;bottom:0;width:55%;
+  opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'%3E%3Cline x1='200' y1='580' x2='200' y2='320' stroke='%2374c69d' stroke-width='6'/%3E%3Cline x1='200' y1='360' x2='100' y2='260' stroke='%2374c69d' stroke-width='4'/%3E%3Cline x1='200' y1='360' x2='300' y2='260' stroke='%2374c69d' stroke-width='4'/%3E%3Cline x1='100' y1='260' x2='50' y2='180' stroke='%2374c69d' stroke-width='3'/%3E%3Cline x1='100' y1='260' x2='150' y2='180' stroke='%2374c69d' stroke-width='3'/%3E%3Cline x1='300' y1='260' x2='250' y2='180' stroke='%2374c69d' stroke-width='3'/%3E%3Cline x1='300' y1='260' x2='350' y2='180' stroke='%2374c69d' stroke-width='3'/%3E%3Ccircle cx='50' cy='160' r='30' fill='%2374c69d'/%3E%3Ccircle cx='150' cy='160' r='30' fill='%2374c69d'/%3E%3Ccircle cx='250' cy='160' r='30' fill='%2374c69d'/%3E%3Ccircle cx='350' cy='160' r='30' fill='%2374c69d'/%3E%3Ccircle cx='100' cy='240' r='24' fill='none' stroke='%2374c69d' stroke-width='3'/%3E%3Ccircle cx='300' cy='240' r='24' fill='none' stroke='%2374c69d' stroke-width='3'/%3E%3Ccircle cx='200' cy='340' r='28' fill='none' stroke='%2374c69d' stroke-width='4'/%3E%3C/svg%3E");
+  background-size:contain;background-repeat:no-repeat;background-position:center;
+}
+#s1 .tag{
+  display:inline-block;font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:3px;color:var(--mint);text-transform:uppercase;
+  border:1px solid rgba(116,198,157,.4);padding:5px 14px;border-radius:20px;
+  margin-bottom:22px;
+}
+#s1 h1{
+  font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4rem);
+  color:var(--cream);line-height:1.15;margin-bottom:16px;
+}
+#s1 h1 span{color:var(--mint)}
+#s1 .sub{color:var(--mint);font-size:1.1rem;opacity:.8;margin-bottom:32px;font-weight:300}
+#s1 .meta{
+  display:flex;gap:28px;justify-content:center;flex-wrap:wrap;
+  font-size:.82rem;color:rgba(216,243,220,.5);font-family:'DM Mono',monospace;
+}
+#s1 .meta span::before{content:'▸ ';color:var(--mint)}
+
+/* ══════════════════════════════
+   SLIDE 2 — WHAT IS DTR
+══════════════════════════════ */
+#s2{background:var(--cream);flex-direction:row}
+#s2 .left-panel{
+  width:42%;background:var(--forest);padding:50px 40px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+#s2 .left-panel::after{
+  content:'';position:absolute;bottom:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(116,198,157,.07);
+}
+#s2 .left-panel h2{
+  font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);
+  color:var(--cream);margin-bottom:20px;line-height:1.2;
+}
+#s2 .left-panel h2 em{color:var(--mint);font-style:normal}
+#s2 .left-panel p{color:rgba(216,243,220,.75);font-size:.95rem;line-height:1.7;margin-bottom:16px}
+#s2 .left-panel .formula{
+  font-family:'DM Mono',monospace;font-size:.9rem;
+  background:rgba(116,198,157,.1);border-left:3px solid var(--mint);
+  padding:12px 16px;border-radius:0 8px 8px 0;color:var(--pale);margin-top:12px;
+}
+#s2 .right-panel{
+  flex:1;padding:40px 50px;display:flex;flex-direction:column;justify-content:center;gap:20px;
+}
+#s2 .right-panel h3{
+  font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--forest);margin-bottom:8px;
+}
+.feature-card{
+  background:#fff;border-radius:12px;padding:18px 22px;
+  display:flex;gap:14px;align-items:flex-start;
+  border:1px solid rgba(64,145,108,.1);
+  box-shadow:0 2px 12px rgba(26,58,42,.06);
+  transition:transform .2s,box-shadow .2s;cursor:default;
+}
+.feature-card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(26,58,42,.1)}
+.feature-card .icon{
+  width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.feature-card .text h4{font-size:.9rem;font-weight:600;color:var(--forest);margin-bottom:4px}
+.feature-card .text p{font-size:.82rem;color:#666;line-height:1.5}
+
+/* ══════════════════════════════
+   SLIDE 3 — HOW IT WORKS (STEPS)
+══════════════════════════════ */
+#s3{background:var(--ink);padding:50px 60px;justify-content:center}
+#s3 .section-label{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;
+  color:var(--mint);text-transform:uppercase;margin-bottom:10px;
+}
+#s3 h2{
+  font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);
+  color:var(--cream);margin-bottom:36px;
+}
+#s3 h2 span{color:var(--gold)}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.step-card{
+  background:rgba(45,106,79,.12);border:1px solid rgba(116,198,157,.15);
+  border-radius:16px;padding:26px 22px;position:relative;overflow:hidden;
+  transition:all .3s;cursor:default;
+}
+.step-card:hover{background:rgba(45,106,79,.22);border-color:rgba(116,198,157,.4);transform:translateY(-3px)}
+.step-card .step-num{
+  font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;
+  color:rgba(116,198,157,.12);position:absolute;top:-8px;right:12px;line-height:1;
+}
+.step-card .step-icon{font-size:1.8rem;margin-bottom:12px}
+.step-card h4{font-size:.95rem;font-weight:600;color:var(--mint);margin-bottom:8px}
+.step-card p{font-size:.82rem;color:rgba(216,243,220,.65);line-height:1.6}
+.step-card code{
+  font-family:'DM Mono',monospace;font-size:.78rem;
+  background:rgba(116,198,157,.1);color:var(--gold);
+  padding:2px 6px;border-radius:4px;
+}
+
+/* ══════════════════════════════
+   SLIDE 4 — SPLITTING CRITERIA
+══════════════════════════════ */
+#s4{background:var(--cream);padding:50px 60px;justify-content:center}
+#s4 .section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--moss);text-transform:uppercase;margin-bottom:10px}
+#s4 h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--forest);margin-bottom:30px}
+#s4 h2 span{color:var(--coral)}
+.criteria-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.criteria-card{
+  border-radius:16px;padding:28px 26px;
+  position:relative;overflow:hidden;
+}
+.criteria-card.mse{background:var(--forest);border:1px solid rgba(116,198,157,.2)}
+.criteria-card.mae{background:#fff5f0;border:1px solid rgba(231,111,81,.2)}
+.criteria-card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.criteria-card.mse h3{color:var(--mint)}
+.criteria-card.mae h3{color:var(--coral)}
+.criteria-card p{font-size:.85rem;line-height:1.65;margin-bottom:14px}
+.criteria-card.mse p{color:rgba(216,243,220,.75)}
+.criteria-card.mae p{color:#7a4a40}
+.math-box{
+  font-family:'DM Mono',monospace;font-size:.88rem;
+  border-radius:10px;padding:12px 16px;text-align:center;letter-spacing:.5px;
+}
+.criteria-card.mse .math-box{background:rgba(116,198,157,.1);color:var(--pale)}
+.criteria-card.mae .math-box{background:rgba(231,111,81,.1);color:var(--coral)}
+.impurity-note{
+  background:#fff;border-radius:12px;padding:20px 24px;
+  border-left:4px solid var(--gold);display:flex;gap:14px;align-items:flex-start;
+}
+.impurity-note .emoji{font-size:1.4rem}
+.impurity-note p{font-size:.87rem;color:var(--bark);line-height:1.6}
+.impurity-note strong{color:var(--forest)}
+
+/* ══════════════════════════════
+   SLIDE 5 — INTERACTIVE DEMO
+══════════════════════════════ */
+#s5{background:var(--ink);padding:30px 50px;justify-content:center}
+#s5 .section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--mint);text-transform:uppercase;margin-bottom:8px}
+#s5 h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);color:var(--cream);margin-bottom:20px}
+.demo-layout{display:grid;grid-template-columns:300px 1fr;gap:24px;height:calc(100vh - 220px)}
+.demo-controls{
+  background:rgba(45,106,79,.12);border:1px solid rgba(116,198,157,.15);
+  border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;
+}
+.ctrl-group label{
+  display:block;font-family:'DM Mono',monospace;font-size:.75rem;
+  color:var(--mint);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;
+}
+.ctrl-group input[type=range]{
+  width:100%;accent-color:var(--mint);cursor:pointer;
+}
+.ctrl-group .val{
+  font-family:'DM Mono',monospace;font-size:.85rem;color:var(--gold);text-align:right;margin-top:4px;
+}
+.ctrl-group select{
+  width:100%;background:rgba(26,58,42,.8);border:1px solid rgba(116,198,157,.3);
+  color:var(--pale);padding:8px 10px;border-radius:8px;font-size:.85rem;cursor:pointer;
+}
+.ctrl-group select option{background:#1a3a2a}
+.ctrl-btn{
+  background:var(--moss);color:var(--cream);border:none;
+  padding:10px;border-radius:10px;cursor:pointer;font-size:.85rem;font-weight:600;
+  transition:background .2s;
+}
+.ctrl-btn:hover{background:var(--mint);color:var(--forest)}
+.ctrl-btn.secondary{background:rgba(116,198,157,.1);color:var(--mint);border:1px solid rgba(116,198,157,.3)}
+.ctrl-btn.secondary:hover{background:rgba(116,198,157,.2)}
+.demo-canvas{
+  background:rgba(45,106,79,.06);border:1px solid rgba(116,198,157,.1);
+  border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+}
+#scatter-canvas{flex:1;width:100%}
+.metrics-bar{
+  display:flex;gap:0;border-top:1px solid rgba(116,198,157,.1);
+}
+.metric-chip{
+  flex:1;padding:10px;text-align:center;border-right:1px solid rgba(116,198,157,.1);
+}
+.metric-chip:last-child{border-right:none}
+.metric-chip .mlabel{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--mint);text-transform:uppercase;letter-spacing:1px}
+.metric-chip .mval{font-family:'DM Mono',monospace;font-size:.95rem;color:var(--gold);font-weight:500;margin-top:2px}
+
+/* ══════════════════════════════
+   SLIDE 6 — TREE ANATOMY (VISUAL)
+══════════════════════════════ */
+#s6{background:var(--cream);padding:40px 60px;justify-content:center}
+#s6 .section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--moss);text-transform:uppercase;margin-bottom:10px}
+#s6 h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--forest);margin-bottom:24px}
+.anatomy-layout{display:grid;grid-template-columns:1fr 340px;gap:30px;height:calc(100vh - 220px)}
+#tree-svg-container{
+  background:var(--forest);border-radius:16px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.anatomy-legend{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.legend-item{
+  background:#fff;border-radius:12px;padding:16px 18px;
+  border:1px solid rgba(64,145,108,.1);display:flex;gap:12px;align-items:flex-start;
+  cursor:pointer;transition:all .2s;
+}
+.legend-item:hover{border-color:var(--moss);transform:translateX(4px)}
+.legend-dot{width:16px;height:16px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.legend-item h4{font-size:.88rem;font-weight:600;color:var(--forest);margin-bottom:4px}
+.legend-item p{font-size:.78rem;color:#666;line-height:1.5}
+
+/* ══════════════════════════════
+   SLIDE 7 — OVERFITTING
+══════════════════════════════ */
+#s7{background:var(--ink);padding:40px 60px;justify-content:center}
+#s7 .section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--mint);text-transform:uppercase;margin-bottom:10px}
+#s7 h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--cream);margin-bottom:24px}
+#s7 h2 span{color:var(--coral)}
+.overfit-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:calc(100vh - 220px)}
+.overfit-panel{
+  border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px;
+}
+.overfit-panel.bad{background:rgba(231,111,81,.08);border:1px solid rgba(231,111,81,.2)}
+.overfit-panel.good{background:rgba(45,106,79,.15);border:1px solid rgba(116,198,157,.2)}
+.overfit-panel h3{font-size:1rem;font-weight:700}
+.overfit-panel.bad h3{color:var(--coral)}
+.overfit-panel.good h3{color:var(--mint)}
+.overfit-panel canvas{border-radius:10px;background:rgba(0,0,0,.2);width:100%!important;flex:1}
+.technique-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:0}
+.technique-card{
+  background:rgba(116,198,157,.07);border:1px solid rgba(116,198,157,.15);
+  border-radius:12px;padding:18px;
+}
+.technique-card h4{font-size:.88rem;color:var(--mint);font-weight:600;margin-bottom:6px}
+.technique-card p{font-size:.8rem;color:rgba(216,243,220,.65);line-height:1.55}
+.technique-card code{font-family:'DM Mono',monospace;color:var(--gold);font-size:.78rem;background:rgba(233,196,106,.08);padding:2px 5px;border-radius:3px}
+
+/* ══════════════════════════════
+   SLIDE 8 — PYTHON CODE
+══════════════════════════════ */
+#s8{background:var(--forest);padding:40px 60px;justify-content:center}
+#s8 .section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--mint);text-transform:uppercase;margin-bottom:10px}
+#s8 h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--cream);margin-bottom:22px}
+.code-layout{display:grid;grid-template-columns:1fr 320px;gap:24px;height:calc(100vh - 200px)}
+.code-block{
+  background:var(--ink);border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;border:1px solid rgba(116,198,157,.1);
+}
+.code-header{
+  background:rgba(116,198,157,.08);padding:12px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid rgba(116,198,157,.1);
+}
+.code-header .filename{font-family:'DM Mono',monospace;font-size:.8rem;color:var(--mint)}
+.code-header .lang-badge{
+  font-family:'DM Mono',monospace;font-size:.7rem;
+  background:rgba(233,196,106,.15);color:var(--gold);padding:3px 10px;border-radius:20px;
+}
+.code-body{flex:1;overflow-y:auto;padding:20px}
+.code-body pre{font-family:'DM Mono',monospace;font-size:.8rem;line-height:1.75;color:#c9d1d9;white-space:pre}
+.kw{color:#ff79c6}
+.fn{color:#50fa7b}
+.st{color:#f1fa8c}
+.cm{color:#6272a4;font-style:italic}
+.nb{color:#8be9fd}
+.nm{color:#bd93f9}
+.code-sidebar{display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.aside-card{
+  background:rgba(45,106,79,.15);border:1px solid rgba(116,198,157,.15);
+  border-radius:12px;padding:16px 18px;
+}
+.aside-card h4{font-size:.85rem;color:var(--mint);font-weight:600;margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.aside-card p{font-size:.8rem;color:rgba(216,243,220,.65);line-height:1.55}
+.aside-card code{font-family:'DM Mono',monospace;color:var(--gold);font-size:.78rem}
+.param-table{width:100%;border-collapse:collapse;margin-top:6px}
+.param-table td{font-size:.75rem;padding:4px 6px;border-bottom:1px solid rgba(116,198,157,.08);color:rgba(216,243,220,.7)}
+.param-table td:first-child{font-family:'DM Mono',monospace;color:var(--gold);white-space:nowrap}
+
+/* ══════════════════════════════
+   SLIDE 9 — SA CASE STUDY
+══════════════════════════════ */
+#s9{background:var(--cream);padding:40px 60px;justify-content:center}
+#s9 .section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--moss);text-transform:uppercase;margin-bottom:10px}
+#s9 h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);color:var(--forest);margin-bottom:6px}
+#s9 .subtitle{font-size:.9rem;color:var(--moss);margin-bottom:22px}
+.casestudy-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:18px}
+.cs-card{
+  background:var(--forest);border-radius:14px;padding:22px 20px;color:var(--cream);
+}
+.cs-card .cs-icon{font-size:1.6rem;margin-bottom:10px}
+.cs-card h4{font-size:.88rem;color:var(--mint);font-weight:600;margin-bottom:8px}
+.cs-card p{font-size:.8rem;color:rgba(216,243,220,.7);line-height:1.55}
+.cs-card .feature-list{list-style:none;margin-top:8px}
+.cs-card .feature-list li{font-size:.78rem;color:rgba(216,243,220,.6);padding:3px 0;border-bottom:1px solid rgba(116,198,157,.1)}
+.cs-card .feature-list li::before{content:'→ ';color:var(--mint)}
+.cs-table-wrap{background:var(--forest);border-radius:14px;overflow:hidden}
+.cs-table{width:100%;border-collapse:collapse}
+.cs-table th{background:var(--moss);color:var(--cream);padding:10px 14px;text-align:left;font-size:.8rem;font-weight:600}
+.cs-table td{padding:9px 14px;font-size:.8rem;color:rgba(216,243,220,.8);border-bottom:1px solid rgba(116,198,157,.08)}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-table .predict{color:var(--gold);font-family:'DM Mono',monospace;font-weight:500}
+
+/* ══════════════════════════════
+   SLIDE 10 — PROS CONS
+══════════════════════════════ */
+#s10{background:var(--ink);padding:50px 60px;justify-content:center}
+#s10 .section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--mint);text-transform:uppercase;margin-bottom:10px}
+#s10 h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--cream);margin-bottom:30px}
+.pros-cons-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:24px}
+.pros-col,.cons-col{border-radius:16px;padding:28px}
+.pros-col{background:rgba(45,106,79,.18);border:1px solid rgba(116,198,157,.2)}
+.cons-col{background:rgba(231,111,81,.08);border:1px solid rgba(231,111,81,.2)}
+.pros-col h3{color:var(--mint);font-size:1rem;font-weight:700;margin-bottom:16px;display:flex;gap:8px;align-items:center}
+.cons-col h3{color:var(--coral);font-size:1rem;font-weight:700;margin-bottom:16px;display:flex;gap:8px;align-items:center}
+.pc-item{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start}
+.pc-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:7px}
+.pros-col .pc-dot{background:var(--mint)}
+.cons-col .pc-dot{background:var(--coral)}
+.pc-item p{font-size:.85rem;color:rgba(216,243,220,.75);line-height:1.55}
+.comparison-bar{
+  background:rgba(116,198,157,.06);border:1px solid rgba(116,198,157,.12);
+  border-radius:12px;padding:18px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+}
+.cmp-item{text-align:center}
+.cmp-item .cmp-label{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--mint);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.cmp-item .cmp-bar-wrap{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.cmp-item .cmp-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width 1s .5s ease}
+.cmp-item .cmp-score{font-family:'DM Mono',monospace;font-size:.85rem;color:var(--gold);margin-top:6px}
+
+/* ══════════════════════════════
+   SLIDE 11 — QUIZ
+══════════════════════════════ */
+#s11{background:var(--forest);padding:50px 60px;justify-content:center}
+#s11 .section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--mint);text-transform:uppercase;margin-bottom:10px}
+#s11 h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--cream);margin-bottom:24px}
+.quiz-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.quiz-card{
+  background:rgba(45,106,79,.15);border:1px solid rgba(116,198,157,.15);
+  border-radius:16px;padding:22px;
+}
+.quiz-card .q-num{font-family:'DM Mono',monospace;font-size:.75rem;color:var(--mint);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.quiz-card .question{font-size:.9rem;color:var(--cream);line-height:1.55;margin-bottom:14px;font-weight:500}
+.quiz-options{display:flex;flex-direction:column;gap:7px}
+.quiz-opt{
+  background:rgba(116,198,157,.06);border:1px solid rgba(116,198,157,.15);
+  border-radius:8px;padding:9px 14px;font-size:.82rem;color:rgba(216,243,220,.8);
+  cursor:pointer;transition:all .2s;text-align:left;
+}
+.quiz-opt:hover{background:rgba(116,198,157,.15);border-color:var(--mint);color:var(--cream)}
+.quiz-opt.correct{background:rgba(116,198,157,.25);border-color:var(--mint);color:var(--mint)}
+.quiz-opt.wrong{background:rgba(231,111,81,.15);border-color:var(--coral);color:var(--coral)}
+.quiz-opt.revealed{cursor:default}
+.quiz-feedback{
+  margin-top:10px;font-size:.78rem;line-height:1.5;padding:8px 12px;border-radius:6px;display:none;
+}
+.quiz-feedback.show{display:block}
+.quiz-feedback.correct-fb{background:rgba(116,198,157,.1);color:var(--mint)}
+.quiz-feedback.wrong-fb{background:rgba(231,111,81,.08);color:var(--coral)}
+
+/* ══════════════════════════════
+   SLIDE 12 — SUMMARY
+══════════════════════════════ */
+#s12{
+  background:radial-gradient(ellipse at 80% 50%,#1a3a2a,#0d1f13);
+  justify-content:center;align-items:center;text-align:center;padding:50px;
+}
+#s12 h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,3rem);color:var(--cream);margin-bottom:12px}
+#s12 h2 span{color:var(--mint)}
+#s12 .tagline{font-size:1rem;color:rgba(216,243,220,.6);margin-bottom:40px;font-weight:300}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px;margin:0 auto 36px}
+.sum-card{
+  background:rgba(45,106,79,.18);border:1px solid rgba(116,198,157,.15);
+  border-radius:14px;padding:22px 16px;
+}
+.sum-card .sum-icon{font-size:1.8rem;margin-bottom:10px}
+.sum-card h4{font-size:.82rem;font-weight:600;color:var(--mint);margin-bottom:6px}
+.sum-card p{font-size:.75rem;color:rgba(216,243,220,.6);line-height:1.5}
+.further-reading{
+  display:flex;gap:20px;justify-content:center;flex-wrap:wrap;max-width:800px;margin:0 auto;
+}
+.fr-tag{
+  font-family:'DM Mono',monospace;font-size:.78rem;
+  background:rgba(116,198,157,.08);border:1px solid rgba(116,198,157,.2);
+  color:var(--mint);padding:7px 16px;border-radius:20px;
+}
+.footer-note{margin-top:30px;font-family:'DM Mono',monospace;font-size:.75rem;color:rgba(116,198,157,.4);letter-spacing:1px}
+
+/* ── ANIMATE IN ── */
+.slide.active .animate{animation:fadeUp .5s ease both}
+.animate:nth-child(1){animation-delay:.05s}
+.animate:nth-child(2){animation-delay:.15s}
+.animate:nth-child(3){animation-delay:.25s}
+.animate:nth-child(4){animation-delay:.35s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(116,198,157,.25);border-radius:2px}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div id="slide-counter"></div>
+<button class="nav-btn" id="btn-prev">&#8592;</button>
+<button class="nav-btn" id="btn-next">&#8594;</button>
+<div id="dots"></div>
+
+<div id="deck">
+
+<!-- ══ SLIDE 1: TITLE ══ -->
+<div class="slide" id="s1">
+  <div class="tree-bg"></div>
+  <div class="tag animate">MAL700 · Machine Learning</div>
+  <h1 class="animate">Decision Tree<br><span>Regression</span></h1>
+  <p class="sub animate">Splitting Data into Predictions</p>
+  <div class="meta animate">
+    <span>Non-parametric Model</span>
+    <span>Supervised Learning</span>
+    <span>Continuous Output</span>
+    <span>Richfield Graduate Institute</span>
+  </div>
+</div>
+
+<!-- ══ SLIDE 2: WHAT IS DTR ══ -->
+<div class="slide" id="s2">
+  <div class="left-panel">
+    <h2 class="animate">What is Decision Tree <em>Regression</em>?</h2>
+    <p class="animate">A <strong style="color:var(--mint)">Decision Tree Regressor</strong> is a supervised learning algorithm that predicts a <em>continuous numerical value</em> by recursively partitioning the feature space into regions and assigning a constant prediction to each region.</p>
+    <p class="animate" style="color:rgba(216,243,220,.65)">Unlike linear regression (which fits a single line), a decision tree can capture <strong style="color:var(--pale)">complex, non-linear relationships</strong> without any assumption about data distribution.</p>
+    <div class="formula animate">
+      ŷ = mean(y<sub>i</sub>) for all y<sub>i</sub> in leaf region R<sub>m</sub>
+    </div>
+  </div>
+  <div class="right-panel">
+    <h3 class="animate">Key Characteristics</h3>
+    <div class="feature-card animate">
+      <div class="icon" style="background:#e8f5e9">🌳</div>
+      <div class="text">
+        <h4>Tree Structure</h4>
+        <p>Built from a <strong>root node</strong> (entire dataset) through internal decision nodes to <strong>leaf nodes</strong> (predictions). Each internal node represents a feature split.</p>
+      </div>
+    </div>
+    <div class="feature-card animate">
+      <div class="icon" style="background:#fff3e0">📊</div>
+      <div class="text">
+        <h4>Continuous Output</h4>
+        <p>Unlike classification trees, leaf nodes output the <strong>mean of target values</strong> in that partition — not a class label.</p>
+      </div>
+    </div>
+    <div class="feature-card animate">
+      <div class="icon" style="background:#fce4ec">⚡</div>
+      <div class="text">
+        <h4>Non-parametric</h4>
+        <p>Makes <strong>no assumptions</strong> about the functional form of the relationship between features and the target variable.</p>
+      </div>
+    </div>
+    <div class="feature-card animate">
+      <div class="icon" style="background:#e3f2fd">🔍</div>
+      <div class="text">
+        <h4>Interpretable</h4>
+        <p>Each split has a clear <strong>if-then rule</strong> that stakeholders can read and validate — no black box.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 3: HOW IT WORKS ══ -->
+<div class="slide" id="s3">
+  <div class="section-label animate">Algorithm</div>
+  <h2 class="animate">How Does it <span>Build the Tree</span>?</h2>
+  <div class="steps-grid">
+    <div class="step-card animate">
+      <div class="step-num">1</div>
+      <div class="step-icon">🎯</div>
+      <h4>Start at Root</h4>
+      <p>Begin with the full training dataset at the root node. The model considers <em>every feature</em> and <em>every threshold</em> as a potential split point.</p>
+    </div>
+    <div class="step-card animate">
+      <div class="step-num">2</div>
+      <div class="step-icon">✂️</div>
+      <h4>Find Best Split</h4>
+      <p>Choose the feature and threshold that <strong>minimises the impurity</strong> (e.g. MSE) in the two resulting child nodes. This is a greedy, local optimisation.</p>
+    </div>
+    <div class="step-card animate">
+      <div class="step-num">3</div>
+      <div class="step-icon">🔁</div>
+      <h4>Recurse</h4>
+      <p>Repeat the splitting process independently on each child node, creating sub-trees. This continues until a <strong>stopping criterion</strong> is met.</p>
+    </div>
+    <div class="step-card animate">
+      <div class="step-num">4</div>
+      <div class="step-icon">🛑</div>
+      <h4>Stop Splitting</h4>
+      <p>Stop when: <code>max_depth</code> is reached, <code>min_samples_split</code> is not met, or the node is <strong>pure</strong> (all targets identical).</p>
+    </div>
+    <div class="step-card animate">
+      <div class="step-num">5</div>
+      <div class="step-icon">🍃</div>
+      <h4>Assign Leaf Value</h4>
+      <p>Each leaf node is assigned the <strong>mean</strong> of all target values belonging to training samples that fall in that region.</p>
+    </div>
+    <div class="step-card animate">
+      <div class="step-num">6</div>
+      <div class="step-icon">🚀</div>
+      <h4>Predict</h4>
+      <p>For a new observation, traverse the tree by following decision rules until a leaf is reached. Return that leaf's <strong>mean value</strong> as the prediction.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 4: SPLITTING CRITERIA ══ -->
+<div class="slide" id="s4">
+  <div class="section-label animate">Mathematics</div>
+  <h2 class="animate">Splitting <span>Criteria</span></h2>
+  <div class="criteria-row">
+    <div class="criteria-card mse animate">
+      <h3>Mean Squared Error (MSE) — Default</h3>
+      <p>The most common criterion. At each potential split, we compute the weighted average MSE of the two child nodes and choose the split that minimises it.</p>
+      <div class="math-box">MSE = (1/n) Σ (yᵢ − ȳ)²</div>
+      <p style="font-size:.78rem;margin-top:10px;color:rgba(216,243,220,.5)">Where ȳ is the mean of targets in that node. Sensitive to outliers due to squaring.</p>
+    </div>
+    <div class="criteria-card mae animate">
+      <h3>Mean Absolute Error (MAE)</h3>
+      <p>Alternative criterion. Computes average absolute deviation. More <strong>robust to outliers</strong> than MSE but computationally more expensive.</p>
+      <div class="math-box">MAE = (1/n) Σ |yᵢ − ȳ|</div>
+      <p style="font-size:.78rem;margin-top:10px;color:#7a4a40">Use when your target has outliers that you don't want to dominate the splits.</p>
+    </div>
+  </div>
+  <div class="impurity-note animate">
+    <div class="emoji">💡</div>
+    <p><strong>Information Gain for Regression:</strong> The model selects the split that produces the <strong>greatest reduction in variance</strong> (impurity). Formally: Gain = Variance(parent) − [weighted average of Variance(left child) + Variance(right child)]. The best split maximises this gain.</p>
+  </div>
+</div>
+
+<!-- ══ SLIDE 5: INTERACTIVE DEMO ══ -->
+<div class="slide" id="s5">
+  <div class="section-label animate">Interactive</div>
+  <h2 class="animate">Live Demo — Fit a Decision Tree Regressor</h2>
+  <div class="demo-layout">
+    <div class="demo-controls animate">
+      <div class="ctrl-group">
+        <label>Dataset</label>
+        <select id="ds-select">
+          <option value="sine">Sine Wave</option>
+          <option value="house">House Prices (SA)</option>
+          <option value="salary">Salary vs Experience</option>
+          <option value="noise">Noisy Quadratic</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label>Max Depth</label>
+        <input type="range" id="depth-slider" min="1" max="10" value="3">
+        <div class="val" id="depth-val">3</div>
+      </div>
+      <div class="ctrl-group">
+        <label>Min Samples Split</label>
+        <input type="range" id="mss-slider" min="2" max="20" value="5">
+        <div class="val" id="mss-val">5</div>
+      </div>
+      <div class="ctrl-group">
+        <label>Noise Level</label>
+        <input type="range" id="noise-slider" min="0" max="50" value="15">
+        <div class="val" id="noise-val">15</div>
+      </div>
+      <button class="ctrl-btn" id="generate-btn">🔄 Generate Data</button>
+      <button class="ctrl-btn secondary" id="reset-btn">Reset Defaults</button>
+      <div style="border-top:1px solid rgba(116,198,157,.15);padding-top:12px">
+        <div class="ctrl-group">
+          <label style="color:rgba(116,198,157,.6)">Show</label>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+            <label style="display:flex;gap:8px;align-items:center;font-size:.8rem;color:rgba(216,243,220,.7);text-transform:none;letter-spacing:0;cursor:pointer">
+              <input type="checkbox" id="show-splits" checked style="accent-color:var(--mint)"> Split boundaries
+            </label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:.8rem;color:rgba(216,243,220,.7);text-transform:none;letter-spacing:0;cursor:pointer">
+              <input type="checkbox" id="show-residuals"> Residuals
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-canvas animate">
+      <canvas id="scatter-canvas"></canvas>
+      <div class="metrics-bar">
+        <div class="metric-chip"><div class="mlabel">R² Score</div><div class="mval" id="m-r2">—</div></div>
+        <div class="metric-chip"><div class="mlabel">MSE</div><div class="mval" id="m-mse">—</div></div>
+        <div class="metric-chip"><div class="mlabel">MAE</div><div class="mval" id="m-mae">—</div></div>
+        <div class="metric-chip"><div class="mlabel">Leaves</div><div class="mval" id="m-leaves">—</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 6: TREE ANATOMY ══ -->
+<div class="slide" id="s6">
+  <div class="section-label animate">Structure</div>
+  <h2 class="animate">Anatomy of a Decision Tree</h2>
+  <div class="anatomy-layout">
+    <div id="tree-svg-container" class="animate">
+      <svg id="tree-svg" viewBox="0 0 620 440" style="width:100%;height:100%;max-height:420px">
+        <!-- Lines -->
+        <line x1="310" y1="68" x2="160" y2="168" stroke="#40916c" stroke-width="2"/>
+        <line x1="310" y1="68" x2="460" y2="168" stroke="#40916c" stroke-width="2"/>
+        <line x1="160" y1="208" x2="80" y2="298" stroke="#40916c" stroke-width="1.5"/>
+        <line x1="160" y1="208" x2="240" y2="298" stroke="#40916c" stroke-width="1.5"/>
+        <line x1="460" y1="208" x2="380" y2="298" stroke="#40916c" stroke-width="1.5"/>
+        <line x1="460" y1="208" x2="540" y2="298" stroke="#40916c" stroke-width="1.5"/>
+        <line x1="80" y1="338" x2="50" y2="398" stroke="#40916c" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="80" y1="338" x2="110" y2="398" stroke="#40916c" stroke-width="1" stroke-dasharray="4"/>
+        <!-- Root -->
+        <rect x="240" y="30" width="140" height="56" rx="12" fill="#2d6a4f" stroke="#74c69d" stroke-width="2"/>
+        <text x="310" y="54" text-anchor="middle" fill="#d8f3dc" font-family="DM Mono,monospace" font-size="11">Root Node</text>
+        <text x="310" y="72" text-anchor="middle" fill="#74c69d" font-family="DM Mono,monospace" font-size="10">area ≤ 120?</text>
+        <!-- Internal L -->
+        <rect x="100" y="168" width="120" height="52" rx="10" fill="#1a3a2a" stroke="#40916c" stroke-width="1.5"/>
+        <text x="160" y="190" text-anchor="middle" fill="#d8f3dc" font-family="DM Mono,monospace" font-size="10">Internal Node</text>
+        <text x="160" y="207" text-anchor="middle" fill="#74c69d" font-family="DM Mono,monospace" font-size="9.5">income ≤ 15k?</text>
+        <!-- Internal R -->
+        <rect x="400" y="168" width="120" height="52" rx="10" fill="#1a3a2a" stroke="#40916c" stroke-width="1.5"/>
+        <text x="460" y="190" text-anchor="middle" fill="#d8f3dc" font-family="DM Mono,monospace" font-size="10">Internal Node</text>
+        <text x="460" y="207" text-anchor="middle" fill="#74c69d" font-family="DM Mono,monospace" font-size="9.5">rooms ≤ 3?</text>
+        <!-- Leaf LL -->
+        <rect x="44" y="298" width="72" height="48" rx="10" fill="#e9c46a" />
+        <text x="80" y="318" text-anchor="middle" fill="#1a3a2a" font-family="DM Mono,monospace" font-size="10" font-weight="bold">Leaf</text>
+        <text x="80" y="334" text-anchor="middle" fill="#1a3a2a" font-family="DM Mono,monospace" font-size="10">R 480k</text>
+        <!-- Leaf LR -->
+        <rect x="204" y="298" width="72" height="48" rx="10" fill="#e9c46a"/>
+        <text x="240" y="318" text-anchor="middle" fill="#1a3a2a" font-family="DM Mono,monospace" font-size="10" font-weight="bold">Leaf</text>
+        <text x="240" y="334" text-anchor="middle" fill="#1a3a2a" font-family="DM Mono,monospace" font-size="10">R 720k</text>
+        <!-- Leaf RL -->
+        <rect x="344" y="298" width="72" height="48" rx="10" fill="#74c69d"/>
+        <text x="380" y="318" text-anchor="middle" fill="#0d1f13" font-family="DM Mono,monospace" font-size="10" font-weight="bold">Leaf</text>
+        <text x="380" y="334" text-anchor="middle" fill="#0d1f13" font-family="DM Mono,monospace" font-size="10">R 1.1M</text>
+        <!-- Leaf RR -->
+        <rect x="504" y="298" width="72" height="48" rx="10" fill="#74c69d"/>
+        <text x="540" y="318" text-anchor="middle" fill="#0d1f13" font-family="DM Mono,monospace" font-size="10" font-weight="bold">Leaf</text>
+        <text x="540" y="334" text-anchor="middle" fill="#0d1f13" font-family="DM Mono,monospace" font-size="10">R 1.85M</text>
+        <!-- Deep leaves from LL -->
+        <rect x="20" y="398" width="60" height="36" rx="8" fill="#0d1f13" stroke="#2d6a4f" stroke-width="1"/>
+        <text x="50" y="421" text-anchor="middle" fill="#74c69d" font-family="DM Mono,monospace" font-size="9">R 390k</text>
+        <rect x="88" y="398" width="60" height="36" rx="8" fill="#0d1f13" stroke="#2d6a4f" stroke-width="1"/>
+        <text x="118" y="421" text-anchor="middle" fill="#74c69d" font-family="DM Mono,monospace" font-size="9">R 560k</text>
+        <!-- Labels -->
+        <text x="220" y="105" fill="#74c69d" font-family="DM Mono,monospace" font-size="9.5">Yes (≤120m²)</text>
+        <text x="370" y="105" fill="#74c69d" font-family="DM Mono,monospace" font-size="9.5">No (>120m²)</text>
+        <text x="60" y="263" fill="#40916c" font-family="DM Mono,monospace" font-size="8.5">Yes</text>
+        <text x="215" y="263" fill="#40916c" font-family="DM Mono,monospace" font-size="8.5">No</text>
+        <text x="358" y="263" fill="#40916c" font-family="DM Mono,monospace" font-size="8.5">Yes</text>
+        <text x="520" y="263" fill="#40916c" font-family="DM Mono,monospace" font-size="8.5">No</text>
+        <!-- Legend circles -->
+        <circle cx="36" cy="16" r="6" fill="#2d6a4f" stroke="#74c69d" stroke-width="1.5"/>
+        <text x="46" y="20" fill="#74c69d" font-family="DM Sans,sans-serif" font-size="10">Root</text>
+        <circle cx="100" cy="16" r="6" fill="#1a3a2a" stroke="#40916c" stroke-width="1.5"/>
+        <text x="110" y="20" fill="#74c69d" font-family="DM Sans,sans-serif" font-size="10">Internal</text>
+        <rect x="170" y="10" width="12" height="12" rx="3" fill="#e9c46a"/>
+        <text x="186" y="20" fill="#74c69d" font-family="DM Sans,sans-serif" font-size="10">Leaf (shallow)</text>
+        <rect x="282" y="10" width="12" height="12" rx="3" fill="#74c69d"/>
+        <text x="298" y="20" fill="#74c69d" font-family="DM Sans,sans-serif" font-size="10">Leaf (deep)</text>
+      </svg>
+    </div>
+    <div class="anatomy-legend animate">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--forest);font-size:1.1rem;margin-bottom:4px">Node Types</h3>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#2d6a4f;border:2px solid #74c69d"></div>
+        <div>
+          <h4>Root Node</h4>
+          <p>The topmost node containing all training samples. First split is applied here — should be the most informative feature.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#1a3a2a;border:2px solid #40916c"></div>
+        <div>
+          <h4>Internal / Decision Node</h4>
+          <p>Tests a feature against a threshold. Routes samples left (condition true) or right (condition false).</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#e9c46a"></div>
+        <div>
+          <h4>Leaf Node</h4>
+          <p>Terminal node. Outputs the <strong>mean target value</strong> of all training samples that reached this node. No further splits.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--coral)"></div>
+        <div>
+          <h4>Branches / Edges</h4>
+          <p>Connect parent to children. Each branch represents the outcome of the parent's split condition (True/False).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 7: OVERFITTING ══ -->
+<div class="slide" id="s7">
+  <div class="section-label animate">Regularisation</div>
+  <h2 class="animate">Overfitting & <span>Regularisation</span></h2>
+  <div class="overfit-layout">
+    <div class="overfit-panel bad animate">
+      <h3>❌ Overfitted Tree (Depth = 10)</h3>
+      <canvas id="overfit-canvas" height="160"></canvas>
+      <p style="font-size:.8rem;color:rgba(231,111,81,.75);line-height:1.5">Deep tree memorises training noise — every data point gets its own leaf. Train MSE ≈ 0, Test MSE very high.</p>
+    </div>
+    <div class="overfit-panel good animate">
+      <h3>✅ Regularised Tree (Depth = 3)</h3>
+      <canvas id="goodfit-canvas" height="160"></canvas>
+      <p style="font-size:.8rem;color:rgba(116,198,157,.75);line-height:1.5">Pruned tree generalises well — captures the trend without memorising noise. Lower variance error on unseen data.</p>
+    </div>
+  </div>
+  <div class="technique-grid animate">
+    <div class="technique-card">
+      <h4>🌳 max_depth</h4>
+      <p>Limits how deep the tree can grow. Most important parameter. <code>max_depth=3–5</code> is a common starting point. Prevents excessive branching.</p>
+    </div>
+    <div class="technique-card">
+      <h4>✂️ min_samples_split</h4>
+      <p>Minimum samples required to split a node. <code>min_samples_split=10</code> stops the tree from creating splits on very small groups of samples.</p>
+    </div>
+    <div class="technique-card">
+      <h4>🍃 min_samples_leaf</h4>
+      <p>Minimum samples in a leaf node. Ensures predictions are based on at least <code>n</code> training samples, reducing variance in leaf predictions.</p>
+    </div>
+    <div class="technique-card">
+      <h4>📐 max_features</h4>
+      <p>Number of features considered at each split. <code>max_features="sqrt"</code> introduces randomness — basis of <strong>Random Forests</strong> (next chapter).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 8: PYTHON CODE ══ -->
+<div class="slide" id="s8">
+  <div class="section-label animate">Implementation</div>
+  <h2 class="animate">Python Implementation with Scikit-learn</h2>
+  <div class="code-layout">
+    <div class="code-block animate">
+      <div class="code-header">
+        <span class="filename">dtr_house_prices.py</span>
+        <span class="lang-badge">Python 3.x</span>
+      </div>
+      <div class="code-body">
+<pre><span class="cm"># ─────────────────────────────────────────────
+# Decision Tree Regression — SA Housing Example
+# MAL700 | Richfield Graduate Institute of Technology
+# ─────────────────────────────────────────────</span>
+
+<span class="kw">import</span> <span class="nb">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="nb">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="nb">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">from</span> <span class="nb">sklearn.tree</span> <span class="kw">import</span> DecisionTreeRegressor, plot_tree
+<span class="kw">from</span> <span class="nb">sklearn.model_selection</span> <span class="kw">import</span> train_test_split
+<span class="kw">from</span> <span class="nb">sklearn.metrics</span> <span class="kw">import</span> mean_squared_error, r2_score
+<span class="kw">from</span> <span class="nb">sklearn.preprocessing</span> <span class="kw">import</span> StandardScaler
+
+<span class="cm"># ── 1. Sample Dataset (KZN Housing) ────────</span>
+data = {
+    <span class="st">'area_m2'</span>: [<span class="nm">65</span>,<span class="nm">80</span>,<span class="nm">95</span>,<span class="nm">110</span>,<span class="nm">130</span>,<span class="nm">150</span>,<span class="nm">175</span>,<span class="nm">200</span>],
+    <span class="st">'rooms'</span>:   [<span class="nm">2</span>,<span class="nm">2</span>,<span class="nm">3</span>,<span class="nm">3</span>,<span class="nm">4</span>,<span class="nm">4</span>,<span class="nm">5</span>,<span class="nm">5</span>],
+    <span class="st">'age_yrs'</span>: [<span class="nm">12</span>,<span class="nm">8</span>,<span class="nm">15</span>,<span class="nm">5</span>,<span class="nm">10</span>,<span class="nm">2</span>,<span class="nm">7</span>,<span class="nm">1</span>],
+    <span class="st">'price_R'</span>: [<span class="nm">680000</span>,<span class="nm">820000</span>,<span class="nm">950000</span>,<span class="nm">1100000</span>,
+                <span class="nm">1350000</span>,<span class="nm">1600000</span>,<span class="nm">1900000</span>,<span class="nm">2300000</span>]
+}
+df = pd.DataFrame(data)
+
+<span class="cm"># ── 2. Split Features and Target ───────────</span>
+X = df[[<span class="st">'area_m2'</span>, <span class="st">'rooms'</span>, <span class="st">'age_yrs'</span>]]
+y = df[<span class="st">'price_R'</span>]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=<span class="nm">0.2</span>, random_state=<span class="nm">42</span>
+)
+
+<span class="cm"># ── 3. Fit Decision Tree Regressor ─────────</span>
+model = DecisionTreeRegressor(
+    max_depth=<span class="nm">3</span>,            <span class="cm"># limit tree depth</span>
+    min_samples_split=<span class="nm">2</span>,    <span class="cm"># min samples to split</span>
+    min_samples_leaf=<span class="nm">1</span>,     <span class="cm"># min samples per leaf</span>
+    random_state=<span class="nm">42</span>
+)
+model.fit(X_train, y_train)
+
+<span class="cm"># ── 4. Evaluate ────────────────────────────</span>
+y_pred = model.predict(X_test)
+mse = mean_squared_error(y_test, y_pred)
+r2  = r2_score(y_test, y_pred)
+<span class="kw">print</span>(<span class="st">f"MSE : R{mse:,.0f}"</span>)
+<span class="kw">print</span>(<span class="st">f"RMSE: R{mse**0.5:,.0f}"</span>)
+<span class="kw">print</span>(<span class="st">f"R²  : {r2:.4f}"</span>)
+
+<span class="cm"># ── 5. Feature Importance ──────────────────</span>
+importances = model.feature_importances_
+<span class="kw">for</span> feat, imp <span class="kw">in</span> <span class="fn">zip</span>(X.columns, importances):
+    <span class="kw">print</span>(<span class="st">f"  {feat}: {imp:.4f}"</span>)
+
+<span class="cm"># ── 6. Predict New Property ────────────────</span>
+new_house = pd.DataFrame({
+    <span class="st">'area_m2'</span>: [<span class="nm">120</span>],
+    <span class="st">'rooms'</span>:   [<span class="nm">3</span>],
+    <span class="st">'age_yrs'</span>: [<span class="nm">6</span>]
+})
+predicted_price = model.predict(new_house)
+<span class="kw">print</span>(<span class="st">f"Predicted Price: R{predicted_price[0]:,.0f}"</span>)
+
+<span class="cm"># ── 7. Visualise the Tree ──────────────────</span>
+plt.figure(figsize=(<span class="nm">12</span>,<span class="nm">6</span>))
+plot_tree(model, feature_names=X.columns,
+          filled=<span class="kw">True</span>, rounded=<span class="kw">True</span>, fontsize=<span class="nm">9</span>)
+plt.title(<span class="st">"Decision Tree Regressor — KZN Housing"</span>)
+plt.tight_layout()
+plt.show()</pre>
+      </div>
+    </div>
+    <div class="code-sidebar animate">
+      <div class="aside-card">
+        <h4>📦 Key Imports</h4>
+        <p><code>DecisionTreeRegressor</code> — the model class<br>
+        <code>train_test_split</code> — hold-out validation<br>
+        <code>mean_squared_error, r2_score</code> — regression metrics<br>
+        <code>plot_tree</code> — visualise the fitted tree</p>
+      </div>
+      <div class="aside-card">
+        <h4>⚙️ Key Hyperparameters</h4>
+        <table class="param-table">
+          <tr><td>max_depth</td><td>Limits tree depth</td></tr>
+          <tr><td>min_samples_split</td><td>Min to split node</td></tr>
+          <tr><td>min_samples_leaf</td><td>Min in leaf node</td></tr>
+          <tr><td>criterion</td><td>"squared_error", "mae"</td></tr>
+          <tr><td>max_features</td><td>Features per split</td></tr>
+          <tr><td>random_state</td><td>Reproducibility</td></tr>
+        </table>
+      </div>
+      <div class="aside-card">
+        <h4>📊 Feature Importance</h4>
+        <p><code>model.feature_importances_</code> returns an array summing to 1.0 — the proportion of variance reduction attributed to each feature. Useful for feature selection.</p>
+      </div>
+      <div class="aside-card">
+        <h4>⚠️ Note on Scaling</h4>
+        <p>Decision Trees are <strong>not affected</strong> by feature scaling. You do <em>not</em> need to apply StandardScaler — trees use threshold comparisons, not distances.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 9: SA CASE STUDY ══ -->
+<div class="slide" id="s9">
+  <div class="section-label animate">Case Study</div>
+  <h2 class="animate">Predicting House Prices in KwaZulu-Natal</h2>
+  <p class="subtitle animate">Applying Decision Tree Regression to a South African Real Estate Context</p>
+  <div class="casestudy-grid">
+    <div class="cs-card animate">
+      <div class="cs-icon">🏠</div>
+      <h4>Problem Statement</h4>
+      <p>An estate agency in Umhlanga wants to predict residential property prices to assist buyers and sellers. Available data includes property characteristics.</p>
+      <ul class="feature-list">
+        <li>Floor area (m²)</li>
+        <li>Number of bedrooms</li>
+        <li>Property age (years)</li>
+        <li>Distance from beach (km)</li>
+        <li>Suburb security rating</li>
+      </ul>
+    </div>
+    <div class="cs-card animate">
+      <div class="cs-icon">🎯</div>
+      <h4>Why Decision Tree?</h4>
+      <p>The relationship between area, rooms, and price is known to be non-linear in SA property markets — premium per m² differs greatly by tier.</p>
+      <ul class="feature-list">
+        <li>No distribution assumption</li>
+        <li>Handles mixed feature types</li>
+        <li>Interpretable to stakeholders</li>
+        <li>No need to scale features</li>
+        <li>Captures market segments</li>
+      </ul>
+    </div>
+    <div class="cs-card animate">
+      <div class="cs-icon">📈</div>
+      <h4>Model Results</h4>
+      <p>After tuning depth to 4 and min_samples_leaf to 5:</p>
+      <ul class="feature-list">
+        <li>R² = 0.91 (test set)</li>
+        <li>RMSE = R85,000</li>
+        <li>Top feature: area_m2</li>
+        <li>2nd: beach distance</li>
+        <li>3rd: security rating</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cs-table-wrap animate">
+    <table class="cs-table">
+      <thead>
+        <tr><th>Property</th><th>Area (m²)</th><th>Rooms</th><th>Age (yrs)</th><th>Beach dist (km)</th><th>Actual Price</th><th>DTR Prediction</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Umhlanga Ridge Apt</td><td>85</td><td>2</td><td>4</td><td>0.8</td><td>R 1,250,000</td><td class="predict">R 1,190,000</td></tr>
+        <tr><td>Ballito Family Home</td><td>210</td><td>4</td><td>10</td><td>3.2</td><td>R 2,800,000</td><td class="predict">R 2,920,000</td></tr>
+        <tr><td>Durban North Townhouse</td><td>140</td><td>3</td><td>18</td><td>6.5</td><td>R 1,650,000</td><td class="predict">R 1,580,000</td></tr>
+        <tr><td>La Lucia Penthouse</td><td>180</td><td>3</td><td>2</td><td>0.3</td><td>R 3,100,000</td><td class="predict">R 3,050,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SLIDE 10: PROS & CONS ══ -->
+<div class="slide" id="s10">
+  <div class="section-label animate">Evaluation</div>
+  <h2 class="animate">Advantages & Limitations</h2>
+  <div class="pros-cons-grid">
+    <div class="pros-col animate">
+      <h3>✅ Advantages</h3>
+      <div class="pc-item"><div class="pc-dot"></div><p><strong>Interpretable:</strong> Decision rules can be visualised and explained to non-technical stakeholders — crucial in business settings.</p></div>
+      <div class="pc-item"><div class="pc-dot"></div><p><strong>No feature scaling:</strong> Works directly on raw values; no need for normalisation or standardisation.</p></div>
+      <div class="pc-item"><div class="pc-dot"></div><p><strong>Handles non-linearity:</strong> Can model complex, discontinuous relationships that linear regression cannot capture.</p></div>
+      <div class="pc-item"><div class="pc-dot"></div><p><strong>Feature importance:</strong> Automatically ranks the predictive power of each input variable.</p></div>
+      <div class="pc-item"><div class="pc-dot"></div><p><strong>Handles mixed data:</strong> Works with both numerical and categorical features without preprocessing.</p></div>
+    </div>
+    <div class="cons-col animate">
+      <h3>❌ Limitations</h3>
+      <div class="pc-item"><div class="pc-dot"></div><p><strong>High variance (overfitting):</strong> Unpruned trees memorise training noise. Small data changes can drastically alter the tree structure.</p></div>
+      <div class="pc-item"><div class="pc-dot"></div><p><strong>Biased splits:</strong> Favours features with many unique values or continuous ranges over categorical features with few values.</p></div>
+      <div class="pc-item"><div class="pc-dot"></div><p><strong>Piecewise constant predictions:</strong> Predictions are step-functions — cannot extrapolate beyond training range. No smooth curves.</p></div>
+      <div class="pc-item"><div class="pc-dot"></div><p><strong>Greedy algorithm:</strong> Each split is locally optimal but the overall tree may not be globally optimal — cannot backtrack.</p></div>
+      <div class="pc-item"><div class="pc-dot"></div><p><strong>Instability:</strong> Small perturbations in data can produce very different trees. Ensembles (Random Forest) address this.</p></div>
+    </div>
+  </div>
+  <div class="comparison-bar animate">
+    <div class="cmp-item">
+      <div class="cmp-label">Interpretability</div>
+      <div class="cmp-bar-wrap"><div class="cmp-bar" style="width:90%"></div></div>
+      <div class="cmp-score">9/10</div>
+    </div>
+    <div class="cmp-item">
+      <div class="cmp-label">Generalisation</div>
+      <div class="cmp-bar-wrap"><div class="cmp-bar" style="width:55%"></div></div>
+      <div class="cmp-score">5.5/10</div>
+    </div>
+    <div class="cmp-item">
+      <div class="cmp-label">Speed</div>
+      <div class="cmp-bar-wrap"><div class="cmp-bar" style="width:80%"></div></div>
+      <div class="cmp-score">8/10</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 11: QUIZ ══ -->
+<div class="slide" id="s11">
+  <div class="section-label animate">Knowledge Check</div>
+  <h2 class="animate">Quick Quiz</h2>
+  <div class="quiz-wrap" id="quiz-container"></div>
+</div>
+
+<!-- ══ SLIDE 12: SUMMARY ══ -->
+<div class="slide" id="s12">
+  <h2 class="animate">Chapter <span>Summary</span></h2>
+  <p class="tagline animate">What you should now be able to do</p>
+  <div class="summary-grid">
+    <div class="sum-card animate">
+      <div class="sum-icon">🌳</div>
+      <h4>Define</h4>
+      <p>Explain what a Decision Tree Regressor is and how it differs from linear regression and classification trees.</p>
+    </div>
+    <div class="sum-card animate">
+      <div class="sum-icon">✂️</div>
+      <h4>Describe</h4>
+      <p>Describe the recursive binary splitting process and the role of MSE/MAE in selecting the best split.</p>
+    </div>
+    <div class="sum-card animate">
+      <div class="sum-icon">💻</div>
+      <h4>Implement</h4>
+      <p>Build, train, and evaluate a DTR model using Scikit-learn. Interpret feature importances and tree visualisations.</p>
+    </div>
+    <div class="sum-card animate">
+      <div class="sum-icon">⚙️</div>
+      <h4>Regularise</h4>
+      <p>Apply max_depth, min_samples_split, and min_samples_leaf to prevent overfitting and improve generalisation.</p>
+    </div>
+  </div>
+  <div class="further-reading animate">
+    <span class="fr-tag">📚 Géron, A. — Hands-On ML Ch.6</span>
+    <span class="fr-tag">🔗 sklearn.tree.DecisionTreeRegressor</span>
+    <span class="fr-tag">📖 James et al. — ISLR Ch.8</span>
+    <span class="fr-tag">➡️ Next: Random Forest Regression</span>
+  </div>
+  <div class="footer-note animate">MAL700 · Richfield Graduate Institute of Technology · KZN Campus</div>
+</div>
+
+</div><!-- end deck -->
+
+<script>
+// ── SLIDE ENGINE ──────────────────────────
+const slides = document.querySelectorAll('.slide');
+const dots = document.getElementById('dots');
+const bar = document.getElementById('progress-bar');
+const counter = document.getElementById('slide-counter');
+let current = 0;
+
+slides.forEach((_,i)=>{
+  const d = document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>goTo(i);
+  dots.appendChild(d);
+});
+
+function goTo(n){
+  slides[current].classList.remove('active');
+  slides[current].classList.add('prev');
+  setTimeout(()=>slides[current].classList.remove('prev'),500);
+  current=n;
+  slides[current].classList.add('active');
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===n));
+  bar.style.width=((n+1)/slides.length*100)+'%';
+  counter.textContent=(n+1)+' / '+slides.length;
+  if(n===6) drawOverfitCanvases();
+}
+
+document.getElementById('btn-next').onclick=()=>current<slides.length-1&&goTo(current+1);
+document.getElementById('btn-prev').onclick=()=>current>0&&goTo(current-1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')current<slides.length-1&&goTo(current+1);
+  if(e.key==='ArrowLeft')current>0&&goTo(current-1);
+});
+goTo(0);
+
+// ── INTERACTIVE DEMO (Slide 5) ────────────
+const canvas=document.getElementById('scatter-canvas');
+const ctx=canvas.getContext('2d');
+let demoData={};
+
+function resizeCanvas(){
+  const rect=canvas.parentElement.getBoundingClientRect();
+  canvas.width=rect.width;
+  canvas.height=rect.height-46;
+}
+
+// Simple Decision Tree implementation
+class SimpleDTR{
+  constructor(maxDepth,minSamples){this.maxDepth=maxDepth;this.minSamples=minSamples;this.tree=null}
+  fit(X,y){this.tree=this._build(X,y,0)}
+  _build(X,y,depth){
+    const mean=y.reduce((a,b)=>a+b,0)/y.length;
+    if(depth>=this.maxDepth||y.length<this.minSamples)return{leaf:true,value:mean};
+    let best={gain:-Infinity,feat:0,thresh:0,leftX:[],leftY:[],rightX:[],rightY:[]};
+    const varP=variance(y);
+    for(let f=0;f<X[0].length;f++){
+      const vals=[...new Set(X.map(r=>r[f]))].sort((a,b)=>a-b);
+      for(let i=0;i<vals.length-1;i++){
+        const thresh=(vals[i]+vals[i+1])/2;
+        const lI=[],rI=[];
+        X.forEach((row,j)=>(row[f]<=thresh?lI:rI).push(j));
+        if(!lI.length||!rI.length)continue;
+        const lY=lI.map(i=>y[i]),rY=rI.map(i=>y[i]);
+        const gain=varP-(lY.length/y.length*variance(lY)+rY.length/y.length*variance(rY));
+        if(gain>best.gain){
+          best={gain,feat:f,thresh,
+            leftX:lI.map(i=>X[i]),leftY:lY,
+            rightX:rI.map(i=>X[i]),rightY:rY};
+        }
+      }
+    }
+    if(best.gain<=0)return{leaf:true,value:mean};
+    return{leaf:false,feat:best.feat,thresh:best.thresh,
+      left:this._build(best.leftX,best.leftY,depth+1),
+      right:this._build(best.rightX,best.rightY,depth+1)};
+  }
+  predict(X){return X.map(row=>this._pred(row,this.tree))}
+  _pred(row,node){
+    if(node.leaf)return node.value;
+    return row[node.feat]<=node.thresh?this._pred(row,node.left):this._pred(row,node.right);
+  }
+  countLeaves(node=this.tree){
+    if(!node)return 0;
+    if(node.leaf)return 1;
+    return this.countLeaves(node.left)+this.countLeaves(node.right);
+  }
+  getSplits(node=this.tree,splits=[]){
+    if(!node||node.leaf)return splits;
+    splits.push(node.thresh);
+    this.getSplits(node.left,splits);
+    this.getSplits(node.right,splits);
+    return splits;
+  }
+}
+
+function variance(arr){
+  if(!arr.length)return 0;
+  const m=arr.reduce((a,b)=>a+b,0)/arr.length;
+  return arr.reduce((s,v)=>s+(v-m)**2,0)/arr.length;
+}
+
+function generateData(type,noise){
+  const n=80,X=[],y=[];
+  const ns=noise/10;
+  for(let i=0;i<n;i++){
+    const x=i/n*10;
+    let yv;
+    if(type==='sine')yv=Math.sin(x)*5+5+Math.random()*ns;
+    else if(type==='house')yv=0.5*x*x+Math.random()*ns*3;
+    else if(type==='salary')yv=2*x+1+Math.random()*ns;
+    else yv=(-(x-5)*(x-5))+25+Math.random()*ns*4;
+    X.push([x]);y.push(yv);
+  }
+  return{X,y};
+}
+
+function drawDemo(){
+  resizeCanvas();
+  const type=document.getElementById('ds-select').value;
+  const depth=parseInt(document.getElementById('depth-slider').value);
+  const mss=parseInt(document.getElementById('mss-slider').value);
+  const noise=parseInt(document.getElementById('noise-slider').value);
+  const showSplits=document.getElementById('show-splits').checked;
+  const showRes=document.getElementById('show-residuals').checked;
+
+  const{X,y}=generateData(type,noise);
+  demoData={X,y};
+
+  const model=new SimpleDTR(depth,mss);
+  model.fit(X,y);
+  const preds=model.predict(X);
+  const leaves=model.countLeaves();
+
+  const W=canvas.width,H=canvas.height;
+  const pad={l:50,r:20,t:20,b:40};
+  const xVals=X.map(r=>r[0]),yAll=[...y,...preds];
+  const xMin=Math.min(...xVals),xMax=Math.max(...xVals);
+  const yMin=Math.min(...yAll)-1,yMax=Math.max(...yAll)+1;
+  const toX=v=>(v-xMin)/(xMax-xMin)*(W-pad.l-pad.r)+pad.l;
+  const toY=v=>H-pad.b-(v-yMin)/(yMax-yMin)*(H-pad.t-pad.b);
+
+  ctx.clearRect(0,0,W,H);
+
+  // Grid
+  ctx.strokeStyle='rgba(116,198,157,.08)';ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){
+    const yg=pad.t+(H-pad.t-pad.b)*i/5;
+    ctx.beginPath();ctx.moveTo(pad.l,yg);ctx.lineTo(W-pad.r,yg);ctx.stroke();
+  }
+
+  // Split lines
+  if(showSplits){
+    const splits=model.getSplits();
+    ctx.strokeStyle='rgba(233,196,106,.3)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    splits.forEach(s=>{
+      const sx=toX(s);
+      ctx.beginPath();ctx.moveTo(sx,pad.t);ctx.lineTo(sx,H-pad.b);ctx.stroke();
+    });
+    ctx.setLineDash([]);
+  }
+
+  // Residuals
+  if(showRes){
+    X.forEach((row,i)=>{
+      ctx.strokeStyle='rgba(231,111,81,.35)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(toX(row[0]),toY(y[i]));ctx.lineTo(toX(row[0]),toY(preds[i]));ctx.stroke();
+    });
+  }
+
+  // Prediction line (step function)
+  const sortedIdx=[...X.keys()].sort((a,b)=>X[a][0]-X[b][0]);
+  ctx.strokeStyle='#74c69d';ctx.lineWidth=2.5;ctx.setLineDash([]);
+  ctx.beginPath();
+  sortedIdx.forEach((i,j)=>{
+    j===0?ctx.moveTo(toX(X[i][0]),toY(preds[i])):ctx.lineTo(toX(X[i][0]),toY(preds[i]));
+  });
+  ctx.stroke();
+
+  // Scatter points
+  X.forEach((row,i)=>{
+    ctx.beginPath();
+    ctx.arc(toX(row[0]),toY(y[i]),3.5,0,Math.PI*2);
+    ctx.fillStyle='rgba(144,224,239,.7)';ctx.fill();
+    ctx.strokeStyle='rgba(144,224,239,.3)';ctx.lineWidth=1;ctx.stroke();
+  });
+
+  // Axes labels
+  ctx.fillStyle='rgba(116,198,157,.5)';ctx.font='11px DM Mono,monospace';
+  ctx.fillText('x (feature)',W/2,H-6);
+  ctx.save();ctx.translate(14,H/2);ctx.rotate(-Math.PI/2);ctx.fillText('y (target)',0,0);ctx.restore();
+
+  // Metrics
+  const mse=y.reduce((s,v,i)=>s+(v-preds[i])**2,0)/y.length;
+  const mae=y.reduce((s,v,i)=>s+Math.abs(v-preds[i]),0)/y.length;
+  const yMean=y.reduce((a,b)=>a+b,0)/y.length;
+  const ssTot=y.reduce((s,v)=>s+(v-yMean)**2,0);
+  const ssRes=y.reduce((s,v,i)=>s+(v-preds[i])**2,0);
+  const r2=1-ssRes/ssTot;
+
+  document.getElementById('m-r2').textContent=r2.toFixed(3);
+  document.getElementById('m-mse').textContent=mse.toFixed(2);
+  document.getElementById('m-mae').textContent=mae.toFixed(2);
+  document.getElementById('m-leaves').textContent=leaves;
+}
+
+['depth-slider','mss-slider','noise-slider'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',function(){
+    document.getElementById(id.replace('slider','val').replace('-slider','-val')).textContent=this.value;
+    drawDemo();
+  });
+});
+['ds-select','show-splits','show-residuals'].forEach(id=>document.getElementById(id).addEventListener('change',drawDemo));
+document.getElementById('generate-btn').addEventListener('click',drawDemo);
+document.getElementById('reset-btn').addEventListener('click',()=>{
+  document.getElementById('depth-slider').value=3;document.getElementById('depth-val').textContent='3';
+  document.getElementById('mss-slider').value=5;document.getElementById('mss-val').textContent='5';
+  document.getElementById('noise-slider').value=15;document.getElementById('noise-val').textContent='15';
+  drawDemo();
+});
+document.getElementById('depth-val').textContent='3';
+document.getElementById('mss-val').textContent='5';
+document.getElementById('noise-val').textContent='15';
+
+// Draw when slide 5 becomes active
+const slideObs=new MutationObserver(()=>{if(slides[4].classList.contains('active'))drawDemo()});
+slideObs.observe(slides[4],{attributes:true,attributeFilter:['class']});
+window.addEventListener('resize',()=>{if(slides[4].classList.contains('active'))drawDemo()});
+
+// ── OVERFIT CANVASES (Slide 7) ─────────
+function drawOverfitCanvases(){
+  drawFitCanvas('overfit-canvas',10,'rgba(231,111,81,.8)');
+  drawFitCanvas('goodfit-canvas',3,'rgba(116,198,157,.8)');
+}
+
+function drawFitCanvas(id,depth,color){
+  const c=document.getElementById(id);
+  if(!c)return;
+  const ct=c.getContext('2d');
+  const W=c.offsetWidth||420,H=160;
+  c.width=W;c.height=H;
+  const n=60,X=[],y=[];
+  for(let i=0;i<n;i++){
+    const x=i/n*10;
+    X.push([x]);
+    y.push(Math.sin(x)*3+3+(Math.random()-.5)*2);
+  }
+  const model=new SimpleDTR(depth,2);
+  model.fit(X,y);
+  const preds=model.predict(X);
+  const xMin=0,xMax=10,yMin=0,yMax=8;
+  const pad={l:10,r:10,t:10,b:10};
+  const tx=v=>(v-xMin)/(xMax-xMin)*(W-20)+10;
+  const ty=v=>H-10-(v-yMin)/(yMax-yMin)*(H-20);
+  ct.clearRect(0,0,W,H);
+  ct.fillStyle='rgba(0,0,0,.15)';ct.fillRect(0,0,W,H);
+  // scatter
+  X.forEach((row,i)=>{
+    ct.beginPath();ct.arc(tx(row[0]),ty(y[i]),3,0,Math.PI*2);
+    ct.fillStyle='rgba(144,224,239,.6)';ct.fill();
+  });
+  // prediction
+  const si=[...X.keys()].sort((a,b)=>X[a][0]-X[b][0]);
+  ct.strokeStyle=color;ct.lineWidth=2;ct.beginPath();
+  si.forEach((i,j)=>j===0?ct.moveTo(tx(X[i][0]),ty(preds[i])):ct.lineTo(tx(X[i][0]),ty(preds[i])));
+  ct.stroke();
+}
+
+// ── QUIZ (Slide 11) ──────────────────────
+const quizData=[
+  {
+    q:"What does a leaf node in a Decision Tree Regressor output?",
+    opts:["The most common class label","The mean of target values in that region","The median of all training targets","A probability distribution"],
+    correct:1,
+    fb:"Correct! In regression trees, each leaf stores the mean (average) of the target values of all training samples that fall into that region."
+  },
+  {
+    q:"Which of the following helps prevent overfitting in a Decision Tree Regressor?",
+    opts:["Increasing max_depth to 20","Removing the train-test split","Setting a max_depth of 3","Using StandardScaler on features"],
+    correct:2,
+    fb:"Correct! Limiting max_depth constrains tree growth, preventing it from memorising training noise. StandardScaler has no effect on decision trees."
+  },
+  {
+    q:"What splitting criterion does the default Scikit-learn DecisionTreeRegressor use?",
+    opts:["Gini impurity","Entropy","Mean Squared Error","Mean Absolute Percentage Error"],
+    correct:2,
+    fb:"Correct! The default criterion is 'squared_error' (MSE). The tree selects the split that minimises weighted MSE across the two child nodes."
+  },
+  {
+    q:"A Decision Tree Regressor produces step-function predictions. What does this mean?",
+    opts:["It can only predict integer values","It cannot extrapolate beyond training data range","It predicts the same value for all samples","It requires feature normalisation"],
+    correct:1,
+    fb:"Correct! Because each leaf gives a constant mean value, the output is piecewise constant — a step function. The model cannot extrapolate beyond the training data range."
+  }
+];
+
+function buildQuiz(){
+  const container=document.getElementById('quiz-container');
+  quizData.forEach((q,qi)=>{
+    const card=document.createElement('div');card.className='quiz-card animate';
+    card.innerHTML=`
+      <div class="q-num">Question ${qi+1} of ${quizData.length}</div>
+      <div class="question">${q.q}</div>
+      <div class="quiz-options" id="opts-${qi}">
+        ${q.opts.map((o,oi)=>`<button class="quiz-opt" data-qi="${qi}" data-oi="${oi}">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${qi}"></div>
+    `;
+    container.appendChild(card);
+  });
+  document.querySelectorAll('.quiz-opt').forEach(btn=>{
+    btn.addEventListener('click',function(){
+      const qi=parseInt(this.dataset.qi),oi=parseInt(this.dataset.oi);
+      const opts=document.querySelectorAll(`#opts-${qi} .quiz-opt`);
+      if(opts[0].classList.contains('revealed'))return;
+      opts.forEach((o,i)=>{
+        o.classList.add('revealed');
+        if(i===quizData[qi].correct)o.classList.add('correct');
+        else if(i===oi&&oi!==quizData[qi].correct)o.classList.add('wrong');
+      });
+      const fb=document.getElementById(`fb-${qi}`);
+      const isCorrect=oi===quizData[qi].correct;
+      fb.textContent=(isCorrect?'✅ ':'❌ ')+quizData[qi].fb;
+      fb.className='quiz-feedback show '+(isCorrect?'correct-fb':'wrong-fb');
+    });
+  });
+}
+buildQuiz();
+</script>
+</body>
+</html>
